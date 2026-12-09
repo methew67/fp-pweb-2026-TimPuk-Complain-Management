@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <meta content="Find your support conversations, follow a reply, and keep track of the next step with TDesk." name="description"/>
+  <meta content="#2855e8" name="theme-color"/>
+  <title>
+   My tickets — TDesk
+  </title>
+  <link href="assets/images/favicon.png" rel="icon"/>
+  <link as="font" crossorigin="" href="assets/fonts/plus-jakarta-sans/PlusJakartaSans-latin.woff2" rel="preload" type="font/woff2"/>
+  <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="assets/css/vendor-icons.min.css" rel="stylesheet"/>
+  <link href="assets/css/action-icons.css" rel="stylesheet"/>
+  <link href="assets/css/design-system.css" rel="stylesheet"/>
+  <link href="assets/css/inner-pages.css" rel="stylesheet"/>
+  <link href="assets/css/ticket-pages.css" rel="stylesheet"/>
+  <script defer="" src="assets/js/front/inner-pages.js">
+  </script>
+  <script defer="" src="assets/js/front/ticket-pages.js">
+  </script>
+ </head>
+ <body class="td-page td-inner">
+  <!-- shared-header:start -->
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><div class="td-container header-inner"><a class="brand" href="index.html" aria-label="TDesk home"><span class="brand-mark" aria-hidden="true">T</span><span>TDesk<span class="brand-dot">.</span></span></a><span class="header-label">Help center</span>
+<button class="btn menu-toggle" id="site-menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button>
+<nav class="site-navigation" id="site-navigation" aria-label="Main navigation"><a href="knowledge-base.html">Knowledge base</a><a href="index.html#faqs">FAQs</a><a href="my-tickets.html" aria-current="page">My tickets</a><span class="nav-divider" aria-hidden="true"></span><div class="nav-actions"><a class="btn nav-icon" href="knowledge-base.html" data-shell-dialog="shell-search-dialog" aria-label="Search help articles"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></a><button class="btn nav-icon notification-trigger" type="button" data-shell-dialog="shell-notifications-dialog" aria-label="View 4 notifications"><i class="fa-regular fa-bell" aria-hidden="true"></i><span class="notification-count" aria-hidden="true">4</span></button>
+<details class="account-menu"><summary aria-label="Account menu for Abdo Hamoud"><span class="account-avatar" aria-hidden="true">AH</span></summary><div class="account-dropdown"><strong>Abdo Hamoud</strong><small>Administrator</small><a href="profile.html">My profile <i class="fa-regular fa-user" aria-hidden="true"></i></a><button class="btn" type="button" data-shell-dialog="shell-messages-dialog">Messages <span>41</span></button><a href="profile.html#profile-settings">Settings <i class="fa-solid fa-gear" aria-hidden="true"></i></a><button class="btn" type="button" data-shell-dialog="shell-signout-dialog">Sign out <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i></button></div></details><a class="btn td-button td-button--primary nav-contact" href="contact.html">Contact support <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div></nav></div></header>
+<!-- shared-header:end -->
+  <main id="main-content" tabindex="-1">
+   <section class="inner-hero">
+    <div class="td-container">
+     <nav aria-label="Breadcrumb" class="breadcrumb-nav">
+      <a href="index.html">
+       Home
+      </a>
+      <span aria-hidden="true">
+       /
+      </span>
+      <a href="profile.html">
+       My account
+      </a>
+      <span aria-hidden="true">
+       /
+      </span>
+      <span aria-current="page">
+       My tickets
+      </span>
+     </nav>
+     <div class="ticket-heading">
+      <div>
+       <h1>
+        Every conversation.
+        <br/>
+        All in one place.
+       </h1>
+       <p>
+        Pick up where you left off. Find a reply, follow a request, or start a new conversation.
+       </p>
+      </div>
+      <a class="btn td-button td-button--primary" href="contact.html">
+       <i aria-hidden="true" class="fa-solid fa-plus">
+       </i>
+       Create new ticket
+      </a>
+     </div>
+    </div>
+   </section>
+   <section aria-labelledby="tickets-title" class="page-section td-container">
+    <div class="ticket-section-heading">
+     <h2 id="tickets-title">
+      My tickets
+     </h2>
+     <a class="td-link" href="profile.html">
+      My profile
+      <i aria-hidden="true" class="fa-solid fa-arrow-right">
+      </i>
+     </a>
+    </div>
+    <div aria-label="Filter tickets by status" class="ticket-summary">
+     <button aria-pressed="false" class="btn ticket-stat" data-ticket-filter="opened" type="button">
+      <span class="stat-icon stat-icon--blue">
+       <i aria-hidden="true" class="fa-regular fa-comment">
+       </i>
+      </span>
+      <span>
+       Opened
+       <strong>
+        3
+       </strong>
+      </span>
+     </button>
+     <button aria-pressed="false" class="btn ticket-stat" data-ticket-filter="closed" type="button">
+      <span class="stat-icon stat-icon--slate">
+       <i aria-hidden="true" class="fa-regular fa-circle-check">
+       </i>
+      </span>
+      <span>
+       Closed
+       <strong>
+        2
+       </strong>
+      </span>
+     </button>
+     <button aria-pressed="false" class="btn ticket-stat" data-ticket-filter="unread" type="button">
+      <span class="stat-icon stat-icon--lavender">
+       <i aria-hidden="true" class="fa-regular fa-envelope">
+       </i>
+      </span>
+      <span>
+       Unread
+       <strong>
+        1
+       </strong>
+      </span>
+     </button>
+     <button aria-pressed="false" class="btn ticket-stat" data-ticket-filter="waiting" type="button">
+      <span class="stat-icon stat-icon--peach">
+       <i aria-hidden="true" class="fa-regular fa-clock">
+       </i>
+      </span>
+      <span>
+       Waiting reply
+       <strong>
+        1
+       </strong>
+      </span>
+     </button>
+     <button aria-pressed="false" class="btn ticket-stat" data-ticket-filter="answered" type="button">
+      <span class="stat-icon stat-icon--mint">
+       <i aria-hidden="true" class="fa-regular fa-pen-to-square">
+       </i>
+      </span>
+      <span>
+       Answered
+       <strong>
+        1
+       </strong>
+      </span>
+     </button>
+    </div>
+    <div class="ticket-list-panel">
+     <div class="ticket-toolbar">
+      <button aria-pressed="true" class="btn ticket-all-filter" data-ticket-filter="all" type="button">
+       All tickets
+       <span>
+        5
+       </span>
+      </button>
+      <div class="ticket-toolbar-actions">
+       <div class="ticket-search">
+        <i aria-hidden="true" class="fa-solid fa-magnifying-glass">
+        </i>
+        <label class="sr-only" for="ticket-search">
+         Find a ticket
+        </label>
+        <input aria-controls="ticket-rows" id="ticket-search" placeholder="Find a ticket…" type="search"/>
+       </div>
+       <button aria-controls="ticket-filters" aria-expanded="false" class="btn td-button td-button--secondary" id="ticket-filter-toggle" type="button">
+        <i aria-hidden="true" class="fa-solid fa-sliders">
+        </i>
+        Filter
+       </button>
+      </div>
+     </div>
+     <div class="ticket-filters" hidden="" id="ticket-filters">
+      <div class="field-group">
+       <label for="ticket-department">
+        Department
+       </label>
+       <select class="form-select" id="ticket-department">
+        <option value="all">
+         All departments
+        </option>
+        <option value="Development">
+         Development
+        </option>
+        <option value="Sales">
+         Sales
+        </option>
+       </select>
+      </div>
+      <div class="field-group">
+       <label for="ticket-priority">
+        Priority
+       </label>
+       <select class="form-select" id="ticket-priority">
+        <option value="all">
+         All priorities
+        </option>
+        <option value="High">
+         High
+        </option>
+        <option value="Medium">
+         Medium
+        </option>
+        <option value="Low">
+         Low
+        </option>
+       </select>
+      </div>
+      <button class="btn td-button td-button--text" data-reset-tickets="" type="button">
+       Reset filters
+      </button>
+     </div>
+     <table class="ticket-table">
+      <caption class="sr-only">
+       Support tickets with their status, agent, department, and creation date
+      </caption>
+      <thead>
+       <tr>
+        <th scope="col">
+         Ticket
+        </th>
+        <th scope="col">
+         Agent
+        </th>
+        <th scope="col">
+         Status
+        </th>
+        <th scope="col">
+         Department
+        </th>
+        <th scope="col">
+         Created
+        </th>
+       </tr>
+      </thead>
+      <tbody id="ticket-rows">
+       <tr data-department="Development" data-priority="Medium" data-reply="unread" data-status="opened">
+        <td>
+         <div class="ticket-id-label">
+          #5217
+         </div>
+         <a class="ticket-subject" href="view-tickets.html?ticket=5217">
+          How Much Time Before The Domain Activates
+         </a>
+         <div class="ticket-row-meta">
+          <span>
+           Medium priority
+          </span>
+          <span class="reply-state">
+           <i aria-hidden="true" class="fa-regular fa-envelope">
+           </i>
+           Unread
+          </span>
+         </div>
+        </td>
+        <td data-label="Agent">
+         <span class="agent-unassigned">
+          Unknown
+         </span>
+        </td>
+        <td data-label="Status">
+         <span class="ticket-status ticket-status--open">
+          Opened
+         </span>
+        </td>
+        <td data-label="Department">
+         Development
+        </td>
+        <td data-label="Created">
+         <time datetime="2020-09-11">
+          11 Sep 2020
+         </time>
+        </td>
+       </tr>
+       <tr data-department="Sales" data-priority="High" data-reply="waiting" data-status="opened">
+        <td>
+         <div class="ticket-id-label">
+          #5216
+         </div>
+         <a class="ticket-subject" href="view-tickets.html?ticket=5216">
+          Lorem Ipsum is simply dummy text
+         </a>
+         <div class="ticket-row-meta">
+          <span>
+           High priority
+          </span>
+          <span class="reply-state">
+           <i aria-hidden="true" class="fa-regular fa-clock">
+           </i>
+           Waiting reply
+          </span>
+         </div>
+        </td>
+        <td data-label="Agents">
+         <span class="ticket-agent">
+          <span aria-hidden="true" class="agent-pair">
+           <span>
+            AH
+           </span>
+           <span>
+            AH
+           </span>
+          </span>
+          <span>
+           Abdo Hamoud
+           <small>
+            2 agents
+           </small>
+          </span>
+         </span>
+        </td>
+        <td data-label="Status">
+         <span class="ticket-status ticket-status--open">
+          Opened
+         </span>
+        </td>
+        <td data-label="Department">
+         Sales
+        </td>
+        <td data-label="Created">
+         <time datetime="2020-09-10">
+          10 Sep 2020
+         </time>
+        </td>
+       </tr>
+       <tr data-department="Development" data-priority="Low" data-reply="answered" data-status="opened">
+        <td>
+         <div class="ticket-id-label">
+          #5215
+         </div>
+         <a class="ticket-subject" href="view-tickets.html?ticket=5215">
+          Contrary to popular belief
+         </a>
+         <div class="ticket-row-meta">
+          <span>
+           Low priority
+          </span>
+          <span class="reply-state">
+           <i aria-hidden="true" class="fa-regular fa-pen-to-square">
+           </i>
+           Answered
+          </span>
+         </div>
+        </td>
+        <td data-label="Agent">
+         <span class="ticket-agent">
+          <span aria-hidden="true" class="agent-initial">
+           AH
+          </span>
+          Abdo Hamoud
+         </span>
+        </td>
+        <td data-label="Status">
+         <span class="ticket-status ticket-status--open">
+          Opened
+         </span>
+        </td>
+        <td data-label="Department">
+         Development
+        </td>
+        <td data-label="Created">
+         <time datetime="2020-09-10">
+          10 Sep 2020
+         </time>
+        </td>
+       </tr>
+       <tr data-department="Development" data-priority="High" data-reply="not-resolved" data-status="closed">
+        <td>
+         <div class="ticket-id-label">
+          #5214
+         </div>
+         <a class="ticket-subject" href="view-tickets.html?ticket=5214">
+          There are many variations of passages
+         </a>
+         <div class="ticket-row-meta">
+          <span>
+           High priority
+          </span>
+          <span class="reply-state">
+           <i aria-hidden="true" class="fa-regular fa-circle-xmark">
+           </i>
+           Not resolved
+          </span>
+         </div>
+        </td>
+        <td data-label="Agent">
+         <span class="ticket-agent">
+          <span aria-hidden="true" class="agent-initial">
+           AH
+          </span>
+          Abdo Hamoud
+         </span>
+        </td>
+        <td data-label="Status">
+         <span class="ticket-status ticket-status--closed">
+          Closed
+         </span>
+        </td>
+        <td data-label="Department">
+         Development
+        </td>
+        <td data-label="Created">
+         <time datetime="2020-09-08">
+          8 Sep 2020
+         </time>
+        </td>
+       </tr>
+       <tr data-department="Development" data-priority="High" data-reply="resolved" data-status="closed">
+        <td>
+         <div class="ticket-id-label">
+          #5213
+         </div>
+         <a class="ticket-subject" href="view-tickets.html?ticket=5213">
+          Where does it come from
+         </a>
+         <div class="ticket-row-meta">
+          <span>
+           High priority
+          </span>
+          <span class="reply-state">
+           <i aria-hidden="true" class="fa-regular fa-circle-check">
+           </i>
+           Resolved
+          </span>
+         </div>
+        </td>
+        <td data-label="Agent">
+         <span class="ticket-agent">
+          <span aria-hidden="true" class="agent-initial">
+           AH
+          </span>
+          Abdo Hamoud
+         </span>
+        </td>
+        <td data-label="Status">
+         <span class="ticket-status ticket-status--closed">
+          Closed
+         </span>
+        </td>
+        <td data-label="Department">
+         Development
+        </td>
+        <td data-label="Created">
+         <time datetime="2020-09-02">
+          2 Sep 2020
+         </time>
+        </td>
+       </tr>
+      </tbody>
+     </table>
+     <div class="ticket-empty" hidden="" id="ticket-empty">
+      <span class="stat-icon stat-icon--blue">
+       <i aria-hidden="true" class="fa-solid fa-magnifying-glass">
+       </i>
+      </span>
+      <h3>
+       No tickets found
+      </h3>
+      <p>
+       Try another subject or ticket number, or clear your filters.
+      </p>
+      <button class="btn td-button td-button--secondary" data-reset-tickets="" type="button">
+       Clear search and filters
+      </button>
+     </div>
+     <div class="ticket-pagination">
+      <div class="ticket-page-size">
+       <label for="tickets-per-page">
+        Per page
+       </label>
+       <select class="form-select" id="tickets-per-page">
+        <option value="5">
+         5
+        </option>
+        <option value="10">
+         10
+        </option>
+        <option value="50">
+         50
+        </option>
+        <option value="100">
+         100
+        </option>
+       </select>
+      </div>
+      <p aria-live="polite" id="ticket-count" role="status">
+       Showing 1–5 of 5 tickets
+      </p>
+      <div class="ticket-page-buttons">
+       <button aria-disabled="true" aria-label="Previous page" class="btn" id="tickets-previous" type="button">
+        <i aria-hidden="true" class="fa-solid fa-angle-left">
+        </i>
+       </button>
+       <span id="ticket-page">
+        1 / 1
+       </span>
+       <button aria-disabled="true" aria-label="Next page" class="btn" id="tickets-next" type="button">
+        <i aria-hidden="true" class="fa-solid fa-angle-right">
+        </i>
+       </button>
+      </div>
+     </div>
+    </div>
+    <div class="ticket-bottom-help">
+     <div>
+      <h3>
+       A little help while you wait.
+      </h3>
+      <p>
+       Browse practical guides and answers to common questions.
+      </p>
+     </div>
+     <a class="td-link" href="knowledge-base.html">
+      Explore the knowledge base
+      <i aria-hidden="true" class="fa-solid fa-arrow-right">
+      </i>
+     </a>
+    </div>
+   </section>
+  </main>
+  <!-- shared-footer:start -->
+<footer class="site-footer"><div class="td-container"><div class="footer-main"><a class="brand" href="index.html" aria-label="TDesk home"><span class="brand-mark" aria-hidden="true">T</span><span>TDesk<span class="brand-dot">.</span></span></a><p>A little clarity. A lot of help.</p><nav aria-label="Footer navigation"><a href="about-us.html">About TDesk</a><a href="blog.html">Our blog</a><a href="contact.html">Get in touch</a><a href="index.html#faqs">FAQs</a></nav></div><div class="footer-bottom"><span>© 2026 TDesk. Made for moving forward.</span><span>Designed with care by <a href="https://www.tatwerat.com/">Tatwerat</a></span></div></div></footer>
+<dialog class="td-dialog shell-dialog" id="shell-search-dialog" aria-labelledby="shell-search-title"><button class="btn dialog-close" type="button" data-shell-close aria-label="Close dialog"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button><h2 id="shell-search-title">Find a little clarity.</h2><form class="shell-search" action="knowledge-base.html" method="get" role="search"><label class="sr-only" for="shell-search-input">Search help articles</label><input class="form-control" id="shell-search-input" type="search" name="q" placeholder="What can we help with?"><button class="btn td-button td-button--primary" type="submit">Search</button></form></dialog>
+<dialog class="td-dialog shell-dialog" id="shell-notifications-dialog" aria-labelledby="shell-notifications-title"><button class="btn dialog-close" type="button" data-shell-close aria-label="Close dialog"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button><h2 id="shell-notifications-title">Notifications <span class="text-muted">4</span></h2><ul class="shell-notifications"><li>Campaign <strong>Holiday Sale</strong> is nearing its budget limit.<time>10:00 AM Today</time></li><li>Your new campaign <strong>Holiday Sale</strong> is approved.<time>11:30 AM Today</time></li><li>Website visits from Twitter are 27% higher than last week.<time>04:00 PM Today</time></li><li>Error in website analytics configuration.<time>Yesterday</time></li></ul></dialog>
+<dialog class="td-dialog shell-dialog" id="shell-messages-dialog" aria-labelledby="shell-messages-title"><button class="btn dialog-close" type="button" data-shell-close aria-label="Close dialog"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button><h2 id="shell-messages-title">Your messages</h2><p class="shell-dialog-copy">The account menu shows 41 messages. Message contents are not available in this preview. You can still browse the ticket conversations.</p><a class="btn td-button td-button--primary" href="my-tickets.html">View my tickets</a></dialog>
+<dialog class="td-dialog shell-dialog" id="shell-signout-dialog" aria-labelledby="shell-signout-title"><button class="btn dialog-close" type="button" data-shell-close aria-label="Close dialog"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button><h2 id="shell-signout-title">Sign out</h2><p class="shell-dialog-copy">There is no active sign-in session in this preview. You can return to the sign-in page.</p><a class="btn td-button td-button--primary" href="login.html">Go to sign in</a></dialog>
+<button class="btn back-to-top" type="button" aria-label="Back to top" hidden><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+<!-- shared-footer:end -->
+ </body>
+</html>

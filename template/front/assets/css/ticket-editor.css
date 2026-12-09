@@ -1,0 +1,51 @@
+/* Application styling around the unmodified, locally served Jodit editor. */
+.add-reply-body #ticket-reply {
+    min-height: 240px;
+    resize: vertical;
+}
+
+.add-reply-body .jodit-container {
+    max-width: 100%;
+    border-color: #d8e0ec;
+    border-radius: 8px;
+    font-family: Cairo, Arial, sans-serif;
+    font-size: 15px;
+}
+
+.add-reply-body .jodit-container:focus-within {
+    border-color: #2855e8;
+    box-shadow: 0 0 0 3px rgb(40 85 232 / 10%);
+}
+
+.add-reply-body .jodit-toolbar__box {
+    border-radius: 8px 8px 0 0;
+    background: #f5f7fc;
+}
+
+.add-reply-body .jodit-wysiwyg,
+.add-reply-body .jodit-source__mirror {
+    color: #172b4d;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.add-reply-body .jodit-wysiwyg {
+    padding: 18px;
+}
+
+.add-reply-body .jodit-status-bar {
+    border-radius: 0 0 8px 8px;
+    color: #5d6b82;
+}
+
+.add-reply-body .jodit-container button:focus-visible {
+    outline: 2px solid #2855e8;
+    outline-offset: -2px;
+}
+
+@media (max-width: 540px) {
+    .add-reply-body .jodit-wysiwyg {
+        padding: 14px;
+    }
+}

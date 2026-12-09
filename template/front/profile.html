@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Manage your TDesk account details, personal information, and support conversations.">
+    <meta name="theme-color" content="#2855e8">
+    <title>TDesk | My profile</title>
+    <link rel="icon" href="assets/images/favicon.png">
+    <link rel="preload" href="assets/fonts/plus-jakarta-sans/PlusJakartaSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/vendor-icons.min.css">
+    <link rel="stylesheet" href="assets/css/action-icons.css">
+    <link rel="stylesheet" href="assets/css/design-system.css">
+    <link rel="stylesheet" href="assets/css/inner-pages.css">
+    <link rel="stylesheet" href="assets/css/account-pages.css">
+    <script src="assets/js/front/inner-pages.js" defer></script>
+    <script src="assets/js/front/password-toggle.js" defer></script>
+    <script src="assets/js/front/account-pages.js" defer></script>
+</head>
+<body class="td-page td-inner">
+<!-- shared-header:start -->
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header"><div class="td-container header-inner"><a class="brand" href="index.html" aria-label="TDesk home"><span class="brand-mark" aria-hidden="true">T</span><span>TDesk<span class="brand-dot">.</span></span></a><span class="header-label">Help center</span>
+<button class="btn menu-toggle" id="site-menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="Open navigation"><span></span><span></span></button>
+<nav class="site-navigation" id="site-navigation" aria-label="Main navigation"><a href="knowledge-base.html">Knowledge base</a><a href="index.html#faqs">FAQs</a><a href="my-tickets.html">My tickets</a><span class="nav-divider" aria-hidden="true"></span><div class="nav-actions"><a class="btn nav-icon" href="knowledge-base.html" data-shell-dialog="shell-search-dialog" aria-label="Search help articles"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></a><button class="btn nav-icon notification-trigger" type="button" data-shell-dialog="shell-notifications-dialog" aria-label="View 4 notifications"><i class="fa-regular fa-bell" aria-hidden="true"></i><span class="notification-count" aria-hidden="true">4</span></button>
+<details class="account-menu"><summary aria-label="Account menu for Abdo Hamoud"><span class="account-avatar" aria-hidden="true">AH</span></summary><div class="account-dropdown"><strong>Abdo Hamoud</strong><small>Administrator</small><a href="profile.html">My profile <i class="fa-regular fa-user" aria-hidden="true"></i></a><button class="btn" type="button" data-shell-dialog="shell-messages-dialog">Messages <span>41</span></button><a href="profile.html#profile-settings">Settings <i class="fa-solid fa-gear" aria-hidden="true"></i></a><button class="btn" type="button" data-shell-dialog="shell-signout-dialog">Sign out <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i></button></div></details><a class="btn td-button td-button--primary nav-contact" href="contact.html">Contact support <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div></nav></div></header>
+<!-- shared-header:end -->
+<main id="main-content" tabindex="-1">
+<section class="inner-hero"><div class="td-container">
+<nav class="breadcrumb-nav" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">My profile</span></nav>
+<h1>My profile</h1><p>Your details, all in one place.</p>
+</div></section>
+<section class="page-section td-container">
+<div class="profile-layout">
+<aside class="profile-sidebar" aria-label="Account overview">
+<div class="profile-identity"><div class="profile-avatar" aria-hidden="true">AH</div><h2>Abdo Hamoud</h2><p>Administrator</p>
+<nav class="profile-nav" aria-label="Your account">
+<a href="profile.html" aria-current="page"><i class="fa-regular fa-user" aria-hidden="true"></i>My profile</a>
+<a href="my-tickets.html" data-shell-dialog="shell-messages-dialog"><i class="fa-regular fa-envelope" aria-hidden="true"></i>Messages<span class="profile-count">41</span></a>
+<a href="#profile-settings"><i class="fa-solid fa-gear" aria-hidden="true"></i>Settings</a>
+<a href="login.html" data-shell-dialog="shell-signout-dialog"><i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>Sign out</a>
+</nav></div>
+<div class="ticket-summary"><h2>My tickets <span>159</span></h2><dl>
+<div><dt>Opened</dt><dd>89</dd></div><div><dt>Unread</dt><dd>50</dd></div><div><dt>Answered</dt><dd>25</dd></div><div><dt>Overdue</dt><dd>12</dd></div><div><dt>Closed</dt><dd>70</dd></div>
+</dl><a class="td-link" href="my-tickets.html">View all tickets <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+</aside>
+<form class="account-form profile-form" id="profile-settings" data-account-form="profile" method="post">
+<section class="profile-section" aria-labelledby="login-details-title">
+<div class="account-form-heading"><h2 id="login-details-title">Login details</h2><p>Manage the details you use to access your account.</p></div>
+<div class="form-grid">
+<div class="field-group">
+<label class="form-label" for="profile-username">Username</label>
+<input class="form-control" id="profile-username" name="profile-username" type="text" autocomplete="username" required >
+</div>
+<div class="field-group">
+<label class="form-label" for="profile-email">Email address</label>
+<input class="form-control" id="profile-email" name="profile-email" type="email" autocomplete="email" required >
+</div>
+<div class="field-group">
+<label class="form-label" for="profile-password">New password</label>
+<div class="password-field">
+<input class="form-control" id="profile-password" name="profile-password" type="password" autocomplete="new-password">
+<button class="btn password-toggle" type="button" data-password-toggle aria-controls="profile-password" aria-label="Show password" aria-pressed="false"><i class="fa-solid fa-eye" aria-hidden="true"></i></button>
+</div>
+</div>
+<div class="field-group">
+<label class="form-label" for="profile-confirmPassword">Confirm new password</label>
+<div class="password-field">
+<input class="form-control" id="profile-confirmPassword" name="profile-confirmPassword" type="password" autocomplete="new-password">
+<button class="btn password-toggle" type="button" data-password-toggle aria-controls="profile-confirmPassword" aria-label="Show password" aria-pressed="false"><i class="fa-solid fa-eye" aria-hidden="true"></i></button>
+</div>
+</div>
+</div>
+<p class="form-hint">Leave both password fields empty to keep your current password.</p>
+</section>
+<section class="profile-section" aria-labelledby="personal-details-title">
+<div class="account-form-heading"><h2 id="personal-details-title">Personal information</h2><p>A little context for your account and support conversations.</p></div>
+<div class="form-grid">
+<div class="field-group">
+<label class="form-label" for="profile-phone">Phone number</label>
+<input class="form-control" id="profile-phone" name="profile-phone" type="tel" autocomplete="tel" >
+</div>
+<div class="field-group"><label class="form-label" for="profile-country">Country</label><select class="form-select" name="profile-country" id="profile-country"><option value="" selected>Select your country</option><option value="Australia">Australia</option><option value="Canada">Canada</option><option value="Egypt">Egypt</option><option value="France">France</option><option value="Germany">Germany</option><option value="India">India</option><option value="Italy">Italy</option><option value="Jordan">Jordan</option><option value="Kuwait">Kuwait</option><option value="Morocco">Morocco</option><option value="Netherlands">Netherlands</option><option value="Saudi Arabia">Saudi Arabia</option><option value="South Africa">South Africa</option><option value="Spain">Spain</option><option value="United Arab Emirates">United Arab Emirates</option><option value="United Kingdom">United Kingdom</option><option value="United States">United States</option><option value="other">Other country</option></select></div>
+<div class="field-group">
+<label class="form-label" for="profile-city">City</label>
+<input class="form-control" id="profile-city" name="profile-city" type="text" autocomplete="address-level2" >
+</div>
+<div class="field-group">
+<label class="form-label" for="profile-address">Address</label>
+<input class="form-control" id="profile-address" name="profile-address" type="text" autocomplete="street-address" >
+</div>
+</div>
+</section>
+<div class="form-actions"><button type="submit" class="btn td-button td-button--primary" data-enable-submit disabled>Save changes <i class="fa-solid fa-check" aria-hidden="true"></i></button><button type="reset" class="btn td-button td-button--secondary">Reset changes</button></div>
+<p class="account-feedback" data-form-feedback role="status" aria-live="polite" hidden></p>
+<noscript><p class="account-noscript">Enable JavaScript to use this form. You can still <a href="knowledge-base.html">browse the help guides</a>.</p></noscript>
+</form>
+</div>
+</section>
+</main>
+<!-- shared-footer:start -->
+<footer class="site-footer"><div class="td-container"><div class="footer-main"><a class="brand" href="index.html" aria-label="TDesk home"><span class="brand-mark" aria-hidden="true">T</span><span>TDesk<span class="brand-dot">.</span></span></a><p>A little clarity. A lot of help.</p><nav aria-label="Footer navigation"><a href="about-us.html">About TDesk</a><a href="blog.html">Our blog</a><a href="contact.html">Get in touch</a><a href="index.html#faqs">FAQs</a></nav></div><div class="footer-bottom"><span>© 2026 TDesk. Made for moving forward.</span><span>Designed with care by <a href="https://www.tatwerat.com/">Tatwerat</a></span></div></div></footer>
+<dialog class="td-dialog shell-dialog" id="shell-search-dialog" aria-labelledby="shell-search-title"><button class="btn dialog-close" type="button" data-shell-close aria-label="Close dialog"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button><h2 id="shell-search-title">Find a little clarity.</h2><form class="shell-search" action="knowledge-base.html" method="get" role="search"><label class="sr-only" for="shell-search-input">Search help articles</label><input class="form-control" id="shell-search-input" type="search" name="q" placeholder="What can we help with?"><button class="btn td-button td-button--primary" type="submit">Search</button></form></dialog>
+<dialog class="td-dialog shell-dialog" id="shell-notifications-dialog" aria-labelledby="shell-notifications-title"><button class="btn dialog-close" type="button" data-shell-close aria-label="Close dialog"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button><h2 id="shell-notifications-title">Notifications <span class="text-muted">4</span></h2><ul class="shell-notifications"><li>Campaign <strong>Holiday Sale</strong> is nearing its budget limit.<time>10:00 AM Today</time></li><li>Your new campaign <strong>Holiday Sale</strong> is approved.<time>11:30 AM Today</time></li><li>Website visits from Twitter are 27% higher than last week.<time>04:00 PM Today</time></li><li>Error in website analytics configuration.<time>Yesterday</time></li></ul></dialog>
+<dialog class="td-dialog shell-dialog" id="shell-messages-dialog" aria-labelledby="shell-messages-title"><button class="btn dialog-close" type="button" data-shell-close aria-label="Close dialog"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button><h2 id="shell-messages-title">Your messages</h2><p class="shell-dialog-copy">The account menu shows 41 messages. Message contents are not available in this preview. You can still browse the ticket conversations.</p><a class="btn td-button td-button--primary" href="my-tickets.html">View my tickets</a></dialog>
+<dialog class="td-dialog shell-dialog" id="shell-signout-dialog" aria-labelledby="shell-signout-title"><button class="btn dialog-close" type="button" data-shell-close aria-label="Close dialog"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button><h2 id="shell-signout-title">Sign out</h2><p class="shell-dialog-copy">There is no active sign-in session in this preview. You can return to the sign-in page.</p><a class="btn td-button td-button--primary" href="login.html">Go to sign in</a></dialog>
+<button class="btn back-to-top" type="button" aria-label="Back to top" hidden><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+<!-- shared-footer:end -->
+
+</body>
+</html>

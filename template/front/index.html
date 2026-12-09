@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="A little clarity goes a long way. Find helpful TDesk guides, answers to common questions, and a direct line to support."
+        />
+        <meta name="theme-color" content="#2855e8" />
+        <title>TDesk — Bantuan dengan sepenuh hati.</title>
+        <link rel="icon" href="assets/images/favicon.png" />
+        <link
+            rel="preload"
+            href="assets/fonts/plus-jakarta-sans/PlusJakartaSans-latin.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin
+        />
+        <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css" />
+        <link rel="stylesheet" href="assets/css/vendor-icons.min.css" />
+        <link rel="stylesheet" href="assets/css/action-icons.css" />
+        <link rel="stylesheet" href="assets/css/design-system.css" />
+        <link rel="stylesheet" href="assets/css/home.css" />
+        <link rel="stylesheet" href="assets/css/home-refinements.css" />
+        <link rel="stylesheet" href="assets/css/home-testimonials.css" />
+        <link rel="stylesheet" href="assets/css/home-motion.css" />
+        <script src="vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+        <script src="assets/js/front/home.js" defer></script>
+        <script src="assets/js/front/home-testimonials.js" defer></script>
+        <script src="assets/js/front/home-motion.js" defer></script>
+    </head>
+    <body class="td-page">
+        <a class="skip-link" href="#main-content">Skip to content</a>
+        <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <symbol id="icon-search" viewBox="0 0 24 24">
+                <circle cx="10.8" cy="10.8" r="6.8" />
+                <path d="m16 16 4.5 4.5" />
+            </symbol>
+            <symbol id="icon-arrow-right" viewBox="0 0 24 24">
+                <path d="M4 12h15m-6-6 6 6-6 6" />
+            </symbol>
+            <symbol id="icon-arrow-up-right" viewBox="0 0 24 24">
+                <path d="M6 18 18 6M6 6h12v12" />
+            </symbol>
+            <symbol id="icon-book" viewBox="0 0 24 24">
+                <path d="M12 5v15M12 5C8 2 4 3 2 4v15c3-1 6-1 10 1 4-2 7-2 10-1V4c-3-1-7-2-10 1Z" />
+            </symbol>
+            <symbol id="icon-spark" viewBox="0 0 24 24">
+                <path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2Z" />
+            </symbol>
+            <symbol id="icon-user" viewBox="0 0 24 24">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 21v-2a8 8 0 0 1 16 0v2" />
+            </symbol>
+            <symbol id="icon-ticket" viewBox="0 0 24 24">
+                <path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4V5Zm12 0v2m0 3v4m0 3v2" />
+            </symbol>
+            <symbol id="icon-tools" viewBox="0 0 24 24">
+                <path d="M14 6a5 5 0 0 0-6 6L3 17a3 3 0 0 0 4 4l5-5a5 5 0 0 0 6-6l-3 3-4-4 3-3Z" />
+                <path d="m18 2 .6 2.4L21 5l-2.4.6L18 8l-.6-2.4L15 5l2.4-.6L18 2Z" />
+            </symbol>
+            <symbol id="icon-file" viewBox="0 0 24 24">
+                <path d="M14 3H5v18h14V8l-5-5Zm0 0v5h5M8 12h8m-8 4h6" />
+            </symbol>
+            <symbol id="icon-chat" viewBox="0 0 24 24">
+                <path d="M21 11a9 9 0 0 1-9 9H3l1.5-4A9 9 0 1 1 21 11Z" />
+                <path d="M8 11h.01M12 11h.01M16 11h.01" stroke-width="3" />
+            </symbol>
+            <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" /></symbol>
+            <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /></symbol>
+        </svg>
+        <header class="site-header fixed-top">
+            <div class="td-container header-inner">
+                <a class="brand" href="index.html" aria-label="TDesk home"
+                    ><span class="brand-mark" aria-hidden="true">T</span
+                    ><span>TDesk<span class="brand-dot">.</span></span></a
+                >
+                <span class="header-label">Complaint Management</span>
+                <button
+                    class="menu-toggle"
+                    id="site-menu-toggle"
+                    type="button"
+                    aria-controls="site-navigation"
+                    aria-expanded="false"
+                    aria-label="Open navigation"
+                >
+                    <span></span><span></span>
+                </button>
+                <nav class="site-navigation" id="site-navigation" aria-label="Main navigation">
+                    <a href="knowledge-base.html">Basis Pengetahuan</a><a href="#faqs">SSD</a
+                    ><a href="my-tickets.html">Tiket saya</a
+                    ><span class="nav-divider" aria-hidden="true"></span
+                    ><span class="nav-actions"><a class="btn td-button td-button--secondary nav-signin" href="login.html">
+                        <i class="icon fa-solid fa-right-to-bracket" aria-hidden="true"></i>Daftar/Masuk
+                    </a>
+                    <a class="btn td-button td-button--primary nav-contact" href="contact.html"
+                        >Kontak Dukungan
+                        <i class="icon fa-solid fa-arrow-up-right-from-square" aria-hidden="true" ></i></a></span>
+                </nav>
+            </div>
+        </header>
+        <main id="main-content">
+            <section class="hero" aria-labelledby="hero-title">
+                <div class="td-container hero-main">
+                    <div class="hero-copy">
+                        <div class="hero-greeting">
+                            <span class="greeting-line" aria-hidden="true"></span>Malu bertanya sesat di jalan
+                        </div>
+                        <h1 id="hero-title">Anda bertanya.<br />Kami menjawab!.</h1>
+                        <p>
+                            Dari langkah pertama Anda hingga ide besar berikutnya,<br class="desktop-break" />
+                            kami di sini untuk membantu Anda menemukan jawabannya.
+                        </p>
+                        <div class="search-area">
+                            <form class="help-search" id="help-search-form" role="search">
+                                <label class="sr-only" for="help-search">Cari artikel bantuan</label
+                                ><i class="icon search-leading fa-solid fa-magnifying-glass" aria-hidden="true" ></i>
+                                <input
+                                    id="help-search"
+                                    name="q"
+                                    type="search"
+                                    placeholder="What can we help you with?"
+                                    autocomplete="off"
+                                    aria-controls="search-results"
+                                    aria-keyshortcuts="Control+k Meta+k"
+                                />
+                                <kbd class="search-shortcut" aria-hidden="true">Ctrl K</kbd
+                                ><button
+                                    class="search-submit"
+                                    type="submit"
+                                    aria-label="Search help articles"
+                                >
+                                    <i class="icon fa-solid fa-arrow-right" aria-hidden="true" ></i>
+                                </button>
+                            </form>
+                            <p
+                                id="search-announcement"
+                                class="sr-only"
+                                role="status"
+                                aria-live="polite"
+                            ></p>
+                            <section
+                                class="search-results"
+                                id="search-results"
+                                aria-label="Help article search results"
+                                hidden
+                            >
+                                <div class="search-results__header">
+                                    <p id="search-status"></p>
+                                    <button
+                                        id="search-close"
+                                        class="search-close"
+                                        type="button"
+                                        aria-label="Close search results"
+                                    >
+                                        <i class="icon fa-solid fa-xmark" aria-hidden="true" ></i>
+                                    </button>
+                                </div>
+                                <ul id="search-results-list"></ul>
+                            </section>
+                        </div>
+                        <div class="search-suggestions">
+                            <span>Try searching</span
+                            ><button type="button" data-search-query="getting started">
+                                Getting started</button
+                            ><button type="button" data-search-query="account">My account</button
+                            ><button type="button" data-search-query="ticket">Tickets</button>
+                        </div>
+                    </div>
+                    <div class="hero-art" aria-hidden="true">
+                        <div class="art-orbit art-orbit--outer"></div>
+                        <div class="art-orbit art-orbit--inner"></div>
+                        <svg class="art-flourish" viewBox="0 0 72 75" fill="none">
+                            <path
+                                d="m30 2 5 20M61 14 45 31M69 46l-24-3"
+                                stroke="currentColor"
+                                stroke-width="3"
+                                stroke-linecap="round"
+                            />
+                        </svg>
+                        <div class="art-spark">
+                            <svg class="icon"><use href="#icon-spark" /></svg>
+                        </div>
+                        <div class="question-bubble">
+                            <span>?</span><span class="bubble-dot bubble-dot--one"></span
+                            ><span class="bubble-dot bubble-dot--two"></span>
+                        </div>
+                        <div class="answer-sheet">
+                            <div class="answer-sheet__top">
+                                <span class="mini-brand">T</span
+                                ><span>Pertolongan dari TDesk</span
+                                ><svg class="icon"><use href="#icon-spark" /></svg>
+                            </div>
+                            <div class="answer-sheet__title">
+                                Kamu dapat jawaban.<br />Kami dapat cintamu.
+                            </div>
+                            <div class="answer-lines"><span></span><span></span></div>
+                            <div class="answer-sheet__footer">
+                                <span class="answer-check"
+                                    ><i class="icon fa-solid fa-check" aria-hidden="true"></i></span
+                                >Satu pertanyaan terjawab.
+                            </div>
+                        </div>
+                        <div class="solved-badge">
+                            <i class="icon fa-solid fa-check" aria-hidden="true"></i>
+                        </div>
+                        <span class="art-dot art-dot--one"></span
+                        ><span class="art-dot art-dot--two"></span>
+                    </div>
+                </div>
+                <div class="td-container hero-paths">
+                    <a href="#guides"
+                        ><i class="icon sli-book-open" aria-hidden="true" ></i><span
+                            ><strong>Explore the guides</strong
+                            ><small>A clear answer, one read away.</small></span
+                        ><i class="icon path-arrow fa-solid fa-arrow-right" aria-hidden="true" ></i></a
+                    ><a href="my-tickets.html"
+                        ><i class="icon fa-solid fa-ticket" aria-hidden="true" ></i><span
+                            ><strong>Track your tickets</strong
+                            ><small>Pick up where you left off.</small></span
+                        ><i class="icon path-arrow fa-solid fa-arrow-right" aria-hidden="true" ></i></a
+                    ><a href="contact.html"
+                        ><i class="icon fa-regular fa-comment-dots" aria-hidden="true" ></i><span
+                            ><strong>Talk to support</strong
+                            ><small>A little help from the team.</small></span
+                        ><i class="icon path-arrow fa-solid fa-arrow-right" aria-hidden="true" ></i></a>
+                </div>
+            </section>
+            <section class="topics-section td-container" aria-labelledby="topics-title">
+                <div class="section-heading">
+                    <div>
+                        <h2 id="topics-title">A good place to start.</h2>
+                        <p>Find your topic. Find your way forward.</p>
+                    </div>
+                    <a class="td-link" href="knowledge-base.html"
+                        ><span class="td-link__label">Explore the knowledge base</span>
+                        <i class="icon fa-solid fa-arrow-up-right-from-square" aria-hidden="true" ></i></a>
+                </div>
+                <div class="topic-grid">
+                    <button
+                        class="topic-card topic-card--blue"
+                        type="button"
+                        data-topic="getting-started"
+                    >
+                        <span class="topic-card__top"
+                            ><span class="topic-icon"
+                                ><svg class="icon" aria-hidden="true">
+                                    <use href="#icon-spark" /></svg></span
+                            ><span class="topic-count">3 guides</span></span
+                        ><span class="topic-title">Getting started</span
+                        ><span class="topic-description"
+                            >Make yourself at home.<br />
+                            We'll show you around.</span
+                        ><span class="topic-card__bottom"
+                            >Start with the basics
+                            <i class="icon fa-solid fa-arrow-right" aria-hidden="true" ></i></span>
+                    </button>
+                    <button
+                        class="topic-card topic-card--lavender"
+                        type="button"
+                        data-topic="account"
+                    >
+                        <span class="topic-card__top"
+                            ><span class="topic-icon"
+                                ><i class="icon fa-regular fa-user" aria-hidden="true" ></i></span
+                            ><span class="topic-count">3 guides</span></span
+                        ><span class="topic-title">Your account</span
+                        ><span class="topic-description"
+                            >Your details, your space.<br />
+                            Keep everything in order.</span
+                        ><span class="topic-card__bottom"
+                            >Manage your account
+                            <i class="icon fa-solid fa-arrow-right" aria-hidden="true" ></i></span>
+                    </button>
+                    <button class="topic-card topic-card--mint" type="button" data-topic="tickets">
+                        <span class="topic-card__top"
+                            ><span class="topic-icon"
+                                ><i class="icon fa-solid fa-ticket" aria-hidden="true" ></i></span
+                            ><span class="topic-count">3 guides</span></span
+                        ><span class="topic-title">Tickets &amp; replies</span
+                        ><span class="topic-description"
+                            >Keep the conversation going.<br />
+                            Get a little closer to solved.</span
+                        ><span class="topic-card__bottom"
+                            >Find your next step
+                            <i class="icon fa-solid fa-arrow-right" aria-hidden="true" ></i></span>
+                    </button>
+                    <button
+                        class="topic-card topic-card--peach"
+                        type="button"
+                        data-topic="troubleshooting"
+                    >
+                        <span class="topic-card__top"
+                            ><span class="topic-icon"
+                                ><i class="icon sli-wrench" aria-hidden="true" ></i></span
+                            ><span class="topic-count">3 guides</span></span
+                        ><span class="topic-title">Troubleshooting</span
+                        ><span class="topic-description"
+                            >Hit a bump along the way?<br />
+                            Let's work through it.</span
+                        ><span class="topic-card__bottom"
+                            >Get things working
+                            <i class="icon fa-solid fa-arrow-right" aria-hidden="true" ></i></span>
+                    </button>
+                </div>
+                <noscript
+                    ><p>
+                        Browse the <a href="knowledge-base.html">knowledge base</a> for more help.
+                        Enable JavaScript to search and filter the guides on this page.
+                    </p></noscript
+                >
+            </section>
+            <section class="guides-section" id="guides" aria-labelledby="guides-title">
+                <div class="td-container guides-layout">
+                    <div class="guides-intro">
+                        <span class="section-symbol" aria-hidden="true"
+                            ><i class="icon sli-book-open" aria-hidden="true"></i></span>
+                        <h2 id="guides-title">Small reads.<br />Big breakthroughs.</h2>
+                        <p>A few helpful pointers can make all the difference. Start here.</p>
+                        <a class="td-link" href="knowledge-base.html"
+                            ><span class="td-link__label">Visit the knowledge base</span>
+                            <i class="icon fa-solid fa-arrow-up-right-from-square" aria-hidden="true" ></i></a>
+                        <div class="guide-note">
+                            <svg class="icon" aria-hidden="true"><use href="#icon-spark" /></svg
+                            ><span>Less head-scratching.<br />More getting on with your day.</span>
+                        </div>
+                    </div>
+                    <div class="guides-content">
+                        <div
+                            class="guide-filters"
+                            id="guide-filters"
+                            role="group"
+                            aria-label="Filter help guides"
+                        >
+                            <button type="button" data-filter="popular" aria-pressed="true">
+                                Popular</button
+                            ><button
+                                type="button"
+                                data-filter="getting-started"
+                                aria-pressed="false"
+                            >
+                                Getting started</button
+                            ><button type="button" data-filter="account" aria-pressed="false">
+                                Account</button
+                            ><button type="button" data-filter="tickets" aria-pressed="false">
+                                Tickets</button
+                            ><button
+                                type="button"
+                                data-filter="troubleshooting"
+                                aria-pressed="false"
+                            >
+                                Fix a problem</button
+                            ><button type="button" data-filter="all" aria-pressed="false">
+                                All guides
+                            </button>
+                        </div>
+                        <div class="guide-list" id="guide-list">
+                            <a class="guide-row" href="signup.html"
+                                ><span class="guide-row__icon"
+                                    ><i class="icon fa-regular fa-file-lines" aria-hidden="true" ></i></span
+                                ><span class="guide-row__text"
+                                    ><strong>Create your TDesk account</strong
+                                    ><span>Getting started</span></span
+                                ><i class="icon fa-solid fa-arrow-right" aria-hidden="true" ></i></a
+                            ><a class="guide-row" href="my-tickets.html"
+                                ><span class="guide-row__icon"
+                                    ><i class="icon fa-regular fa-file-lines" aria-hidden="true" ></i></span
+                                ><span class="guide-row__text"
+                                    ><strong>Find and follow your support tickets</strong
+                                    ><span>Tickets &amp; replies</span></span
+                                ><i class="icon fa-solid fa-arrow-right" aria-hidden="true" ></i></a
+                            ><a class="guide-row" href="profile.html"
+                                ><span class="guide-row__icon"
+                                    ><i class="icon fa-regular fa-file-lines" aria-hidden="true" ></i></span
+                                ><span class="guide-row__text"
+                                    ><strong>Keep your profile up to date</strong
+                                    ><span>Your account</span></span
+                                ><i class="icon fa-solid fa-arrow-right" aria-hidden="true" ></i></a
+                            ><a class="guide-row" href="contact.html"
+                                ><span class="guide-row__icon"
+                                    ><i class="icon fa-regular fa-file-lines" aria-hidden="true" ></i></span
+                                ><span class="guide-row__text"
+                                    ><strong>Share a problem with the support team</strong
+                                    ><span>Troubleshooting</span></span
+                                ><i class="icon fa-solid fa-arrow-right" aria-hidden="true" ></i></a>
+                        </div>
+                        <nav
+                            class="guide-pagination"
+                            id="guide-pagination"
+                            aria-label="Guide pages"
+                            hidden
+                        >
+                            <button
+                                id="guides-previous"
+                                type="button"
+                                aria-label="Previous guides"
+                                aria-disabled="true"
+                            >
+                                <i class="icon fa-solid fa-arrow-left" aria-hidden="true" ></i>Previous
+                            </button>
+                            <span id="guide-page-label" aria-hidden="true">1 / 3</span>
+                            <button
+                                id="guides-next"
+                                type="button"
+                                aria-label="Next guides"
+                                aria-disabled="false"
+                            >
+                                Next<i class="icon fa-solid fa-arrow-right" aria-hidden="true" ></i>
+                            </button>
+                        </nav>
+                        <p class="sr-only" id="guide-count" role="status" aria-live="polite">
+                            4 guides to help you move forward
+                        </p>
+                    </div>
+                </div>
+            </section>
+            <section class="team-section td-container" id="team" aria-labelledby="team-title">
+                <div class="section-heading">
+                    <div>
+                        <h2 id="team-title">Good people.<br />A little extra help.</h2>
+                        <p>Meet the people on the other side of your question.</p>
+                    </div>
+                    <span class="team-heading-note"
+                        ><i class="icon fa-regular fa-comment-dots" aria-hidden="true" ></i>Support, with a human touch.</span
+                    >
+                </div>
+                <div class="team-grid">
+                    <article class="team-member">
+                        <div class="team-portrait team-portrait--blue" aria-hidden="true">
+                            <span>EW</span><i class="icon fa-regular fa-comment-dots" aria-hidden="true"></i>
+                        </div>
+                        <h3>Evan Wells</h3>
+                        <p>Support</p>
+                    </article>
+                    <article class="team-member">
+                        <div class="team-portrait team-portrait--mint" aria-hidden="true">
+                            <span>JB</span><i class="icon fa-regular fa-comment-dots" aria-hidden="true"></i>
+                        </div>
+                        <h3>John Brown</h3>
+                        <p>Support</p>
+                    </article>
+                    <article class="team-member">
+                        <div class="team-portrait team-portrait--lavender" aria-hidden="true">
+                            <span>AK</span><svg class="icon"><use href="#icon-spark" /></svg>
+                        </div>
+                        <h3>Alex Koch</h3>
+                        <p>Design Engineer</p>
+                    </article>
+                    <article class="team-member">
+                        <div class="team-portrait team-portrait--peach" aria-hidden="true">
+                            <span>TF</span><i class="icon sli-wrench" aria-hidden="true"></i>
+                        </div>
+                        <h3>Tom Farrell</h3>
+                        <p>Developer</p>
+                    </article>
+                    <article class="team-member">
+                        <div class="team-portrait team-portrait--mint" aria-hidden="true">
+                            <span>DS</span><i class="icon sli-wrench" aria-hidden="true"></i>
+                        </div>
+                        <h3>Daniel Shultz</h3>
+                        <p>Developer</p>
+                    </article>
+                    <article class="team-member">
+                        <div class="team-portrait team-portrait--blue" aria-hidden="true">
+                            <span>JB</span><i class="icon fa-regular fa-comment-dots" aria-hidden="true"></i>
+                        </div>
+                        <h3>John Brown</h3>
+                        <p>Support</p>
+                    </article>
+                </div>
+                <div class="team-chat-panel">
+                    <span class="team-chat-icon" aria-hidden="true"
+                        ><i class="icon fa-regular fa-comment-dots" aria-hidden="true"></i></span>
+                    <div>
+                        <h3>Didn't find your answer?</h3>
+                        <p>Let's find the right place to start your conversation.</p>
+                    </div>
+                    <button
+                        id="team-chat-open"
+                        class="btn td-button td-button--primary"
+                        type="button"
+                        aria-haspopup="dialog"
+                    >
+                        Start chat<i class="icon fa-solid fa-arrow-up-right-from-square" aria-hidden="true" ></i>
+                    </button>
+                </div>
+            </section>
+            <section class="testimonials-section td-container" id="customer-reviews" aria-labelledby="reviews-title">
+                <div class="section-heading" data-reveal>
+                    <div>
+                        <h2 id="reviews-title">Good support.<br>In their own words.</h2>
+                        <p>A few words about finding answers and moving forward.</p>
+                    </div>
+                </div>
+                <div class="reviews-shell" data-reveal>
+                    <span class="reviews-quote-mark" aria-hidden="true">“</span>
+                    <div class="review-stage" role="group" aria-roledescription="carousel" aria-label="Customer reviews">
+                        <figure class="review-slide" data-review>
+                            <div class="review-rating" role="img" aria-label="5 out of 5 stars">
+                                <span class="review-rating-stars" aria-hidden="true"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span>
+                                <span class="review-rating-value" aria-hidden="true">5 / 5</span>
+                            </div>
+                            <blockquote class="review-quote"><p>Everything I needed was easy to find. A short guide helped me get unstuck and carry on with my day.</p></blockquote>
+                            <figcaption class="review-author"><span class="review-avatar" aria-hidden="true"><i class="fa-regular fa-user"></i></span><span><strong>Customer review</strong><span>Finding an answer</span></span></figcaption>
+                        </figure>
+                        <figure class="review-slide" data-review hidden inert>
+                            <div class="review-rating" role="img" aria-label="4 out of 5 stars">
+                                <span class="review-rating-stars" aria-hidden="true"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star review-star--inactive"></i></span>
+                                <span class="review-rating-value" aria-hidden="true">4 / 5</span>
+                            </div>
+                            <blockquote class="review-quote"><p>Keeping the whole conversation in one ticket made following up feel simple. I could pick up exactly where I left off.</p></blockquote>
+                            <figcaption class="review-author"><span class="review-avatar review-avatar--lavender" aria-hidden="true"><i class="fa-regular fa-user"></i></span><span><strong>Customer review</strong><span>Keeping track</span></span></figcaption>
+                        </figure>
+                        <figure class="review-slide" data-review hidden inert>
+                            <div class="review-rating" role="img" aria-label="4 out of 5 stars">
+                                <span class="review-rating-stars" aria-hidden="true"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star review-star--inactive"></i></span>
+                                <span class="review-rating-value" aria-hidden="true">4 / 5</span>
+                            </div>
+                            <blockquote class="review-quote"><p>I didn't need to know the technical terms. I could explain the problem in my own words and find the next step.</p></blockquote>
+                            <figcaption class="review-author"><span class="review-avatar review-avatar--peach" aria-hidden="true"><i class="fa-regular fa-user"></i></span><span><strong>Guest review</strong><span>Asking for help</span></span></figcaption>
+                        </figure>
+                        <figure class="review-slide" data-review hidden inert>
+                            <div class="review-rating" role="img" aria-label="5 out of 5 stars">
+                                <span class="review-rating-stars" aria-hidden="true"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span>
+                                <span class="review-rating-value" aria-hidden="true">5 / 5</span>
+                            </div>
+                            <blockquote class="review-quote"><p>A small question, a clear answer, and a much easier afternoon. That's the kind of support I appreciate.</p></blockquote>
+                            <figcaption class="review-author"><span class="review-avatar" aria-hidden="true"><i class="fa-regular fa-user"></i></span><span><strong>Guest review</strong><span>Getting back on track</span></span></figcaption>
+                        </figure>
+                        <figure class="review-slide" data-review hidden inert>
+                            <div class="review-rating" role="img" aria-label="3 out of 5 stars">
+                                <span class="review-rating-stars" aria-hidden="true"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star review-star--inactive"></i><i class="fa-solid fa-star review-star--inactive"></i></span>
+                                <span class="review-rating-value" aria-hidden="true">3 / 5</span>
+                            </div>
+                            <blockquote class="review-quote"><p>It took a little longer to find the right guide, but the steps were clear once I got there. A few more search suggestions would help.</p></blockquote>
+                            <figcaption class="review-author"><span class="review-avatar review-avatar--peach" aria-hidden="true"><i class="fa-regular fa-user"></i></span><span><strong>Customer review</strong><span>Exploring the guides</span></span></figcaption>
+                        </figure>
+                    </div>
+                    <nav class="review-controls" id="review-controls" aria-label="Customer review navigation" hidden>
+                        <button id="review-previous" type="button" aria-label="Previous review" aria-disabled="true"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
+                        <span id="review-page" aria-hidden="true">1 / 5</span>
+                        <button id="review-next" type="button" aria-label="Next review" aria-disabled="false"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+                    </nav>
+                    <p class="sr-only" id="review-status" role="status" aria-live="polite" aria-atomic="true">Review 1 of 5</p>
+                </div>
+            </section>
+            <section class="faq-section td-container" id="faqs" aria-labelledby="faq-title">
+                <div class="faq-intro">
+                    <span class="faq-intro-icon" aria-hidden="true">?</span>
+                    <h2 id="faq-title">A few things<br />you might be wondering.</h2>
+                    <p>You're probably not the only one.<br />Here are a few answers that help.</p>
+                    <a class="td-link" href="contact.html"
+                        ><span class="td-link__label">Ask us something else</span>
+                        <i class="icon fa-solid fa-arrow-up-right-from-square" aria-hidden="true" ></i></a>
+                </div>
+                <div class="faq-list">
+                    <details open>
+                        <summary>
+                            Where should I start if I'm new here?<span
+                                class="faq-toggle"
+                                aria-hidden="true"
+                            ></span>
+                        </summary>
+                        <div class="faq-answer">
+                            <p>
+                                Start with the Getting started guides above. You can explore the
+                                help center without an account, or
+                                <a href="signup.html">create an account</a> to get set up for your
+                                next conversation with support.
+                            </p>
+                        </div>
+                    </details>
+                    <details>
+                        <summary>
+                            How do I find my existing tickets?<span
+                                class="faq-toggle"
+                                aria-hidden="true"
+                            ></span>
+                        </summary>
+                        <div class="faq-answer">
+                            <p>
+                                Head to <a href="my-tickets.html">My tickets</a> to find your
+                                support conversations. Open a ticket to see its details and replies.
+                                If you need help finding the right conversation,
+                                <a href="contact.html">contact the team</a>.
+                            </p>
+                        </div>
+                    </details>
+                    <details>
+                        <summary>
+                            What should I include when I ask for help?<span
+                                class="faq-toggle"
+                                aria-hidden="true"
+                            ></span>
+                        </summary>
+                        <div class="faq-answer">
+                            <p>
+                                Tell us what you were trying to do, what happened instead, and the
+                                steps you've already tried. Include the exact error message when you
+                                can. Leave out passwords, payment details, and other sensitive
+                                information.
+                            </p>
+                        </div>
+                    </details>
+                    <details>
+                        <summary>
+                            Can't find the answer you're looking for?<span
+                                class="faq-toggle"
+                                aria-hidden="true"
+                            ></span>
+                        </summary>
+                        <div class="faq-answer">
+                            <p>
+                                Try a shorter search or browse a different topic. If you're still
+                                stuck, <a href="contact.html">contact support</a> and give the team
+                                a little context. There's no need to have all the technical details
+                                before asking.
+                            </p>
+                        </div>
+                    </details>
+                </div>
+            </section>
+            <section class="support-section td-container" aria-labelledby="support-title">
+                <div class="support-panel">
+                    <div class="support-copy">
+                        <span class="support-label"
+                            ><i class="icon fa-regular fa-comment-dots" aria-hidden="true" ></i>A
+                            conversation can change everything.</span
+                        >
+                        <h2 id="support-title">Some questions<br />need a human.</h2>
+                        <p>
+                            And that's what we're here for. Tell us what's on your mind,<br
+                                class="desktop-break"
+                            />
+                            and let's find the next step together.
+                        </p>
+                        <div class="support-actions">
+                            <a class="btn td-button td-button--light" href="contact.html"
+                                >Let's talk
+                                <i class="icon fa-solid fa-arrow-up-right-from-square" aria-hidden="true" ></i></a
+                            ><a class="support-ticket-link" href="my-tickets.html"
+                                ><span class="td-link__label">View my tickets</span>
+                                <i class="icon fa-solid fa-arrow-right" aria-hidden="true" ></i></a>
+                        </div>
+                    </div>
+                    <div class="support-art" aria-hidden="true">
+                        <div class="support-art-ring"></div>
+                        <div class="support-bubble support-bubble--back">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <div class="support-bubble support-bubble--front">
+                            <svg class="support-smile" viewBox="0 0 120 90" fill="none">
+                                <path
+                                    d="M38 20v13M82 20v13M30 49c15 29 45 29 60 0"
+                                    stroke="currentColor"
+                                    stroke-width="7"
+                                    stroke-linecap="round"
+                                />
+                            </svg>
+                        </div>
+                        <svg class="support-spark icon"><use href="#icon-spark" /></svg>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <footer class="site-footer td-container">
+            <div class="footer-main">
+                <a class="brand" href="index.html" aria-label="TDesk home"
+                    ><span class="brand-mark" aria-hidden="true">T</span
+                    ><span>TDesk<span class="brand-dot">.</span></span></a
+                >
+                <p>A little clarity. A lot of help.</p>
+                <nav aria-label="Footer navigation">
+                    <a href="about-us.html">About TDesk</a><a href="blog.html">Our blog</a
+                    ><a href="contact.html">Get in touch</a><a href="#faqs">FAQs</a>
+                </nav>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 TDesk. Made for moving forward.</span
+                ><span
+                    >Designed with care by <a href="https://www.tatwerat.com/">Tatwerat</a
+                    ><svg class="footer-spark icon" aria-hidden="true">
+                        <use href="#icon-spark" /></svg
+                ></span>
+            </div>
+        </footer>
+        <dialog
+            class="td-dialog team-chat-dialog"
+            id="team-chat-dialog"
+            aria-labelledby="team-chat-title"
+        >
+            <button
+                class="dialog-close"
+                id="team-chat-close"
+                type="button"
+                aria-label="Close support chat"
+            >
+                <i class="icon fa-solid fa-xmark" aria-hidden="true" ></i>
+            </button>
+            <div class="chat-heading">
+                <span class="brand-mark" aria-hidden="true">T</span>
+                <div>
+                    <p>TDesk support</p>
+                    <h2 id="team-chat-title">Let's talk it through.</h2>
+                </div>
+            </div>
+            <div class="chat-greeting">
+                <p>Hi there! What would you like a hand with?</p>
+                <p>
+                    Choose a topic for a quick answer, or open the contact page to send your
+                    question to the team.
+                </p>
+            </div>
+            <div class="chat-topics" role="group" aria-label="Choose a help topic">
+                <button type="button" data-chat-topic="getting-started">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-spark" /></svg>Getting
+                    started
+                </button>
+                <button type="button" data-chat-topic="account">
+                    <i class="icon fa-regular fa-user" aria-hidden="true" ></i>My account
+                </button>
+                <button type="button" data-chat-topic="tickets">
+                    <i class="icon fa-solid fa-ticket" aria-hidden="true" ></i>My tickets
+                </button>
+                <button type="button" data-chat-topic="troubleshooting">
+                    <i class="icon sli-wrench" aria-hidden="true" ></i>Something
+                    isn't working
+                </button>
+            </div>
+            <div class="chat-contact">
+                <a class="btn td-button td-button--primary" href="contact.html"
+                    >Contact the team<i class="icon fa-solid fa-arrow-up-right-from-square" aria-hidden="true" ></i></a
+                ><a class="td-link" href="my-tickets.html"><span class="td-link__label">Open an existing ticket</span></a>
+            </div>
+        </dialog>
+        <dialog class="td-dialog" id="article-dialog" aria-labelledby="article-title">
+            <button
+                class="dialog-close"
+                id="article-close"
+                type="button"
+                aria-label="Close article"
+            >
+                <i class="icon fa-solid fa-xmark" aria-hidden="true" ></i>
+            </button>
+            <p class="article-category" id="article-category"></p>
+            <h2 id="article-title"></h2>
+            <div class="article-content" id="article-content"></div>
+            <div class="dialog-footer">
+                <span>Need a little more help?</span
+                ><a class="td-link" href="contact.html"
+                    ><span class="td-link__label">Contact support</span>
+                    <i class="icon fa-solid fa-arrow-up-right-from-square" aria-hidden="true" ></i></a>
+            </div>
+        </dialog>
+    </body>
+</html>
