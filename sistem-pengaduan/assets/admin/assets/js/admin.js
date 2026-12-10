@@ -26,18 +26,18 @@
   function validationMessage(input) {
     const confirm = input.dataset.confirm && document.getElementById(input.dataset.confirm);
     input.setCustomValidity('');
-    if (input.required && /^(text|search|tel|textarea)$/.test(input.type) && !input.value.trim()) return 'This field is required.';
-    if (confirm && input.value && input.value !== confirm.value) input.setCustomValidity('Passwords must match.');
+    if (input.required && /^(text|search|tel|textarea)$/.test(input.type) && !input.value.trim()) return 'Kolom ini wajib diisi.';
+    if (confirm && input.value && input.value !== confirm.value) input.setCustomValidity('Konfirmasi password tidak cocok.');
     if (input.validity.valid) return '';
     if (input.validity.customError) return input.validationMessage;
-    if (input.validity.valueMissing) return input.type === 'checkbox' ? 'Please check this box to continue.' : input.tagName === 'SELECT' ? 'Choose an option.' : 'This field is required.';
-    if (input.validity.typeMismatch) return input.type === 'email' ? 'Enter a valid email address, such as alex@example.com.' : 'Enter a valid URL, including https://.';
-    if (input.validity.tooShort) return `Use at least ${input.minLength} characters.`;
-    if (input.validity.patternMismatch) return input.dataset.patternMessage || input.title || 'Use the requested format.';
-    if (input.validity.rangeUnderflow) return `Enter a value of at least ${input.min}.`;
-    if (input.validity.rangeOverflow) return `Enter a value no greater than ${input.max}.`;
-    if (input.validity.badInput) return 'Enter a valid number.';
-    return input.validationMessage || 'Check this value.';
+    if (input.validity.valueMissing) return input.type === 'checkbox' ? 'Centang kotak ini untuk melanjutkan.' : input.tagName === 'SELECT' ? 'Pilih salah satu opsi.' : 'Kolom ini wajib diisi.';
+    if (input.validity.typeMismatch) return input.type === 'email' ? 'Masukkan alamat email yang valid, contoh: nama@email.com.' : 'Masukkan URL yang valid, termasuk https://.';
+    if (input.validity.tooShort) return `Minimal ${input.minLength} karakter.`;
+    if (input.validity.patternMismatch) return input.dataset.patternMessage || input.title || 'Gunakan format yang diminta.';
+    if (input.validity.rangeUnderflow) return `Masukkan nilai minimal ${input.min}.`;
+    if (input.validity.rangeOverflow) return `Masukkan nilai maksimal ${input.max}.`;
+    if (input.validity.badInput) return 'Masukkan angka yang valid.';
+    return input.validationMessage || 'Periksa kembali isian ini.';
   }
   function validateField(input) {
     if (input.disabled || !input.willValidate) return true;
@@ -88,16 +88,15 @@
     if(document.body.dataset.page==='index') $('.page-heading h1').textContent=`Welcome back, ${first}`;
   }
   window.Sami.refreshIdentity=refreshIdentity;
-  refreshIdentity();
-  // All template forms are local demonstrations, never GET/POST submissions.
-  $$('form').forEach(form=>form.addEventListener('submit',event=>event.preventDefault()));
+  // [ComplainTrack] refreshIdentity() tidak dipanggil: nama dan inisial pengguna dirender oleh PHP.
+  // [ComplainTrack] Baris bawaan template yang memblokir SEMUA submit form dihapus,
+  // supaya form bisa terkirim ke server PHP.
   $$('form[data-validate]').forEach(form => {
     form.noValidate = true;
     form.addEventListener('submit', event => {
-      event.preventDefault();
-      if (!validate(form)) { const feedback = $('.form-feedback',form); if (feedback) feedback.textContent = ''; return; }
+      // [ComplainTrack] Form dikirim ke server hanya jika semua field valid.
+      if (!validate(form)) { event.preventDefault(); const feedback = $('.form-feedback',form); if (feedback) feedback.textContent = ''; return; }
       form.dispatchEvent(new CustomEvent('sami:valid',{bubbles:true}));
-      if (form.dataset.successMessage) { const feedback = $('.form-feedback',form); if (feedback) feedback.textContent = form.dataset.successMessage; else toast(form.dataset.successMessage); }
     });
     form.addEventListener('input', event => {
       if (event.target.hasAttribute('aria-invalid')) validateField(event.target);
@@ -228,7 +227,7 @@
     if (!table) return;
     const hint=document.createElement('p');
     hint.className='table-scroll-hint'; hint.id=`table-scroll-hint-${index}`;
-    hint.textContent='Scroll sideways to see all columns.';
+    hint.textContent='Geser ke samping untuk melihat semua kolom.';
     region.before(hint);
     const descriptions=(region.getAttribute('aria-describedby')||'').split(' ').filter(Boolean);
     const update=()=>{
