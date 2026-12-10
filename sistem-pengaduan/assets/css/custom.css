@@ -1,3 +1,25 @@
 /* assets/css/custom.css  [Anggota 1]
    Penyesuaian kecil di atas template tdesk. Dimuat PALING AKHIR sehingga
    aturan di sini menimpa CSS template. Tambahkan seperlunya saja. */
+
+/* Logo + nama "ComplainTrack": lebih panjang dari "TDesk", jadi diperkecil
+   agar muat di sidebar (lebar sidebar hanya 224 px di layar sedang). */
+.sidebar .brand {
+  font-size: 21px;
+  letter-spacing: -0.6px;
+  gap: 9px;
+}
+.sidebar .brand-mark {
+  width: 34px;
+  height: 36px;
+  font-size: 18px;
+  letter-spacing: 0;
+  padding-right: 0;
+}
+
+/* Logo di halaman login/registrasi (versi kit-brand dari template) */
+.kit-brand-mark {
+  font-size: 20px;
+  letter-spacing: 0;
+  padding-right: 0;
+}

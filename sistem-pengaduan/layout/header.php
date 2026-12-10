@@ -61,7 +61,7 @@ $aset       = BASE_URL . '/assets/admin';   // akar aset template admin
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#2855e8">
   <title><?= e($judul) ?> | ComplainTrack</title>
-  <link rel="icon" href="<?= $aset ?>/assets/images/favicon.png">
+  <link rel="icon" type="image/svg+xml" href="<?= BASE_URL ?>/assets/img/favicon.svg">
   <link rel="preload" href="<?= $aset ?>/assets/fonts/plus-jakarta-sans/PlusJakartaSans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="<?= $aset ?>/vendor/bootstrap/css/bootstrap.min.css">
   <link rel="stylesheet" href="<?= $aset ?>/assets/css/vendor-icons.min.css">

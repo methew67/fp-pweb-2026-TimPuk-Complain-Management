@@ -46,7 +46,7 @@ foreach ($menu as $m) {
     <div class="sidebar-head">
       <div class="sidebar-brand-row">
         <a class="brand" href="<?= $u ?>/dashboard/index.php" aria-label="Ke dashboard">
-          <span class="brand-mark">T</span><span>TDesk<span class="brand-dot">.</span></span>
+          <span class="brand-mark"><i class="fa-solid fa-check" aria-hidden="true"></i></span><span>Complain<span class="brand-dot">Track</span></span>
         </a>
         <button class="btn icon-button sidebar-close" type="button" id="sidebar-close" aria-label="Tutup navigasi">
           <i class="fa-solid fa-xmark" aria-hidden="true"></i>
