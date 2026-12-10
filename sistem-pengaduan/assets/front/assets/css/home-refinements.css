@@ -1,0 +1,609 @@
+/* Clearer routes, paced guide browsing, and the people behind support. */
+.hero-paths {
+    position: relative;
+    z-index: 1;
+    border-top: 0;
+    gap: 16px;
+    padding-top: 16px;
+    padding-bottom: 30px;
+}
+.hero-paths a {
+    min-width: 0;
+    gap: 14px;
+    padding: 20px;
+    border: 1px solid #d4dff5;
+    border-radius: 14px;
+    background: white;
+    color: var(--td-ink);
+    box-shadow: 0 3px 0 #e2e9fa;
+    transition:
+        border-color 180ms,
+        background-color 180ms,
+        box-shadow 180ms;
+}
+.hero-paths a + a {
+    border-left: 1px solid #d4dff5;
+    padding-left: 20px;
+}
+.hero-paths a:hover {
+    background: #fbfcff;
+    border-color: #94ace7;
+    box-shadow: 0 3px 0 #c7d6f7;
+}
+.hero-paths a > .icon:first-child {
+    width: 24px;
+    height: 24px;
+}
+.hero-paths strong {
+    display: block;
+    color: var(--td-ink);
+    font-weight: 650;
+    font-size: 14px;
+}
+.hero-paths small {
+    display: block;
+    margin-top: 4px;
+    color: var(--td-muted);
+    font-size: 11px;
+}
+.hero-paths .path-arrow {
+    color: var(--td-blue);
+    width: 18px;
+    height: 18px;
+}
+
+.guide-list {
+    min-height: 388px;
+    padding: 6px 16px;
+    background: var(--td-paper);
+    border-radius: 20px;
+}
+.guide-filters {
+    border-bottom: 0;
+}
+.guide-row {
+    padding: 20px 8px;
+    border-bottom: 0;
+    border-radius: 12px;
+    will-change: auto;
+    transition: background-color 180ms ease;
+}
+.guide-row:hover,
+.guide-row:focus-visible {
+    background: #f3f6fb;
+}
+.guide-row:hover strong {
+    color: var(--td-ink);
+}
+.guide-row:focus-visible {
+    outline-offset: -2px;
+}
+.guide-pagination {
+    display: grid;
+    grid-template-columns: 128px 52px 128px;
+    align-items: center;
+    width: max-content;
+    max-width: 100%;
+    gap: 4px;
+    margin: 20px auto 0;
+    padding: 5px;
+    border-radius: 14px;
+    background: #e9eef6;
+}
+.guide-pagination button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 13px;
+    border-radius: 10px;
+    border: 0;
+    background: transparent;
+    color: #344965;
+    font-size: 12px;
+    font-weight: 600;
+    transition:
+        background-color 180ms,
+        color 180ms;
+}
+.guide-pagination button:hover:not([aria-disabled="true"]) {
+    background: var(--td-paper);
+    color: var(--td-ink);
+}
+.guide-pagination button:active:not([aria-disabled="true"]) {
+    background: #dde5f0;
+}
+.guide-pagination .icon {
+    width: 16px;
+    height: 16px;
+}
+.guide-pagination button[aria-disabled="true"] {
+    color: #96a2b5;
+    background: transparent;
+    cursor: default;
+}
+#guide-page-label {
+    display: grid;
+    place-items: center;
+    min-height: 32px;
+    border-radius: 8px;
+    background: #ffffffb8;
+    color: #51627c;
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.team-section {
+    padding-top: 90px;
+    padding-bottom: 12px;
+}
+.team-section .section-heading {
+    align-items: flex-end;
+    margin-bottom: 44px;
+}
+.team-heading-note {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 12px;
+    color: var(--td-muted);
+    padding-bottom: 7px;
+}
+.team-heading-note .icon {
+    width: 20px;
+    height: 20px;
+    color: var(--td-blue);
+}
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 22px;
+}
+.team-member {
+    text-align: center;
+    min-width: 0;
+}
+.team-portrait {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 122px;
+    height: 136px;
+    margin: 0 auto 20px;
+    border-radius: 64px 64px 38px 38px;
+    overflow: visible;
+    color: #365ec5;
+    background: #e7edff;
+    isolation: isolate;
+}
+.team-portrait::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 10px;
+    right: 10px;
+    height: 52px;
+    border-radius: 60px 60px 30px 30px;
+    background: currentColor;
+    opacity: 0.07;
+    z-index: -1;
+}
+.team-portrait > span {
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: -1px;
+}
+.team-portrait > .icon {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    padding: 5px;
+    box-sizing: content-box;
+    right: -8px;
+    bottom: 10px;
+    background: white;
+    border: 1px solid #e5eaf4;
+    border-radius: 12px;
+    transform: rotate(9deg);
+}
+.team-portrait--mint {
+    background: #dff3e9;
+    color: #377d63;
+}
+.team-portrait--lavender {
+    background: #eee6fc;
+    color: #8763b9;
+    border-radius: 38px 38px 64px 64px;
+}
+.team-portrait--peach {
+    background: #ffeddf;
+    color: #a5744d;
+    border-radius: 38px 64px 38px 64px;
+}
+.team-member:nth-child(even) .team-portrait {
+    margin-top: 18px;
+    height: 118px;
+}
+.team-member h3 {
+    font-size: 15px;
+    font-weight: 650;
+    letter-spacing: -0.4px;
+}
+.team-member p {
+    color: var(--td-muted);
+    font-size: 12px;
+    margin-top: 7px;
+}
+.team-chat-panel {
+    display: flex;
+    align-items: center;
+    gap: 19px;
+    padding: 25px 30px;
+    margin-top: 42px;
+    border-radius: 18px;
+    background: var(--td-mist);
+    border: 1px solid #e2e8f8;
+}
+.team-chat-icon {
+    display: grid;
+    place-items: center;
+    width: 47px;
+    height: 47px;
+    background: white;
+    color: var(--td-blue);
+    border: 1px solid #dce5fa;
+    border-radius: 15px;
+    flex-shrink: 0;
+}
+.team-chat-panel h3 {
+    font-size: 18px;
+    font-weight: 650;
+    letter-spacing: -0.5px;
+}
+.team-chat-panel p {
+    margin-top: 5px;
+    font-size: 13px;
+    color: var(--td-muted);
+}
+.team-chat-panel .td-button {
+    margin-left: auto;
+    gap: 23px;
+    white-space: nowrap;
+}
+
+.faq-section {
+    padding-top: 88px;
+    gap: 60px;
+    align-items: start;
+}
+.faq-intro-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 22px;
+    border-radius: 15px 15px 15px 4px;
+    background: #e8eeff;
+    color: var(--td-blue);
+    font-size: 29px;
+    font-weight: 600;
+    transform: rotate(-6deg);
+}
+.faq-intro h2 {
+    font-size: 35px;
+}
+.faq-intro > p {
+    max-width: 30ch;
+}
+.faq-list {
+    display: grid;
+    gap: 12px;
+}
+.faq-list details,
+.faq-list details:first-child {
+    border: 1px solid #e1e7f1;
+    border-radius: 15px;
+    background: #f9fbff;
+    overflow: clip;
+    transition:
+        border-color 180ms,
+        background 180ms;
+}
+.faq-list details[open] {
+    background: white;
+    border-color: #adc0f3;
+    box-shadow: 0 3px 0 #eef2fc;
+}
+.faq-list summary {
+    min-height: 80px;
+    padding: 22px 24px;
+    gap: 18px;
+    font-size: 15px;
+    line-height: 1.6;
+}
+.faq-list details[open] summary {
+    padding-bottom: 13px;
+}
+.faq-list summary:focus-visible {
+    outline-offset: -5px;
+    border-radius: 14px;
+}
+.faq-toggle {
+    width: 28px;
+    height: 28px;
+    background: white;
+    border: 1px solid #e0e7f4;
+    border-radius: 9px;
+}
+.faq-toggle::before,
+.faq-toggle::after {
+    left: 7px;
+    top: 12px;
+}
+.faq-list details[open] .faq-toggle {
+    color: white;
+    background: var(--td-blue);
+    border-color: var(--td-blue);
+}
+.faq-answer p {
+    padding: 0 60px 24px 24px;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.9;
+}
+.faq-answer a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.faq-list details[open] .faq-answer {
+    animation: faq-answer-enter 280ms ease-out;
+}
+@keyframes faq-answer-enter {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.team-chat-dialog {
+    width: min(560px, calc(100% - 40px));
+    padding-top: 38px;
+}
+.chat-heading {
+    display: flex;
+    gap: 13px;
+    align-items: center;
+    padding-right: 32px;
+    margin-bottom: 28px;
+}
+.chat-heading .brand-mark {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+}
+.chat-heading p {
+    font-size: 12px;
+    color: var(--td-muted);
+    margin-bottom: 4px;
+}
+.td-dialog .chat-heading h2 {
+    margin: 0;
+    font-size: 23px;
+    letter-spacing: -0.8px;
+}
+.chat-greeting {
+    background: var(--td-mist);
+    border-radius: 4px 17px 17px 17px;
+    padding: 19px 21px;
+    font-size: 14px;
+    line-height: 1.8;
+}
+.chat-greeting p + p {
+    margin-top: 9px;
+    color: var(--td-muted);
+    font-size: 13px;
+}
+.chat-topics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 20px;
+}
+.chat-topics button {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 14px;
+    min-height: 50px;
+    border: 1px solid var(--td-line);
+    border-radius: 12px;
+    background: white;
+    font-size: 12px;
+    text-align: left;
+}
+.chat-topics button:hover {
+    color: var(--td-blue);
+    border-color: #a4b8ed;
+    background: #f9fbff;
+}
+.chat-topics .icon {
+    width: 19px;
+    height: 19px;
+    color: var(--td-blue);
+}
+.chat-contact {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 8px;
+    border-top: 1px solid var(--td-line);
+    margin-top: 25px;
+    padding-top: 24px;
+}
+.chat-contact .td-button {
+    width: 100%;
+    justify-content: space-between;
+}
+.chat-contact .td-link {
+    font-size: 12px;
+}
+
+@media (max-width: 1000px) {
+    .hero-paths a,
+    .hero-paths a + a {
+        padding: 17px;
+        gap: 10px;
+    }
+    .hero-paths strong {
+        font-size: 12px;
+    }
+    .hero-paths small {
+        font-size: 10px;
+    }
+    .team-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 32px 24px;
+    }
+    .team-member:nth-child(even) .team-portrait {
+        margin-top: 0;
+        height: 136px;
+    }
+    .team-member h3 {
+        font-size: 16px;
+    }
+    .faq-section {
+        gap: 30px;
+    }
+    .faq-intro h2 {
+        font-size: 31px;
+    }
+    .faq-list summary {
+        padding-inline: 20px;
+        font-size: 14px;
+    }
+    .faq-answer p {
+        padding-left: 20px;
+        padding-right: 34px;
+    }
+}
+@media (max-width: 700px) {
+    .hero-paths {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+        padding-bottom: 25px;
+        padding-top: 15px;
+    }
+    .hero-paths a,
+    .hero-paths a + a {
+        width: 100%;
+        padding: 17px 18px;
+        gap: 16px;
+    }
+    .hero-paths strong {
+        font-size: 14px;
+    }
+    .hero-paths small {
+        font-size: 12px;
+    }
+    .hero-paths .path-arrow {
+        margin-left: auto;
+    }
+    .guide-list {
+        min-height: 380px;
+        padding-inline: 10px;
+    }
+    .guide-pagination {
+        grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr);
+        width: min(100%, 326px);
+    }
+    .guide-pagination button {
+        padding-inline: 8px;
+        font-size: 12px;
+    }
+    .team-section {
+        padding-top: 58px;
+    }
+    .team-section .section-heading {
+        align-items: flex-start;
+        gap: 17px;
+        margin-bottom: 32px;
+    }
+    .team-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 32px 16px;
+    }
+    .team-portrait,
+    .team-member:nth-child(even) .team-portrait {
+        width: 115px;
+        height: 127px;
+    }
+    .team-member h3 {
+        font-size: 15px;
+    }
+    .team-heading-note {
+        font-size: 12px;
+    }
+    .team-chat-panel {
+        padding: 23px;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-top: 34px;
+    }
+    .team-chat-panel > div {
+        flex: 1;
+        min-width: 160px;
+    }
+    .team-chat-panel h3 {
+        font-size: 17px;
+    }
+    .team-chat-panel p {
+        font-size: 13px;
+    }
+    .team-chat-panel .td-button {
+        width: 100%;
+        margin: 8px 0 0;
+        justify-content: space-between;
+    }
+    .faq-section {
+        padding-top: 58px;
+        gap: 27px;
+    }
+    .faq-intro h2 {
+        font-size: 32px;
+    }
+    .faq-list summary {
+        min-height: 76px;
+        font-size: 14px;
+        padding: 19px 18px;
+        gap: 12px;
+    }
+    .faq-answer p {
+        font-size: 14px;
+        padding: 0 18px 22px;
+    }
+    .team-chat-dialog {
+        width: calc(100% - 24px);
+        padding-top: 65px;
+    }
+    .td-dialog .chat-heading h2 {
+        font-size: 21px;
+    }
+    .chat-heading {
+        padding-right: 0;
+    }
+    .chat-topics {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .faq-list details[open] .faq-answer {
+        animation: none;
+    }
+}
