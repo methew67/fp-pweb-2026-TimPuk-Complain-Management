@@ -1,7 +1,6 @@
 /* assets/js/app.js  [Anggota 1]
    JavaScript milik aplikasi (dimuat di semua halaman lewat footer.php / auth_footer.php).
-   Validasi form memakai atribut data-validate dari template (lihat admin.js).
-   Isi berikutnya: modal konfirmasi hapus (Hari 4) dan grafik dashboard. */
+   Validasi form memakai atribut data-validate dari template (lihat admin.js). */
 (function () {
   "use strict";
 
@@ -26,4 +25,20 @@
         '" aria-hidden="true"></i>';
     });
   });
+
+  // Modal konfirmasi hapus (layout/modal_hapus.php): isi ID dan nama data
+  // dari tombol yang diklik sebelum modal tampil.
+  var modalHapus = document.getElementById("modal-hapus");
+  if (modalHapus) {
+    modalHapus.addEventListener("show.bs.modal", function (event) {
+      var tombol = event.relatedTarget;
+      if (!tombol) {
+        return;
+      }
+      document.getElementById("hapus-id").value =
+        tombol.getAttribute("data-hapus-id") || "";
+      document.getElementById("hapus-nama").textContent =
+        tombol.getAttribute("data-hapus-nama") || "data ini";
+    });
+  }
 })();
