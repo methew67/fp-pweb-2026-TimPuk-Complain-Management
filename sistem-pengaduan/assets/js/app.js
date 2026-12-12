@@ -26,6 +26,18 @@
     });
   });
 
+  // Konfirmasi password yang password-nya opsional (mis. form ubah pengguna):
+  // kolom konfirmasi otomatis menjadi wajib begitu password diisi.
+  document.querySelectorAll("[data-confirm]").forEach(function (konfirmasi) {
+    var sumber = document.getElementById(konfirmasi.dataset.confirm);
+    if (!sumber || konfirmasi.required) {
+      return;
+    }
+    sumber.addEventListener("input", function () {
+      konfirmasi.required = sumber.value !== "";
+    });
+  });
+
   // Modal konfirmasi hapus (layout/modal_hapus.php): isi ID dan nama data
   // dari tombol yang diklik sebelum modal tampil.
   var modalHapus = document.getElementById("modal-hapus");
