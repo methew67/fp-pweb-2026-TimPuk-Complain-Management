@@ -50,46 +50,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 }
+
+$page_title = 'Cek Status Pengaduan';
+$nav_aktif  = 'cek-status';
+require_once __DIR__ . '/../../layout/publik_header.php';
 ?>
-<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#2855e8">
-  <title>Cek Status Pengaduan | ComplainTrack</title>
-  <link rel="icon" href="<?= e(BASE_URL) ?>/assets/front/images/favicon.png">
-  <link rel="stylesheet" href="<?= e(BASE_URL) ?>/assets/front/vendor/bootstrap/css/bootstrap.min.css">
-  <link rel="stylesheet" href="<?= e(BASE_URL) ?>/assets/front/css/vendor-icons.min.css">
-  <link rel="stylesheet" href="<?= e(BASE_URL) ?>/assets/front/css/action-icons.css">
-  <link rel="stylesheet" href="<?= e(BASE_URL) ?>/assets/front/css/design-system.css">
-  <link rel="stylesheet" href="<?= e(BASE_URL) ?>/assets/front/css/home.css">
-  <link rel="stylesheet" href="<?= e(BASE_URL) ?>/assets/css/custom.css">
-  <script src="<?= e(BASE_URL) ?>/assets/front/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
-</head>
-<body class="td-page">
-  <header class="site-header fixed-top">
-    <div class="td-container header-inner">
-      <a class="brand" href="<?= e(BASE_URL) ?>/index.php">
-        <span class="brand-mark" aria-hidden="true">C</span>
-        <span>ComplainTrack<span class="brand-dot">.</span></span>
-      </a>
-      <span class="header-label">Layanan Pengaduan &amp; Aspirasi</span>
-      <nav class="site-navigation" id="site-navigation" aria-label="Navigasi publik">
-        <a href="<?= e(BASE_URL) ?>/index.php">Beranda</a>
-        <a href="<?= e(BASE_URL) ?>/modules/publik/cek-status.php" aria-current="page">Cek Status</a>
-        <span class="nav-divider" aria-hidden="true"></span>
-        <span class="nav-actions">
-          <a class="btn td-button td-button--secondary nav-signin" href="<?= e(BASE_URL) ?>/modules/auth/login.php">
-            <i class="icon fa-solid fa-right-to-bracket"></i> Masuk
-          </a>
-          <a class="btn td-button td-button--primary nav-contact" href="<?= e(BASE_URL) ?>/modules/auth/register.php">
-            Daftar Pelapor
-          </a>
-        </span>
-      </nav>
-    </div>
-  </header>
 
   <main id="main-content" class="td-container" style="padding-top: 120px; padding-bottom: 80px;">
     <div class="row justify-content-center">
@@ -174,11 +139,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </div>
   </main>
 
-  <footer class="site-footer td-container">
-    <div class="footer-bottom">
-      <span>&copy; 2026 ComplainTrack &mdash; TimPuk</span>
-      <span>Sistem Informasi Manajemen Pengaduan &amp; Aspirasi</span>
-    </div>
-  </footer>
-</body>
-</html>
+<?php require_once __DIR__ . '/../../layout/publik_footer.php'; ?>
