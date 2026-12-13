@@ -6,7 +6,7 @@ $judul = 'Masuk';
 // Alur: kalau $_SERVER['REQUEST_METHOD'] === 'POST' → verifikasi CSRF → ambil
 // $_POST['username'] dan $_POST['password'] → cari di tabel users (prepared
 // statement) → password_verify → session_regenerate_id(true) → isi
-// $_SESSION['id_user'], ['nama_lengkap'], ['role'] → redirect ke dashboard.
+// $_SESSION['user'] = ['id_user' => ..., 'nama_lengkap' => ..., 'role' => ...] → redirect ke dashboard.
 $error = '';                    // isi pesan kesalahan; otomatis tampil di form
 $nilai = ['username' => ''];    // isi ulang kolom username setelah gagal
 // ============ AKHIR BLOK ANGGOTA 3 ====================================
