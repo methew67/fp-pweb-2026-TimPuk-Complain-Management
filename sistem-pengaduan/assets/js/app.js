@@ -38,6 +38,30 @@
     });
   });
 
+  // Menu mobile di halaman publik (layout/publik_header.php): buka/tutup navigasi.
+  var tombolMenu = document.getElementById("site-menu-toggle");
+  var navPublik = document.getElementById("site-navigation");
+  var headerPublik = document.querySelector(".site-header");
+  if (tombolMenu && navPublik && headerPublik) {
+    var aturMenu = function (buka) {
+      tombolMenu.setAttribute("aria-expanded", String(buka));
+      tombolMenu.setAttribute(
+        "aria-label",
+        buka ? "Tutup navigasi" : "Buka navigasi",
+      );
+      navPublik.classList.toggle("is-open", buka);
+    };
+    headerPublik.classList.add("is-enhanced");
+    tombolMenu.addEventListener("click", function () {
+      aturMenu(tombolMenu.getAttribute("aria-expanded") !== "true");
+    });
+    navPublik.addEventListener("click", function (event) {
+      if (event.target.closest("a")) {
+        aturMenu(false);
+      }
+    });
+  }
+
   // Modal konfirmasi hapus (layout/modal_hapus.php): isi ID dan nama data
   // dari tombol yang diklik sebelum modal tampil.
   var modalHapus = document.getElementById("modal-hapus");
