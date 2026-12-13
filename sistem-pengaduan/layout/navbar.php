@@ -1,11 +1,10 @@
 <?php
 /**
  * layout/navbar.php  [Anggota 1]
- * Bilah atas (topbar). Sekaligus MEMBUKA <div class="app-frame"> dan <main>;
- * keduanya ditutup di footer.php.
+ * Bilah atas (topbar) saja. Dipanggil DI DALAM <div class="app-frame">,
+ * sebelum <main>. Variabel $judul, $nama_pengguna, $inisial dari header.php.
  */
 ?>
-  <div class="app-frame">
     <header class="topbar">
       <button class="btn icon-button mobile-menu" id="menu-toggle" type="button"
               aria-controls="application-nav" aria-expanded="false" aria-label="Buka navigasi">
@@ -21,4 +20,3 @@
            aria-label="Profil <?= e($nama_pengguna) ?>"><?= e($inisial) ?></a>
       </div>
     </header>
-    <main class="main-content" id="main-content" tabindex="-1">

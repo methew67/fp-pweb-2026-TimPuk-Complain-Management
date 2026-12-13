@@ -23,3 +23,22 @@
   letter-spacing: 0;
   padding-right: 0;
 }
+
+/* Logo di header dan footer halaman publik (template front) */
+.site-header .brand-mark,
+.site-footer .brand-mark {
+  font-size: 19px;
+  letter-spacing: 0;
+  padding-right: 0;
+}
+@media (max-width: 575px) {
+  .site-header .brand {
+    font-size: 22px;
+  }
+}
+
+/* Kartu langkah di landing page memakai <a>, bukan <button> seperti di template */
+a.topic-card {
+  text-decoration: none;
+  color: inherit;
+}
