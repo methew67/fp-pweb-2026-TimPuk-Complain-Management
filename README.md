@@ -20,13 +20,9 @@ dari **Menunggu** ke **Diproses** lalu **Selesai**.
 
 ```text
 FP-PWEB/
-├── template/            # Template tdesk asli (Anggota 1), acuan tampilan
-│   ├── admin/           #   panel admin (login, tabel, form, grafik, halaman error)
-│   └── front/           #   landing page publik
-├── sistem-pengaduan/    # Aplikasi PHP Native (back end dan integrasi template)
+├── sistem-pengaduan/    # Aplikasi PHP Native 
 ├── tools/               # Skrip penyusun zip siap-deploy
-├── docs/                # PRD, dokumen desain, panduan deploy
-└── history/             # Catatan dan artefak kerja sesi pengembangan, tidak ikut deploy
+└── docs/                # PRD, dokumen desain, panduan deploy          
 ```
 
 Semua aset template sudah disalin ke `sistem-pengaduan/assets/` (`admin/`, `front/`,
