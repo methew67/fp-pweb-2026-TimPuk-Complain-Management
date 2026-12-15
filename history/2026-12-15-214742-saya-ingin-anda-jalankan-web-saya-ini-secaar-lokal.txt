@@ -1,0 +1,1695 @@
+╭─── Claude Code v2.1.210 ─────────────────────────────────────────────────────╮
+│                                          │ Tips for getting started          │
+│               Welcome back!              │ Run /init to create a CLAUDE.md … │
+│                                          │ ───────────────────────────────── │
+│                  ▐▛███▜▌                 │ What's new                        │
+│                 ▝▜█████▛▘                │ Added a live elapsed-time counte… │
+│                   ▘▘ ▝▝                  │ Added a startup warning for `Wri… │
+│                                          │ Fixed `isolation: 'worktree'` su… │
+│       Opus 4.8 · API Usage Billing       │ /release-notes for more           │
+│   ~\Downloads\FP-PWEB\sistem-pengaduan   │                                   │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+
+> saya ingin anda jalankan web saya ini secaar lokal                            
+
+  Thought for 5s (ctrl+o to expand)
+
+● Saya cek dulu isi folder kerja Anda untuk tahu proyek yang mana.
+
+  Thought for 32s, read 1 file, listed 4 directories, ran 10 shell commands (ctrl+o to expand)
+
+● Web-nya ternyata sudah jalan di http://127.0.0.1:8080/. Saya verifikasi
+  database & kelengkapan fiturnya.
+
+  Thought for 9s, ran 4 shell commands (ctrl+o to expand)
+
+● Web Anda sudah berjalan lokal dan berfungsi. Berikut-ringkasan hasil
+  pengecekan saya:
+
+  Status: aktif di http://127.0.0.1:8080/
+
+  ┌──────────┬──────────────────────────────────────────────────────────────┐
+  │ Komponen │                           Kondisi                            │
+  ├──────────┼──────────────────────────────────────────────────────────────┤
+  │ Server   │ php -S 127.0.0.1:8080 -t sistem-pengaduan (PHP 8.4.0 dari    │
+  │          │ Herd) — sudah jalan, PID 3296                                │
+  ├──────────┼──────────────────────────────────────────────────────────────┤
+  │ Database │ MariaDB 10.4.32 (XAMPP, port 3306) — aktif                   │
+  ├──────────┼──────────────────────────────────────────────────────────────┤
+  │ Skema    │ Database complaintrack ada, semua 5 tabel ter-import (users, │
+  │          │  pelapor, pengaduan, kategori, tindak_lanjut)                │
+  ├──────────┼──────────────────────────────────────────────────────────────┤
+  │ Data     │ 6 user, 10 pengaduan (CT-2026-0001…0010), 5 kategori         │
+  │ seed     │                                                              │
+  ├──────────┼──────────────────────────────────────────────────────────────┤
+  │ Rute     │ Beranda 200 · Login 200 · Cek-status 200 · 404 200 ·         │
+  │ inti     │ Dashboard 302 (redirect ke login → guard bekerja)            │
+  └──────────┴──────────────────────────────────────────────────────────────┘
+
+  Akun demo (dari README):
+
+  ┌─────────┬────────────────────────────────┬──────────────┐
+  │  Peran  │            Username            │   Password   │
+  ├─────────┼────────────────────────────────┼──────────────┤
+  │ Admin   │ admin                          │ Admin#2026   │
+  ├─────────┼────────────────────────────────┼──────────────┤
+  │ Petugas │ petugas1 / petugas2            │ Petugas#2026 │
+  ├─────────┼────────────────────────────────┼──────────────┤
+  │ Pelapor │ pelapor1 / pelapor2 / pelapor3 │ Pelapor#2026 │
+  └─────────┴────────────────────────────────┴──────────────┘
+
+  Yang saya belum lakukan: uji login otomatis via curl (classifier keamanan
+  memblokir POST kredensial), jadi please cek manual di browser — buka
+  http://127.0.0.1:8080/ lalu masuk pakai akun di atas.
+
+  Kalau ternyata halaman masih error setelah Anda buka, kabari saya —
+  kemungkinan besar penyebabnya BASE_URL di config/env.php (sekarang kosong,
+  benar untuk akar server) atau session yang belum di-flush. Saya juga bisa
+  membantu restart server kalau perlu.
+
+✻ Churned for 4m 49s
+
+※ recap: Your ComplainTrack PHP site is already running locally at http://127.0.0.1:8080 with its MariaDB database imported and seeded. Next: open that URL in your browser and log in as admin with Admin#2026 to confirm it works. (disable recaps in /config)
+
+> Gunakan Gunakan skill anti-slop, superpowers, context-mode, ponytail, Buatlah 
+  data dummy minimal 30 ya                                                      
+
+  Thought for 6s (ctrl+o to expand)
+
+● Saya cari dulu skill yang Anda maksud, lalu lihat struktur datanya.
+
+  Thought for 30s, searched for 2 patterns, read 3 files, listed 3 directories (ctrl+o to expand)
+
+● Skill(ponytail)
+  ⎿  Successfully loaded skill
+
+● Skill(using-superpowers)
+  ⎿  Successfully loaded skill
+
+  Thought for 6s (ctrl+o to expand)
+
+● Skill(antislop)
+  ⎿  Successfully loaded skill · 5 tools allowed
+
+  Thought for 26s, read 1 file, called plugin:context-mode:context-mode 2 times (ctrl+o to expand)
+
+● Skema DB sudah saya pahami. Dua hal yang menentukan hasil kerja ini, jadi saya
+  konfirmasi dulu:
+
+● User answered Claude's questions:
+  ⎿  · Kapan Anda ingin aturan anti-slop dipakai untuk tugas data dummy ini? → 
+     DURING (Rekomendasi)
+     · Data dummy 30 baris itu untuk tabel mana? → 30 pengaduan + pendukung 
+     (Rekomendasi)
+
+  Thought for 14s (ctrl+o to expand)
+
+● antislop active: during (session override).
+
+  Desain yang saya kerjakan (keputusan proses saya, koreksi saya terima):
+
+  - Berkas baru sistem-pengaduan/database/seed-dummy.sql (bukan append ke
+  complaintrack.sql, karena berkas itu berisi DROP TABLE).
+  - Nomor lanjutan: CT-2026-0012 … CT-2026-0041 untuk 30 pengaduan, tanpa
+  menimpa 10 data seed lama.
+  - Pendukung: pelapor baru (tanpa akun login) + 2 akun petugas + tindak lanjut
+  yang mengikuti status tiap pengaduan.
+
+  Thought for 49s, listed 1 directory, called plugin:context-mode:context-mode 2 times (ctrl+o to expand)
+
+● Sekarang saya tulis berkas seed-nya.
+  ⎿  Error writing file
+
+  Thought for 3m 55s, searched for 5 patterns, read 19 files, ran 9 shell commands (ctrl+o to expand)
+
+● Ketemu: dua baris seed saya mereferensikan pelapor 23 (data pribadi Anda,
+  tidak ada di DB kosong), jadi impor gagal di database uji. Saya ganti ke
+  pelapor seed yang ada.
+
+  Thought for 21s, searched for 1 pattern, ran 3 shell commands (ctrl+o to expand)
+
+● Seed lolos uji di database bersih. Sekarang impor ke database lokal Anda yang
+  aktif.
+
+  Thought for 37s, searched for 1 pattern, read 1 file, ran 7 shell commands (ctrl+o to expand)
+
+● Sekarang saya tambahkan dokumentasinya di README aplikasi.
+
+● Update(README.md)  ⎿  Added 14 lines
+       85  
+       86  `config/env.php` sudah masuk `.gitignore` (tidak ikut ter-comm
+           it).
+       87  
+       88 +### 4.3 Data dummy tambahan                                   
+       89 +                                                              
+       90 +`database/seed-dummy.sql` menambah 30 pengaduan (`CT-2026-0012
+          +` … `CT-2026-0041`),                                          
+       91 +8 pelapor, 2 akun petugas, dan 29 tindak lanjut. Isinya made u
+          +p untuk demo, bukan                                           
+       92 +data orang sungguhan.                                         
+       93 +                                                              
+       94 +```bash                                                       
+       95 +mysql -u root complaintrack < database/seed-dummy.sql         
+       96 +```                                                           
+       97 +                                                              
+       98 +Berkas ini hanya berisi `INSERT`, tidak menghapus data yang su
+          +dah ada, dan                                                  
+       99 +aman dijalankan berulang kali. Id yang dipakai di luar rentang
+          + `AUTO_INCREMENT`                                             
+      100 +saat ini, jadi tidak bertabrakan dengan data yang dibuat lewat
+          + aplikasi.                                                    
+      101 +                                                              
+      102  ---
+      103  
+      104  ## 5. Cara menjalankan
+
+● Update(README.md)
+  ⎿  Added 2 lines
+      137  | Admin | `admin` | `Admin#2026` |
+      138  | Petugas | `petugas1` | `Petugas#2026` |
+      139  | Petugas | `petugas2` | `Petugas#2026` |
+      140 +| Petugas | `petugas3` | `Petugas#2026` |                     
+      141 +| Petugas | `petugas4` | `Petugas#2026` |                     
+      142  | Pelapor | `pelapor1` | `Pelapor#2026` |
+      143  | Pelapor | `pelapor2` | `Pelapor#2026` |
+      144  | Pelapor | `pelapor3` | `Pelapor#2026` |
+
+● Update(README.md)
+  ⎿  Added 2 lines, removed 1 line
+      163  │   ├── koneksi.php       # Koneksi MySQLi, timezone Asia/Jaka
+           rta
+      164  │   └── helpers.php       # Session, guard, CSRF, flash, escap
+           e, transisi status, statistik
+      165  ├── database/
+      166 -│   └── complaintrack.sql # Skema + seed demo                 
+      166 +│   ├── complaintrack.sql # Skema + seed demo                 
+      167 +│   └── seed-dummy.sql    # Data dummy tambahan (opsional)    
+      168  ├── layout/               # Cangkang tampilan
+      169  │   ├── header.php        # <head>, sidebar pemicu, navbar
+      170  │   ├── sidebar.php       # Menu per role
+
+  Thought for 13s, ran 2 shell commands (ctrl+o to expand)
+
+● Update(/c/Users/LEGION/Downloads/FP-PWEB/README.md)
+  ⎿  Added 1 line, removed 1 line
+      132  sistem-pengaduan/
+      133  ├── assets/            # Salinan aset template + assets/css/cu
+           stom.css + assets/js/app.js
+      134  ├── config/            # env.php (lokal), env.example.php, kon
+           eksi.php, helpers.php
+      135 -├── database/          # complaintrack.sql (skema + seed demo)
+      135 +├── database/          # complaintrack.sql (skema + seed demo)
+          +, seed-dummy.sql (data dummy tambahan)                        
+      136  ├── layout/            # header, sidebar, navbar, footer, auth
+           _*, publik_*, modal_hapus
+      137  ├── modules/           # auth, dashboard, pengaduan, tindak-la
+           njut, pelapor, kategori, users, profil, publik
+      138  ├── uploads/lampiran/  # Bukti pengaduan (nama file acak, .hta
+           ccess blokir eksekusi PHP)
+
+  Read 1 file (ctrl+o to expand)
+
+● Update(/c/Users/LEGION/Downloads/FP-PWEB/README.md)
+  ⎿  Added 5 lines
+      63     lalu sesuaikan hostname, nama database, dan kredensial MySQL
+          .
+      64  5. Buka `http://localhost/complaintrack/` di browser.
+      65  
+      66 +Opsional: tambah 30 pengaduan contoh lewat                     
+      67 +`sistem-pengaduan/database/seed-dummy.sql` (hanya `INSERT`, tid
+         +ak menghapus data yang                                         
+      68 +sudah ada). Perintah dan detailnya ada di                      
+      69 +[`sistem-pengaduan/README.md`](sistem-pengaduan/README.md#43-da
+         +ta-dummy-tambahan).                                            
+      70 +                                                               
+      71  ### 3.2 Dengan server bawaan PHP (tanpa Apache)
+      72  
+      73  ```bash
+
+  Thought for 5s, ran 1 shell command (ctrl+o to expand)
+
+● Data dummy sudah jadi dan terverifikasi jalan di aplikasi Anda.
+
+  Yang dibuat
+
+  sistem-pengaduan/database/seed-dummy.sql (berkas baru, hanya INSERT, aman
+  diulang):
+
+  ┌───────────────┬─────────────┬────────────────────────────────────────────┐
+  │     Tabel     │ Jumlah baru │                    Isi                     │
+  ├───────────────┼─────────────┼────────────────────────────────────────────┤
+  │ pengaduan     │ 30          │ CT-2026-0012 … CT-2026-0041                │
+  ├───────────────┼─────────────┼────────────────────────────────────────────┤
+  │ pelapor       │ 8           │ Tanpa akun login, dicatat admin            │
+  ├───────────────┼─────────────┼────────────────────────────────────────────┤
+  │ users         │ 2           │ petugas3, petugas4 (password Petugas#2026) │
+  ├───────────────┼─────────────┼────────────────────────────────────────────┤
+  │ tindak_lanjut │ 29          │ Mengikuti status tiap pengaduan            │
+  └───────────────┴─────────────┴────────────────────────────────────────────┘
+
+  Status akhir di DB: 14 Menunggu, 15 Diproses, 12 Selesai. Sebar kategori:
+  Fasilitas 11, TI 11, Akademik 8, Pelayanan 7, Keamanan 4. Jenis laporan: 27
+  Pengaduan, 14 Aspirasi.
+
+  Dokumentasi ditambahkan di sistem-pengaduan/README.md (bagian 4.3, tabel akun,
+  struktur folder) dan README.md repo.
+
+  Hasil verifikasi
+
+  - Impor di DB kosong: bersih, FK utuh, 0 kode duplikat, 0 pengaduan tanpa
+  tindak lanjut.
+  - Status konsisten: status tiap pengaduan sama dengan tindak lanjut
+  terakhirnya. (CT-2026-0003 dari seed lama masih punya ketidakcocokan, itu data
+  bawaan Anda, bukan dari seed baru.)
+  - Jalur aplikasi: / 200, login 200, cek-status 200, error 403/404 200.
+  - Uji end-to-end: CT-2026-0012 + no HP pelapor → judul "Lampu koridor gedung
+  rektor padam sejak malam", kategori Fasilitas, status Menunggu. CT-2026-0041 →
+  "Saran: ditambah titik cctv di bagian belakang perpustakaan", status Selesai.
+  - Landing page menampilkan "41 laporan".
+  - Data pribadi Anda (CT-2026-0011, pelapor Karastawi) tidak tersentuh.
+
+  Delivery Gate (scoped, data + copy)
+
+  ┌─────────────────────────┬───────────────────────────────────────────────┐
+  │         Aturan          │                    Status                     │
+  ├─────────────────────────┼───────────────────────────────────────────────┤
+  │ R-02 em dash            │ PASS, file seed ASCII semua, 0 em dash        │
+  ├─────────────────────────┼───────────────────────────────────────────────┤
+  │ R-38 konten jujur       │ PASS, teks berlabel made up di header berkas  │
+  │                         │ dan di README                                 │
+  ├─────────────────────────┼───────────────────────────────────────────────┤
+  │ R-17 angka              │ PASS, angka pada halaman tetap dari hitungan  │
+  │                         │ DB, tidak ada statistik tambahan              │
+  ├─────────────────────────┼───────────────────────────────────────────────┤
+  │ R-35 dijalankan         │ PASS, impor + 5 rute + 2 tiket dilacak lewat  │
+  │                         │ UI publik                                     │
+  ├─────────────────────────┼───────────────────────────────────────────────┤
+  │ R-33 tanpa patch script │ PASS, SQL ditulis langsung, bukan hasil       │
+  │                         │ rewrite script                                │
+  ├─────────────────────────┼───────────────────────────────────────────────┤
+  │ Blok lain (visual,      │ N/A, tidak ada UI yang disentuh               │
+  │ dials, navigasi)        │                                               │
+  └─────────────────────────┴───────────────────────────────────────────────┘
+
+  Catatan ponytail: saya tidak membuat tabel/seed terpisah per tabel, tidak
+  menambah kolom, dan tidak menyentuh kode PHP. Satu hal yang belum saya cek:
+  halaman daftar pengaduan di area admin, karena login via curl diblokir
+  classifier keamanan. Cek manual di
+  http://127.0.0.1:8080/modules/auth/login.php pakai admin / Admin#2026.
+
+✻ Crunched for 17m 52s
+
+> Sekarang perbarui md nya dan pastikan ant ai slop, unduh dan gunakan npx      
+  skills add https://github.com/onewave-ai/claude-skills --skill                
+  api-documentation-writer dan npx skills add                                   
+  https://github.com/mattpocock/skills --skill writing-for-agents biar anti ai  
+  slop                                                                          
+
+  Thought for 25s, ran 2 shell commands (ctrl+o to expand)
+
+● Kedua skill terpasang. Sekarang saya baca aturannya.
+
+  Thought for 1m 28s, searched for 2 patterns, read 2 files, listed 1 directory, called plugin:context-mode:context-mode 6 times, ran 1 shell command (ctrl+o to expand)
+
+● Sekarang saya tulis ulang README root dengan prinsip anti-slop (tanpa em dash,
+  tanpa klaim tanpa bukti, satu sumber kebenaran) dan quick start yang bisa
+  langsung di-copy.
+
+● Write(/c/Users/LEGION/Downloads/FP-PWEB/README.md)
+  ⎿  Added 143 lines, removed 98 lines
+       1 -# ComplainTrack — Sistem Informasi Pengaduan dan Aspirasi      
+       1 +# ComplainTrack: Sistem Informasi Pengaduan dan Aspirasi       
+       2  
+       3 -Aplikasi web untuk mencatat, mengelola, dan memantau pengaduan 
+         -serta aspirasi secara tertib.                                  
+       4 -Pelapor mendaftar akun, mengirim pengaduan beserta lampiran buk
+         -ti, lalu memantau statusnya.                                   
+       5 -Petugas dan admin menanggapi lewat tindak lanjut sehingga statu
+         -s bergerak dari                                                
+       6 -**Menunggu → Diproses → Selesai**.                             
+       3 +Aplikasi web untuk mencatat, mengelola, dan memantau pengaduan 
+         +serta aspirasi.                                                
+       4 +Pelapor mendaftar akun, mengirim pengaduan beserta lampiran buk
+         +ti, lalu memantau                                              
+       5 +statusnya. Petugas dan admin menanggapi lewat tindak lanjut seh
+         +ingga status bergerak                                          
+       6 +dari **Menunggu** ke **Diproses** lalu **Selesai**.            
+       7  
+       8  | | |
+       9  | --- | --- |
+      10  | **Mata kuliah** | Pemrograman Web: Ujian Praktik Berbasis Pro
+          ject (Soal 9: Complaint Management) |
+      11 -| **Tim** | TimPuk (Anggota 1: front end · Anggota 2: modul pen
+         -gaduan & tindak lanjut · Anggota 3: back end, database, integra
+         -si) |                                                          
+      11 +| **Tim** | TimPuk (Anggota 1: front end, Anggota 2: modul peng
+         +aduan dan tindak lanjut, Anggota 3: back end, database, integra
+         +si) |                                                          
+      12  | **PRD** | [`docs/PRD.md`](docs/PRD.md) |
+      13 -| **Dokumen desain back end** | [`docs/superpowers/specs/2026-1
+         -2-15-backend-complaintrack-design.md`](docs/superpowers/specs/2
+         -026-12-15-backend-complaintrack-design.md) |                   
+      13 +| **Desain back end** | [`docs/superpowers/specs/2026-12-15-bac
+         +kend-complaintrack-design.md`](docs/superpowers/specs/2026-12-1
+         +5-backend-complaintrack-design.md) |                           
+      14 +| **Dokumentasi aplikasi** | [`sistem-pengaduan/README.md`](sis
+         +tem-pengaduan/README.md) |                                     
+      15  
+      16  ---
+      17  
+     ...
+      19  
+      20  ```text
+      21  FP-PWEB/
+      21 -├── template/            # Template tdesk asli (Anggota 1) — ac
+         -uan tampilan                                                   
+      22 +├── template/            # Template tdesk asli (Anggota 1), acu
+         +an tampilan                                                    
+      23  │   ├── admin/           #   panel admin (login, tabel, form, g
+          rafik, halaman error)
+      24  │   └── front/           #   landing page publik
+      24 -├── sistem-pengaduan/    # Aplikasi PHP Native (backend + integ
+         -rasi template)                                                 
+      25 +├── sistem-pengaduan/    # Aplikasi PHP Native (back end dan in
+         +tegrasi template)                                              
+      26  ├── docs/                # PRD dan dokumen desain
+      26 -└── history/             # Catatan & artefak kerja sesi pengemb
+         -angan (tidak ikut deploy)                                      
+      27 +└── history/             # Catatan dan artefak kerja sesi penge
+         +mbangan, tidak ikut deploy                                     
+      28  ```
+      29  
+      29 -Semua aset template sudah disalin ke `sistem-pengaduan/assets/`
+         - (`admin/`, `front/`, `css/`, `js/`, `img/`)                   
+      30 -sehingga aplikasi tidak bergantung pada folder `template/` saat
+         - dijalankan.                                                   
+      30 +Semua aset template sudah disalin ke `sistem-pengaduan/assets/`
+         + (`admin/`, `front/`,                                          
+      31 +`css/`, `js/`, `img/`) sehingga aplikasi tidak bergantung pada 
+         +folder `template/`                                             
+      32 +saat dijalankan.                                               
+      33  
+      34  ---
+      35  
+     ...
+       37  
+       38  | Lapisan | Teknologi |
+       39  | --- | --- |
+       38 -| Back end | PHP Native 8.x (tanpa framework), MySQLi |       
+       39 -| Basis data | MySQL / MariaDB 10.4 (InnoDB, `utf8mb4_unicode_
+          -ci`) |                                                        
+       40 -| Front end | HTML5, CSS, JavaScript, Bootstrap 5, Chart.js 4.
+          -4.1 (CDN) |                                                   
+       41 -| Tampilan | Template tdesk (folio `template/admin` dan `templ
+          -ate/front`) |                                                 
+       42 -| Server lokal | XAMPP (Apache + MariaDB + PHP) |             
+       40 +| Back end | PHP Native 8.x tanpa framework, MySQLi |         
+       41 +| Basis data | MySQL atau MariaDB 10.4, InnoDB, `utf8mb4_unico
+          +de_ci` |                                                      
+       42 +| Front end | HTML5, CSS, JavaScript, Bootstrap 5, Chart.js 4.
+          +4.1 dari CDN |                                                
+       43 +| Tampilan | Template tdesk, folio `template/admin` dan `templ
+          +ate/front` |                                                  
+       44 +| Server lokal | XAMPP (Apache, MariaDB, PHP) atau server bawa
+          +an PHP |                                                      
+       45  
+       46 +Tidak ada dependensi npm, Composer, atau framework PHP. Seluru
+          +h aset sudah berada                                           
+       47 +di dalam repository, jadi tidak perlu proses build.           
+       48 +                                                              
+       49  ---
+       50  
+       51  ## 3. Menjalankan aplikasi
+       52  
+       48 -### 3.1 Dengan XAMPP (cara utama)                             
+       53 +### 3.1 XAMPP                                                 
+       54  
+       50 -1. Salin folder aplikasi ke `C:\xampp\htdocs\complaintrack` (a
+          -tau folder web server Anda).                                  
+       51 -2. Jalankan **Apache** dan **MySQL** dari XAMPP.              
+       52 -3. Buat database `complaintrack` lalu impor `sistem-pengaduan/
+          -database/complaintrack.sql`                                   
+       53 -   lewat phpMyAdmin, atau lewat terminal:                     
+       55 +1. Salin folder `sistem-pengaduan/` ke `C:\xampp\htdocs\compla
+          +intrack`, atau ke folder                                      
+       56 +   web server Anda.                                           
+       57  
+       58     ```bash
+       59 +   cp -r sistem-pengaduan /c/xampp/htdocs/complaintrack       
+       60 +   ```                                                        
+       61 +                                                              
+       62 +   Cek: folder `C:\xampp\htdocs\complaintrack\config\koneksi.p
+          +hp` ada.                                                      
+       63 +                                                              
+       64 +2. Jalankan Apache dan MySQL dari XAMPP.                      
+       65 +                                                              
+       66 +   Cek: `http://localhost/phpmyadmin/` terbuka dan daftar data
+          +base menampilkan                                              
+       67 +   `complaintrack` setelah langkah 3.                         
+       68 +                                                              
+       69 +3. Buat database lalu impor skema dan data contoh.            
+       70 +                                                              
+       71 +   ```bash                                                    
+       72     mysql -u root < sistem-pengaduan/database/complaintrack.sql
+       73     ```
+       74  
+       59 -   > Berkas SQL memakai `DROP TABLE IF EXISTS`. **Backup datab
+          -ase yang ada lebih dulu**                                     
+       60 -   > bila tidak ingin isinya hilang.                          
+       75 +   Berkas ini memakai `DROP TABLE IF EXISTS`, jadi isinya hila
+          +ng. Backup dulu                                               
+       76 +   bila database Anda sudah berisi data.                      
+       77  
+       62 -4. Salin `sistem-pengaduan/config/env.example.php` menjadi `si
+          -stem-pengaduan/config/env.php`,                               
+       63 -   lalu sesuaikan hostname, nama database, dan kredensial MySQ
+          -L.                                                            
+       64 -5. Buka `http://localhost/complaintrack/` di browser.         
+       78 +   Cek: `mysql -u root complaintrack -e "SELECT COUNT(*) FROM 
+          +pengaduan;"` keluar                                           
+       79 +   angka `10`.                                                
+       80  
+       66 -Opsional: tambah 30 pengaduan contoh lewat                    
+       67 -`sistem-pengaduan/database/seed-dummy.sql` (hanya `INSERT`, ti
+          -dak menghapus data yang                                       
+       68 -sudah ada). Perintah dan detailnya ada di                     
+       69 -[`sistem-pengaduan/README.md`](sistem-pengaduan/README.md#43-d
+          -ata-dummy-tambahan).                                          
+       81 +4. Salin berkas konfigurasi lalu sesuaikan kredensialnya.     
+       82  
+       71 -### 3.2 Dengan server bawaan PHP (tanpa Apache)               
+       83 +   ```bash                                                    
+       84 +   cp sistem-pengaduan/config/env.example.php sistem-pengaduan
+          +/config/env.php                                               
+       85 +   ```                                                        
+       86  
+       87 +   Yang wajib diubah hanya `DB_USER`, `DB_PASS`, dan `DB_NAME`
+          +. `BASE_URL` dibiarkan                                        
+       88 +   kosong selama aplikasi berada di akar web server.          
+       89 +                                                              
+       90 +   Cek: `config/env.php` ada dan password MySQL Anda sudah ter
+          +tulis di `DB_PASS`.                                           
+       91 +                                                              
+       92 +5. Buka `http://localhost/complaintrack/`.                    
+       93 +                                                              
+       94 +   Cek: landing page menampilkan kartu "Total pengaduan" dan t
+          +ombol "Cek Status".                                           
+       95 +                                                              
+       96 +### 3.2 Server bawaan PHP                                     
+       97 +                                                              
+       98 +Tanpa Apache, tapi MySQL tetap harus berjalan.                
+       99 +                                                              
+      100  ```bash
+      101  cd sistem-pengaduan
+      102  php -S localhost:8080 -t .
+      103  ```
+      104  
+       78 -Buka `http://localhost:8080/`. Server bawaan PHP mengabaikan `
+          -.htaccess`, jadi aturan                                       
+       79 -"folder unggahan tidak boleh mengeksekusi PHP" hanya berlaku d
+          -i Apache/XAMPP.                                               
+      105 +Buka `http://localhost:8080/`.                                
+      106  
+       81 -### 3.3 Konfigurasi                                           
+      107 +Cek: halaman `/modules/auth/login.php` membuka halaman login, 
+          +dan `/modules/publik/cek-status.php`                          
+      108 +membuka formulir pelacakan tiket.                             
+      109  
+       83 -Semua konfigurasi ada di `sistem-pengaduan/config/env.php`:   
+      110 +Server bawaan PHP mengabaikan `.htaccess`, jadi aturan "folder
+          + unggahan tidak boleh                                         
+      111 +mengeksekusi PHP" hanya berlaku di Apache atau XAMPP. Lapisan 
+          +lain (daftar putih                                            
+      112 +ekstensi, pemeriksaan MIME, nama berkas acak) tetap berlaku di
+          + keduanya.                                                    
+      113  
+       85 -| Kunci | Nilai bawaan | Keterangan |                         
+       86 -| --- | --- | --- |                                           
+       87 -| `DB_HOST` | `127.0.0.1` | Host MySQL/MariaDB |              
+       88 -| `DB_PORT` | `3306` | Port MySQL/MariaDB |                   
+       89 -| `DB_NAME` | `complaintrack` | Nama database |               
+       90 -| `DB_USER` | `root` | Username MySQL |                       
+       91 -| `DB_PASS` | *(kosong)* | Password MySQL |                   
+       92 -| `BASE_URL` | `''` | Kosong bila aplikasi di akar server; isi
+          - `/sistem-pengaduan` bila di subfolder |                      
+      114 +### 3.3 Data contoh tambahan                                  
+      115  
+       94 -`config/env.php` **tidak di-commit** (masuk `.gitignore`) kare
+          -na berisi kredensial.                                         
+       95 -Hanya `config/env.example.php` yang masuk repository.         
+      116 +Butuh lebih banyak data untuk mencoba filter, grafik, dan pagi
+          +nation. Berkas berikut                                        
+      117 +menambah 30 pengaduan, 8 pelapor, 2 akun petugas, dan 29 tinda
+          +k lanjut.                                                     
+      118  
+      119 +```bash                                                       
+      120 +mysql -u root complaintrack < sistem-pengaduan/database/seed-d
+          +ummy.sql                                                      
+      121 +```                                                           
+      122 +                                                              
+      123 +Berkas ini hanya berisi `INSERT`, tidak menghapus data yang su
+          +dah ada, dan aman                                             
+      124 +dijalankan berulang kali. Detailnya ada di                    
+      125 +[§4.3 sistem-pengaduan/README.md](sistem-pengaduan/README.md#4
+          +3-data-dummy-tambahan).                                       
+      126 +                                                              
+      127 +Cek: `mysql -u root complaintrack -e "SELECT COUNT(*) FROM pen
+          +gaduan;"` keluar angka                                        
+      128 +`41`.                                                         
+      129 +                                                              
+      130 +### 3.4 Konfigurasi                                           
+      131 +                                                              
+      132 +Semua konfigurasi ada di `sistem-pengaduan/config/env.php`. `c
+          +onfig/env.php` tidak                                          
+      133 +di-commit karena berisi kredensial; hanya `config/env.example.
+          +php` yang masuk                                               
+      134 +repository. Tabel lengkap seluruh kunci konfigurasi ada di    
+      135 +[§4.2 sistem-pengaduan/README.md](sistem-pengaduan/README.md#4
+          +2-konfigurasi-aplikasi).                                      
+      136 +                                                              
+      137  ---
+      138  
+      139  ## 4. Akun demo
+      140  
+      101 -| Peran | Username | Password | Nama |                        
+      102 -| --- | --- | --- | --- |                                     
+      103 -| Admin | `admin` | `Admin#2026` | Administrator Sistem |     
+      104 -| Petugas | `petugas1` | `Petugas#2026` | Matthew Adrian |    
+      105 -| Petugas | `petugas2` | `Petugas#2026` | Irsyad Akbar |      
+      106 -| Pelapor | `pelapor1` | `Pelapor#2026` | Budi Santoso |      
+      107 -| Pelapor | `pelapor2` | `Pelapor#2026` | Siti Aisyah |       
+      108 -| Pelapor | `pelapor3` | `Pelapor#2026` | Rizky Pratama |     
+      141 +| Peran | Username | Password |                               
+      142 +| --- | --- | --- |                                           
+      143 +| Admin | `admin` | `Admin#2026` |                            
+      144 +| Petugas | `petugas1`, `petugas2`, `petugas3`, `petugas4` | `
+          +Petugas#2026` |                                               
+      145 +| Pelapor | `pelapor1`, `pelapor2`, `pelapor3` | `Pelapor#2026
+          +` |                                                           
+      146  
+      110 -> Akun demo untuk penilaian lokal. **Ganti password sebelum ap
+          -likasi dipasang di hosting publik.**                          
+      147 +Masuk sebagai admin dengan `admin` / `Admin#2026`. Daftar leng
+          +kap beserta nama lengkap                                      
+      148 +ada di [§6 sistem-pengaduan/README.md](sistem-pengaduan/README
+          +.md#6-akun-demo).                                             
+      149  
+      150 +Ganti password akun demo sebelum aplikasi dipasang di hosting 
+          +publik.                                                       
+      151 +                                                              
+      152  ---
+      153  
+      154  ## 5. Modul aplikasi
+      155  
+      116 -| Modul | Berkas | Peran | Ringkasan |                        
+      117 -| --- | --- | --- | --- |                                     
+      118 -| Publik | `index.php` | Pengunjung | Landing page: hero, alur
+          -, ringkasan status pengaduan, form cek status |               
+      119 -| Publik | `modules/publik/cek-status.php` | Pengunjung | Laca
+          -k tiket dengan kode + nomor HP, tanpa login |                 
+      120 -| Auth | `modules/auth/` | Semua | Login (username), registras
+          -i pelapor, logout |                                           
+      121 -| Dashboard | `modules/dashboard/index.php` | Semua | Kartu st
+          -atistik, grafik per kategori, grafik 12 bulan, 5 pengaduan ter
+          -baru |                                                        
+      122 -| Pengaduan | `modules/pengaduan/` | Semua | Daftar + pencaria
+          -n + filter + pagination, tambah (lampiran), detail (linimasa),
+          - ubah, hapus |                                                
+      123 -| Tindak lanjut | `modules/tindak-lanjut/` | Petugas, Admin | 
+          -Tanggapan + perubahan status (transaksi), ubah teks tanggapan 
+          -|                                                             
+      124 -| Pelapor | `modules/pelapor/` | Admin (CRUD), Petugas (lihat)
+          - | Data pelapor dengan pencarian dan pagination |             
+      125 -| Kategori | `modules/kategori/` | Admin (CRUD), Petugas (liha
+          -t) | Kategori pengaduan |                                     
+      126 -| Pengguna | `modules/users/` | Admin | Akun petugas/admin, at
+          -ur ulang password |                                           
+      127 -| Profil | `modules/profil/index.php` | Semua | Ubah data diri
+          - dan ganti password |                                         
+      156 +| Modul | Peran | Fungsi |                                    
+      157 +| --- | --- | --- |                                           
+      158 +| Publik | Pengunjung | Landing page, ringkasan status pengadu
+          +an, pelacakan tiket tanpa login |                             
+      159 +| Auth | Semua | Login dengan username, registrasi pelapor, lo
+          +gout |                                                        
+      160 +| Dashboard | Semua | Kartu statistik, grafik per kategori, gr
+          +afik 12 bulan, pengaduan terbaru |                            
+      161 +| Pengaduan | Semua | Daftar, pencarian, filter, pagination, t
+          +ambah dengan lampiran, detail, ubah, hapus |                  
+      162 +| Tindak lanjut | Petugas, Admin | Tanggapan dan perubahan sta
+          +tus dalam satu transaksi, ubah teks tanggapan |               
+      163 +| Pelapor | Admin (CRUD), Petugas (lihat) | Data pelapor denga
+          +n pencarian dan pagination |                                  
+      164 +| Kategori | Admin (CRUD), Petugas (lihat) | Kategori pengadua
+          +n |                                                           
+      165 +| Pengguna | Admin | Akun petugas dan admin, atur ulang passwo
+          +rd |                                                          
+      166 +| Profil | Semua | Ubah data diri, ganti password |           
+      167  
+      129 -Hak akses mengikuti matriks PRD §5.2 dan **diverifikasi di ser
+          -ver** pada setiap halaman dan                                 
+      130 -setiap aksi POST, bukan hanya dengan menyembunyikan tombol.   
+      168 +Hak akses mengikuti matriks PRD §5.2 dan diverifikasi di serve
+          +r pada setiap halaman dan                                     
+      169 +setiap aksi POST, bukan hanya dengan menyembunyikan tombol. Ri
+          +ncian rute, parameter,                                        
+      170 +dan respons tiap modul ada di                                 
+      171 +[§8 sistem-pengaduan/README.md](sistem-pengaduan/README.md#8-p
+          +enjelasan-modul).                                             
+      172  
+      173  ---
+      174  
+     ...
+      176  
+      177  ```text
+      178  sistem-pengaduan/
+      138 -├── assets/            # Salinan aset template + assets/css/cu
+          -stom.css + assets/js/app.js                                   
+      179 +├── assets/            # Aset template, assets/css/custom.css,
+          + assets/js/app.js                                             
+      180  ├── config/            # env.php (lokal), env.example.php, kon
+           eksi.php, helpers.php
+      140 -├── database/          # complaintrack.sql (skema + seed demo)
+          -, seed-dummy.sql (data dummy tambahan)                        
+      181 +├── database/          # complaintrack.sql (skema dan data con
+          +toh), seed-dummy.sql                                          
+      182  ├── layout/            # header, sidebar, navbar, footer, auth
+           _*, publik_*, modal_hapus
+      183  ├── modules/           # auth, dashboard, pengaduan, tindak-la
+           njut, pelapor, kategori, users, profil, publik
+      143 -├── uploads/lampiran/  # Bukti pengaduan (nama file acak, .hta
+          -ccess blokir eksekusi PHP)                                    
+      184 +├── uploads/lampiran/  # Bukti pengaduan (nama berkas acak, .h
+          +taccess blokir eksekusi PHP)                                  
+      185  ├── index.php          # Landing page
+      145 -├── error-403.php      # Halaman akses ditolak (standalone, me
+          -ngikuti template)                                             
+      146 -├── error-404.php      # Halaman tidak ditemukan (standalone, 
+          -mengikuti template)                                           
+      147 -└── README.md          # Dokumentasi aplikasi (cara pakai, str
+          -uktur, pengujian)                                             
+      186 +├── error-403.php      # Halaman akses ditolak                
+      187 +├── error-404.php      # Halaman tidak ditemukan              
+      188 +└── README.md          # Dokumentasi aplikasi                 
+      189  ```
+      190  
+      150 -Detail lengkap ada di [`sistem-pengaduan/README.md`](sistem-pe
+          -ngaduan/README.md).                                           
+      151 -                                                              
+      191  ---
+      192  
+      193  ## 7. Pengujian
+      194  
+      156 -Backend sudah diuji otomatis terhadap server yang berjalan (`p
+          -hp -S`).                                                      
+      157 -Skrip uji ada di `history/test/`:                             
+      195 +Skrip uji ada di `history/test/` dan dijalankan terhadap serve
+          +r yang sedang berjalan.                                       
+      196  
+      197  | Skrip | Cakupan |
+      198  | --- | --- |
+      161 -| `smoke.sh` | Halaman publik, guard login/role per peran, IDO
+          -R, CSRF, transisi status, metode HTTP |                       
+      199 +| `smoke.sh` | Halaman publik, guard login dan role per peran,
+          + IDOR, CSRF, transisi status, metode HTTP |                   
+      200  | `fungsional.sh` | Registrasi, unggah lampiran, tindak lanjut
+           , CRUD data master, cek status publik, XSS, SQL injection, pro
+           fil |
+      201  | `fungsional2.sh` | Skenario uji PRD §13 (TC-03, TC-08, TC-10
+           , TC-16, TC-20, TC-21, TC-23) |
+      164 -| `keamanan.sh` | SQL injection, XSS, CSRF, matriks role, IDOR
+          -, session/autentikasi, upload, transisi status, hapus berelasi
+          - |                                                            
+      165 -| `visual.js` | Tangkapan layar + pemeriksaan layout pada 360 
+          -/ 768 / 1366 px memakai Chrome DevTools Protocol |            
+      166 -| `cek_bind_param.php` | Pemeriksa statis jumlah tipe `bind_pa
+          -ram` vs jumlah argumen |                                      
+      167 -| `bersihkan.sh` | Pembersihan data uji (hanya data yang dicat
+          -at skrip uji) |                                               
+      168 -| `jalankan_semua.sh` | Menjalankan seluruh perkakas uji di at
+          -as berurutan |                                                
+      202 +| `keamanan.sh` | SQL injection, XSS, CSRF, matriks role, IDOR
+          +, session, upload, transisi status, hapus berelasi |          
+      203 +| `visual.js` | Tangkapan layar plus pemeriksaan layout pada 3
+          +60, 768, dan 1366 px memakai Chrome DevTools Protocol |       
+      204 +| `cek_bind_param.php` | Pemeriksa statis jumlah tipe `bind_pa
+          +ram` versus jumlah argumen |                                  
+      205 +| `bersihkan.sh` | Pembersihan data uji, hanya data yang dicat
+          +at skrip uji |                                                
+      206 +| `jalankan_semua.sh` | Menjalankan lint dan seluruh skrip di 
+          +atas berurutan |                                              
+      207  
+      170 -> Skrip uji mengubah isi database. Jalankan `bersihkan.sh` (ot
+          -omatis dipanggil                                              
+      171 -> oleh skrip) atau pulihkan dari `history/backup/` bila perlu.
+      208 +```bash                                                       
+      209 +bash history/test/jalankan_semua.sh                           
+      210 +bash history/test/jalankan_semua.sh --tanpa-visual   # tanpa p
+          +engujian visual                                               
+      211 +```                                                           
+      212  
+      173 -Status pengujian terakhir dan daftar masalah yang masih terbuk
+          -a ada di                                                      
+      174 -[`sistem-pengaduan/README.md`](sistem-pengaduan/README.md#10-s
+          -tatus-pengujian).                                             
+      213 +Skrip uji mengubah isi database. `bersihkan.sh` dipanggil otom
+          +atis oleh setiap skrip,                                       
+      214 +dan salinan database sebelum pengujian ada di `history/backup/
+          +`.                                                            
+      215  
+      216 +Hasil pengujian terakhir, daftar skenario yang sudah dan belum
+          + diuji, ada di                                                
+      217 +[§10 sistem-pengaduan/README.md](sistem-pengaduan/README.md#10
+          +-status-pengujian).                                           
+      218 +                                                              
+      219  ---
+      220  
+      221  ## 8. Keamanan
+      222  
+      180 -- Prepared statement (`mysqli::prepare` + `bind_param`) untuk 
+          -seluruh query berinput.                                       
+      223 +- Prepared statement (`mysqli::prepare` dengan `bind_param`) u
+          +ntuk seluruh query berinput.                                  
+      224  - Password disimpan dengan `password_hash()` dan diperiksa den
+           gan `password_verify()`.
+      182 -- Seluruh output dari database/form dicetak lewat `e()` (`html
+          -specialchars`, `ENT_QUOTES`).                                 
+      183 -- Token CSRF pada setiap proses POST, diverifikasi di server (
+          -`verifikasi_csrf()`).                                         
+      184 -- `session_regenerate_id(true)` setelah login, `session_destro
+          -y()` saat keluar, cookie `HttpOnly` + `SameSite=Lax`.         
+      225 +- Seluruh output dari database dan formulir dicetak lewat `e()
+          +` (`htmlspecialchars` dengan `ENT_QUOTES`).                   
+      226 +- Token CSRF pada setiap proses POST, diverifikasi di server l
+          +ewat `verifikasi_csrf()`.                                     
+      227 +- `session_regenerate_id(true)` setelah login, `session_destro
+          +y()` saat keluar, cookie `HttpOnly` dan `SameSite=Lax`.       
+      228  - Sesi idle diputus setelah 30 menit tanpa aktivitas.
+      186 -- Unggahan divalidasi dengan MIME (`finfo`), ekstensi, dan bat
+          -as 5 MB; nama file diganti acak;                              
+      187 -  folder unggahan diblokir agar tidak mengeksekusi PHP.       
+      188 -- Otorisasi "milik sendiri" (IDOR) dicek di server untuk selur
+          -uh data pengaduan pelapor.                                    
+      229 +- Unggahan divalidasi dengan MIME (`finfo`), ekstensi, dan bat
+          +as 5 MB. Nama berkas diganti acak dan folder unggahan diblokir
+          + agar tidak mengeksekusi PHP.                                 
+      230 +- Otorisasi kepemilikan dicek di server untuk seluruh data pen
+          +gaduan pelapor, jadi IDOR tidak cukup dengan menyembunyikan to
+          +mbol.                                                         
+      231  
+      232 +Matriks ancaman dan penanganannya lengkap ada di              
+      233 +[§9 sistem-pengaduan/README.md](sistem-pengaduan/README.md#9-k
+          +eamanan-yang-diterapkan).                                     
+      234 +                                                              
+      235  ---
+      236  
+      237  ## 9. Lisensi dan atribusi
+      238  
+      239  Tampilan memakai template **tdesk** (folder `template/` dan `s
+           istem-pengaduan/assets/`).
+      240  Font memakai Plus Jakarta Sans (SIL Open Font License, berkas 
+           lisensi disertakan).
+      196 -Bootstrap, Font Awesome, Simple Line Icons, dan Jodit menyerta
+          -kan berkas lisensi masing-masing                              
+      197 -di dalam folder `vendor/`.                                    
+      241 +Bootstrap, Font Awesome, Simple Line Icons, dan Jodit menyerta
+          +kan berkas lisensi                                            
+      242 +masing-masing di dalam folder `vendor/`.                      
+
+  Thought for 32s, read 1 file, called plugin:context-mode:context-mode, ran 1 shell command (ctrl+o to expand)
+  ⎿  2 skills available
+
+● Update(README.md)
+  ⎿  Added 23 lines, removed 20 lines
+      103  
+      104  ## 5. Cara menjalankan
+      105  
+      106 -### 5.1 XAMPP                                                 
+      106 +Langkah lengkap sudah ada di                                  
+      107 +[README.md repository §3](../README.md#3-menjalankan-aplikasi)
+          +. Yang berikut hanya                                          
+      108 +bagian yang khusus menyangkut aplikasi ini.                   
+      109  
+      108 -1. Salin folder `sistem-pengaduan/` ke `C:\xampp\htdocs\compla
+          -intrack`.                                                     
+      109 -2. Jalankan Apache dan MySQL.                                 
+      110 -3. Impor `database/complaintrack.sql` lewat phpMyAdmin.       
+      111 -4. Buat `config/env.php` sesuai langkah sebelumnya.           
+      112 -5. Buka `http://localhost/complaintrack/`.                    
+      110 +### 5.1 Server bawaan PHP                                     
+      111  
+      114 -### 5.2 Server bawaan PHP                                     
+      115 -                                                              
+      112  ```bash
+      113  cd sistem-pengaduan
+      114  php -S localhost:8080 -t .
+     ...
+      117  Buka `http://localhost:8080/`.
+      118  
+      119  > `php -S` mengabaikan `.htaccess`. Kontrol "folder unggahan t
+           idak boleh mengeksekusi PHP"
+      124 -> hanya berlaku di Apache/XAMPP.                              
+      120 +> hanya berlaku di Apache/XAMPP. Daftar putih ekstensi, pemeri
+          +ksaan MIME, dan nama                                          
+      121 +> berkas acak tetap berlaku di keduanya.                      
+      122  
+      126 -### 5.3 Lokasi di subfolder                                   
+      123 +### 5.2 Lokasi di subfolder                                   
+      124  
+      125  Bila aplikasi diletakkan di subfolder (mis. `http://localhost/
+           proyek/complaintrack/`),
+      126  isi `BASE_URL` dengan `/proyek/complaintrack` supaya seluruh t
+           autan dan aset benar.
+      127  
+      128 +Cek: `curl -s http://localhost:8080/ | grep assets/` menampilk
+          +an tag `<link>`                                               
+      129 +dengan awalan `/proyek/complaintrack/assets/`.                
+      130 +                                                              
+      131  ---
+      132  
+      133  ## 6. Akun demo
+      134  
+      135 -| Peran | Username | Password |                               
+      136 -| --- | --- | --- |                                           
+      137 -| Admin | `admin` | `Admin#2026` |                            
+      138 -| Petugas | `petugas1` | `Petugas#2026` |                     
+      139 -| Petugas | `petugas2` | `Petugas#2026` |                     
+      140 -| Petugas | `petugas3` | `Petugas#2026` |                     
+      141 -| Petugas | `petugas4` | `Petugas#2026` |                     
+      142 -| Pelapor | `pelapor1` | `Pelapor#2026` |                     
+      143 -| Pelapor | `pelapor2` | `Pelapor#2026` |                     
+      144 -| Pelapor | `pelapor3` | `Pelapor#2026` |                     
+      135 +| Peran | Username | Password | Nama lengkap |                
+      136 +| --- | --- | --- | --- |                                     
+      137 +| Admin | `admin` | `Admin#2026` | Administrator Sistem |     
+      138 +| Petugas | `petugas1` | `Petugas#2026` | Matthew Adrian |    
+      139 +| Petugas | `petugas2` | `Petugas#2026` | Irsyad Akbar |      
+      140 +| Petugas | `petugas3` | `Petugas#2026` | Melinda Sari |      
+      141 +| Petugas | `petugas4` | `Petugas#2026` | Yusuf Hamzah |      
+      142 +| Pelapor | `pelapor1` | `Pelapor#2026` | Budi Santoso |      
+      143 +| Pelapor | `pelapor2` | `Pelapor#2026` | Siti Aisyah |       
+      144 +| Pelapor | `pelapor3` | `Pelapor#2026` | Rizky Pratama |     
+      145  
+      146 +`petugas3` dan `petugas4` dibuat oleh `database/seed-dummy.sql
+          +`, jadi keduanya                                              
+      147 +hanya ada setelah berkas itu diimpor.                         
+      148 +                                                              
+      149  Ganti password akun demo sebelum aplikasi dipublikasikan.
+      150  
+      151  ---
+
+  Thought for 43s, read 1 file, called plugin:context-mode:context-mode 2 times (ctrl+o to expand)
+
+● Update(README.md)
+  ⎿  Added 61 lines
+      273  ditampilkan selalu "Data tidak ditemukan" (tidak membocorkan m
+           ana yang salah) dan data
+      274  pribadi pelapor tidak pernah ditampilkan.
+      275  
+      276 +### 8.9 Rute, parameter, dan respons                          
+      277 +                                                              
+      278 +Semua rute adalah berkas PHP yang dipanggil lewat peramban, bu
+          +kan endpoint API.                                             
+      279 +Aturannya: `GET` untuk membaca, `POST` untuk menulis, dan seti
+          +ap `POST` wajib                                               
+      280 +disertai `csrf_token` dari `csrf_field()`. Token dibaca dari f
+          +ormulir, bukan dari                                           
+      281 +URL.                                                          
+      282 +                                                              
+      283 +| Rute | Metode | Akses | Parameter | Respons |               
+      284 +| --- | --- | --- | --- | --- |                               
+      285 +| `/` | GET | Pengunjung | - | 200, landing page dengan ringka
+          +san status pengaduan |                                        
+      286 +| `/modules/publik/cek-status.php` | GET, POST | Pengunjung | 
+          +`kode_pengaduan`, `no_hp` | 200 dengan rincian tiket, atau 200
+          + dengan pesan "Data tidak ditemukan" |                        
+      287 +| `/modules/auth/login.php` | GET, POST | Pengunjung | `userna
+          +me`, `password` | 302 ke dashboard bila benar, 200 dengan pesa
+          +n galat bila salah |                                          
+      288 +| `/modules/auth/register.php` | GET, POST | Pengunjung | `nam
+          +a_lengkap`, `username`, `email`, `no_hp`, `password`, `konfirm
+          +asi_password` | 302 ke login bila berhasil, 200 dengan pesan v
+          +alidasi bila gagal |                                          
+      289 +| `/modules/auth/logout.php` | GET | Semua | - | 302 ke login,
+          + sesi dihapus |                                               
+      290 +| `/modules/dashboard/index.php` | GET | Semua | - | 200 setel
+          +ah login, 302 ke login bila belum masuk |                     
+      291 +| `/modules/pengaduan/index.php` | GET | Semua | `q`, `status`
+          +, `id_kategori`, `jenis_laporan`, `prioritas`, `tgl_mulai`, `t
+          +gl_selesai`, `page` | 200 daftar pengaduan, 302 ke login bila 
+          +belum masuk |                                                 
+      292 +| `/modules/pengaduan/tambah.php` | GET, POST | Pelapor | `jud
+          +ul_pengaduan`, `isi_pengaduan`, `id_kategori`, `jenis_laporan`
+          +, `lokasi`, `tanggal_pengaduan`, `prioritas`, berkas `lampiran
+          +` | 302 ke detail tiket bila tersimpan, 200 dengan pesan valid
+          +asi bila ditolak |                                            
+      293 +| `/modules/pengaduan/detail.php` | GET | Semua | `id` | 200 u
+          +ntuk pengaduan yang boleh dilihat, 403 untuk pengaduan orang l
+          +ain, 404 bila id tidak ada |                                  
+      294 +| `/modules/pengaduan/edit.php` | GET, POST | Semua | `id` dan
+          + sama seperti `tambah.php` | 200 formulir, 302 setelah simpan,
+          + 403 bila pengaduan milik orang lain atau statusnya `Selesai` 
+          +|                                                             
+      295 +| `/modules/pengaduan/hapus.php` | POST | Semua | `id_pengadua
+          +n` | 302 ke daftar setelah dihapus, 403 bila bukan pemilik |  
+      296 +| `/modules/tindak-lanjut/simpan.php` | POST | Petugas, Admin 
+          +| `id_pengaduan`, `status_progress`, `tanggapan` | 302 ke deta
+          +il, 403 bila transisi status tidak sah |                      
+      297 +| `/modules/tindak-lanjut/edit.php` | POST | Petugas, Admin | 
+          +`id_pengaduan`, `id_tindak_lanjut`, `tanggapan` | 302 ke detai
+          +l |                                                           
+      298 +| `/modules/pelapor/` | GET, POST | Admin, Petugas | `nama_pel
+          +apor`, `no_identitas`, `email`, `no_hp`, `alamat` | 200 daftar
+          +, 302 setelah simpan |                                        
+      299 +| `/modules/kategori/` | GET, POST | Admin, Petugas | `nama_ka
+          +tegori`, `deskripsi` | 200 daftar, 302 setelah simpan |       
+      300 +| `/modules/users/` | GET, POST | Admin | `username`, `nama_le
+          +ngkap`, `email`, `password`, `konfirmasi_password`, `role` | 2
+          +00 daftar, 302 setelah simpan |                               
+      301 +| `/modules/profil/index.php` | GET, POST | Semua | `aksi` (`p
+          +rofil` atau `password`), `nama_lengkap`, `email`, `no_hp`, `pa
+          +ssword_lama`, `password_baru`, `konfirmasi_baru` | 200 formuli
+          +r, 302 setelah simpan |                                       
+      302 +                                                              
+      303 +Contoh yang benar-benar dipakai, dari isi database lokal:     
+      304 +                                                              
+      305 +```bash                                                       
+      306 +curl -s -c jar.txt http://127.0.0.1:8080/modules/publik/cek-st
+          +atus.php \                                                    
+      307 +  | grep -o 'name="csrf_token" value="[^"]*"'                 
+      308 +# name="csrf_token" value="ec9b710e1a0f..."                   
+      309 +                                                              
+      310 +curl -s -b jar.txt -X POST http://127.0.0.1:8080/modules/publi
+          +k/cek-status.php \                                            
+      311 +  -d "csrf_token=ec9b710e1a0f..." \                           
+      312 +  -d "kode_pengaduan=CT-2026-0012" \                          
+      313 +  -d "no_hp=081312450987"                                     
+      314 +```                                                           
+      315 +                                                              
+      316 +```text                                                       
+      317 +Tiket: CT-2026-0012                                           
+      318 +Lampu koridor gedung rektor padam sejak malam                 
+      319 +Kategori: Fasilitas                                           
+      320 +Status: Menunggu                                              
+      321 +```                                                           
+      322 +                                                              
+      323 +Kode dan nomor HP harus berpasangan. Nomor HP yang salah tidak
+          + menghasilkan                                                 
+      324 +tanggapan berbeda, halaman tetap menjawab "Data tidak ditemuka
+          +n".                                                           
+      325 +                                                              
+      326 +Kode status yang dipakai aplikasi:                            
+      327 +                                                              
+      328 +| Kode | Arti | Pemicu |                                      
+      329 +| --- | --- | --- |                                           
+      330 +| 200 | Berhasil | Halaman dirender |                         
+      331 +| 302 | Pengalihan | Sudah login, atau proses selesai lalu dia
+          +rahkan |                                                      
+      332 +| 403 | Akses ditolak | Role tidak sesuai, atau pengaduan mili
+          +k orang lain |                                                
+      333 +| 404 | Tidak ditemukan | Id pengaduan tidak ada |            
+      334 +| 405 | Metode tidak diizinkan | Endpoint yang hanya menerima 
+          +POST dipanggil dengan GET |                                   
+      335 +| 419 | Token CSRF tidak cocok | Formulir dimuat lama lalu dik
+          +irim ulang |                                                  
+      336 +                                                              
+      337  ---
+      338  
+      339  ## 9. Keamanan yang diterapkan
+
+  Thought for 6s, read 1 file (ctrl+o to expand)
+
+● API Error: Request rejected (429) · Batas kuota tercapai: 5 jam 
+  (250.80/250.00 unit). Coba lagi setelah pemakaian turun di bawah 
+  batas.
+
+✻ Cooked for 8m 59s
+
+> lanjutkan!                                                                    
+
+  Thought for 8s (ctrl+o to expand)
+
+● Lanjut. Saya bereskan §10 (duplikasi + fakta DB yang sudah berubah).
+
+● Update(README.md)
+  ⎿  Added 8 lines, removed 7 lines
+      356  
+      357  ## 10. Status pengujian
+      358  
+      359 -Pengujian dijalankan pada **2026-12-15** terhadap server `php 
+          --S 127.0.0.1:8080` dengan                                     
+      360 -MariaDB 10.4.32 dan PHP 8.4.0.                                
+      361 -                                                              
+      359  ### 10.1 Hasil
+      360  
+      361  Pengujian dijalankan pada **2026-12-15** terhadap server `php 
+           -S 127.0.0.1:8080` dengan
+      365 -MariaDB 10.4.32 dan PHP 8.4.0, memakai database `complaintrack
+          -` yang sudah berisi data seed                                 
+      366 -(5 kategori, 5 pelapor, 10 pengaduan, 8 tindak lanjut, 6 pengg
+          -una). Setiap skrip                                            
+      367 -mengubah data pengujian sementara lalu membersihkannya kembali
+          -; isi database setelah                                        
+      368 -pengujian diverifikasi identik dengan data seed.              
+      362 +MariaDB 10.4.32 dan PHP 8.4.0. Database `complaintrack` saat i
+          +tu berisi data seed saja                                      
+      363 +(5 kategori, 5 pelapor, 10 pengaduan, 8 tindak lanjut, 6 pengg
+          +una). Setiap skrip mengubah                                   
+      364 +data pengujian sementara lalu membersihkannya kembali, dan isi
+          + database setelah pengujian                                   
+      365 +diverifikasi identik dengan data seed.                        
+      366  
+      367  | Kelompok | Jumlah PASS | Jumlah FAIL |
+      368  | --- | --- | --- |
+     ...
+      376  
+      377  Total: **577 pemeriksaan PASS, 0 FAIL**.
+      378  
+      379 +Angka di atas berasal dari berkas hasil di `history/test/*_out
+          +.txt`. Pengujian ini                                          
+      380 +belum dijalankan ulang setelah `database/seed-dummy.sql` diimp
+          +or, jadi angkanya                                             
+      381 +menggambarkan kondisi database yang hanya berisi data seed.   
+      382 +                                                              
+      383  Menjalankan seluruh pengujian sekaligus:
+      384  
+      385  ```bash
+
+  Thought for 6s, read 1 file (ctrl+o to expand)
+
+● Update(README.md)
+  ⎿  Added 6 lines, removed 2 lines
+      442  - Notifikasi email/WhatsApp, ekspor PDF/Excel, dan LAPORAN AKT
+           IVITAS tidak ada (di luar lingkup PRD).
+      443  - Halaman detail pelapor (FR-PLP-03, prioritas C) sengaja tida
+           k dibuat.
+      444  - Saat verifikasi, database `complaintrack` berisi 9 baris sis
+           a pengujian dari sesi yang
+      445 -  terputus (judul "Paginated Uji Nomor N"). Baris tersebut dib
+          -ersihkan dan database                                         
+      445 +  terputus (judul "Paginated Uji Nomor N"). Baris tersebut dib
+          +ersihkan, dan database                                        
+      446    dipulihkan ke isi persis `database/complaintrack.sql`.
+      447 +- Setelah pengujian, `database/seed-dummy.sql` diimpor ke data
+          +base yang sama, jadi isi                                      
+      448 +  database sekarang adalah data seed ditambah 30 pengaduan dum
+          +my, 8 pelapor, 2 akun                                         
+      449 +  petugas, dan 29 tindak lanjut. Angka 577 PASS pada §10.1 bel
+          +um dihitung ulang setelah                                     
+      450 +  impor tersebut.                                             
+      451  
+      452  Catatan audit desain: pemeriksaan `impeccable detect` terhadap
+            server yang berjalan
+      453  menemukan beberapa catatan yang **berasal dari template tdesk*
+           *, bukan dari kode
+      450 -aplikasi. teks 10 px pada label peran di sidebar (`.sidebar-us
+          -er small` di                                                  
+      454 +aplikasi. Teks 10 px pada label peran di sidebar (`.sidebar-us
+          +er small` di                                                  
+      455  `admin.css`), font Plus Jakarta Sans, kontras warna pasangan b
+           iru template
+      456  (4,4:1 terhadap syarat 4,5:1), dan dekorasi `.question-bubble`
+            pada landing page.
+      457  Ke-39 berkas CSS/JS di `assets/` sudah diverifikasi identik de
+           ngan `template/`
+● Sekarang saya tambahkan entri riwayat untuk sesi ini.
+
+  Read 1 file (ctrl+o to expand)
+
+● Update(README.md)
+  ⎿  Added 1 line, removed 1 line
+      475  
+      476  ### 11.2 Sesi ini (pengujian & dokumentasi)
+      477  
+      478 -Tidak ada perubahan pada logika backend. seluruh perbaikan ada
+          - pada perkakas uji,                                           
+      478 +Tidak ada perubahan pada logika backend. Seluruh perbaikan ada
+          + pada perkakas uji,                                           
+      479  dokumentasi, dan dua perbaikan semantik di markup. Kode backen
+           d lolos PHP lint, lolos
+      480  pemeriksaan `bind_param`, dan seluruh 577 pemeriksaan otomatis
+            berhasil.
+      481  
+
+  Read 1 file (ctrl+o to expand)
+
+● Update(README.md)
+  ⎿  Added 18 lines
+      496  | `modules/pengaduan/index.php`, `modules/pengaduan/detail.php
+           ` | Judul modal memakai `<h5>` sehingga hierarki heading melom
+           pat dari `<h1>` ke `<h5>` (ditemukan audit desain), dan dialog
+            tidak punya `aria-labelledby` | Judul modal menjadi `<h2 clas
+           s="modal-title fs-5">` + `aria-labelledby`, mengikuti pola `la
+           yout/modal_hapus.php` yang sudah ada. Ukuran huruf tetap 20 px
+            |
+      497  | `history/test/visual.js` | Pengujian visual tidak pernah mem
+           buka modal | Ditambah pemeriksaan buka modal, tag judul, nama 
+           aksesibel, dan overflow pada 3 lebar layar |
+      498  
+      499 +### 11.3 Sesi data dummy dan penulisan ulang dokumentasi      
+      500 +                                                              
+      501 +Tidak ada perubahan pada kode aplikasi. Sesi ini menambah data
+          + contoh dan merapikan                                         
+      502 +kedua berkas README.                                          
+      503 +                                                              
+      504 +| Berkas | Masalah | Perbaikan |                              
+      505 +| --- | --- | --- |                                           
+      506 +| `database/seed-dummy.sql` (baru) | Data seed hanya 10 pengad
+          +uan, jadi filter, grafik, dan pagination belum bisa dicoba den
+          +gan benar | Ditambah 30 pengaduan (`CT-2026-0012` sampai `CT-2
+          +026-0041`), 8 pelapor, 2 akun petugas, dan 29 tindak lanjut. H
+          +anya `INSERT`, id di luar rentang `AUTO_INCREMENT`, aman diula
+          +ng |                                                          
+      507 +| `database/seed-dummy.sql` | Dua baris awal menunjuk `id_pela
+          +por` 23 yang hanya ada di database lokal, jadi impor ke databa
+          +se bersih gagal | Kedua baris diarahkan ke pelapor hasil seed 
+          +(`id_pelapor` 5 dan 4) |                                      
+      508 +| `README.md` (root) dan `README.md` (aplikasi) | Isi yang sam
+          +a muncul di dua berkas (tabel akun demo, konfigurasi, struktur
+          + folder, cara menjalankan) dan sudah berbeda satu sama lain: a
+          +kun `petugas3` dan `petugas4` hanya ada di salah satu | Tiap i
+          +si dipindah ke satu sumber. Root jadi pintu masuk dengan quick
+          + start, aplikasi jadi referensi rinci |                       
+      509 +| `README.md` (root) | Langkah menjalankan tidak punya cara me
+          +mastikan berhasil, sehingga kesalahan baru ketahuan setelah ha
+          +laman dibuka | Tiap langkah diberi satu baris "Cek:" dengan pe
+          +rintah atau hasil yang harus terlihat |                       
+      510 +| `README.md` (root) | Tabel akun demo tidak menyebut `petugas
+          +3` dan `petugas4` | Akun demo jadi satu tabel di §6 README apl
+          +ikasi, root menunjuk ke sana |                                
+      511 +| `README.md` (root) | Bagian "Modul aplikasi" hanya menyebut 
+          +nama berkas | Ringkasan peran per modul, rincian rute ada di §
+          +8 README aplikasi |                                           
+      512 +| `README.md` (aplikasi) | Tidak ada daftar rute, parameter, d
+          +an kode status | Ditambah §8.9 berisi tabel rute, contoh permi
+          +ntaan nyata, dan tabel kode status 200, 302, 403, 404, 405, 41
+          +9 |                                                           
+      513 +| `README.md` (aplikasi) | Paragraf pengantar §10 terulang di 
+          +§10.1 | Paragraf ganda dihapus |                              
+      514 +| `README.md` (aplikasi) | Klaim "database dipulihkan ke isi p
+          +ersis `complaintrack.sql`" tidak lagi benar setelah impor data
+          + dummy | Disesuaikan: isi database sekarang seed ditambah data
+          + dummy, dan angka 577 PASS dinyatakan belum dihitung ulang set
+          +elah impor itu |                                              
+      515 +| Kedua README | Tanda pisah "—" dipakai di 33 titik | Diganti
+          + titik dua, koma, atau tanda kurung |                         
+      516 +                                                              
+      517  ---
+      518  
+      519  ## 12. Pemecahan masalah
+
+  Thought for 11s (ctrl+o to expand)
+
+● Update(/c/Users/LEGION/Downloads/FP-PWEB/README.md)
+  ⎿  Added 5 lines, removed 13 lines
+      174  
+      175  ## 6. Struktur folder aplikasi
+      176  
+      177 -```text                                                       
+      178 -sistem-pengaduan/                                             
+      179 -├── assets/            # Aset template, assets/css/custom.css,
+          - assets/js/app.js                                             
+      180 -├── config/            # env.php (lokal), env.example.php, kon
+          -eksi.php, helpers.php                                         
+      181 -├── database/          # complaintrack.sql (skema dan data con
+          -toh), seed-dummy.sql                                          
+      182 -├── layout/            # header, sidebar, navbar, footer, auth
+          -_*, publik_*, modal_hapus                                     
+      183 -├── modules/           # auth, dashboard, pengaduan, tindak-la
+          -njut, pelapor, kategori, users, profil, publik                
+      184 -├── uploads/lampiran/  # Bukti pengaduan (nama berkas acak, .h
+          -taccess blokir eksekusi PHP)                                  
+      185 -├── index.php          # Landing page                         
+      186 -├── error-403.php      # Halaman akses ditolak                
+      187 -├── error-404.php      # Halaman tidak ditemukan              
+      188 -└── README.md          # Dokumentasi aplikasi                 
+      189 -```                                                           
+      177 +Peta lengkap folder aplikasi, dengan keterangan tiap berkas, a
+          +da di                                                         
+      178 +[§7 sistem-pengaduan/README.md](sistem-pengaduan/README.md#7-s
+          +truktur-folder). Ringkasnya:                                  
+      179 +`assets/` (aset template), `config/` (koneksi dan konfigurasi)
+          +, `database/` (skema dan                                      
+      180 +data contoh), `layout/` (cangkang tampilan), `modules/` (satu 
+          +folder per modul),                                            
+      181 +`uploads/lampiran/` (berkas unggahan pengguna), dan `index.php
+          +` sebagai landing page.                                       
+      182  
+      183  ---
+      184  
+
+  Thought for 22s, read 1 file (ctrl+o to expand)
+
+● Update(README.md)
+  ⎿  Added 8 lines, removed 5 lines
+       87  
+       88  ### 4.3 Data dummy tambahan
+       89  
+       90 -`database/seed-dummy.sql` menambah 30 pengaduan (`CT-2026-0012
+          -` … `CT-2026-0041`),                                          
+       91 -8 pelapor, 2 akun petugas, dan 29 tindak lanjut. Isinya made u
+          -p untuk demo, bukan                                           
+       92 -data orang sungguhan.                                         
+       90 +`database/seed-dummy.sql` menambah 30 pengaduan (`CT-2026-0012
+          +` sampai `CT-2026-0041`),                                     
+       91 +8 pelapor, 2 akun petugas (`petugas3`, `petugas4`), dan 29 tin
+          +dak lanjut. Isinya                                            
+       92 +dibuat-buat untuk demo, bukan data orang sungguhan.           
+       93  
+       94  ```bash
+       95  mysql -u root complaintrack < database/seed-dummy.sql
+       96  ```
+       97  
+       98 -Berkas ini hanya berisi `INSERT`, tidak menghapus data yang su
+          -dah ada, dan                                                  
+       99 -aman dijalankan berulang kali. Id yang dipakai di luar rentang
+          - `AUTO_INCREMENT`                                             
+       98 +Berkas ini hanya berisi `INSERT`, tidak menghapus data yang su
+          +dah ada, dan aman                                             
+       99 +dijalankan berulang kali. Id yang dipakai sengaja di luar rent
+          +ang `AUTO_INCREMENT`                                          
+      100  saat ini, jadi tidak bertabrakan dengan data yang dibuat lewat
+            aplikasi.
+      101  
+      102 +Cek: `mysql -u root complaintrack -e "SELECT status, COUNT(*) 
+          +FROM pengaduan GROUP BY status;"`                             
+      103 +menampilkan 14 Menunggu, 15 Diproses, dan 12 Selesai.         
+      104 +                                                              
+      105  ---
+      106  
+      107  ## 5. Cara menjalankan
+
+● Sekarang verifikasi menyeluruh: tautan, anchor, em dash, dan konsistensi
+  angka.
+
+  Thought for 29s, called plugin:context-mode:context-mode, ran 3 shell commands (ctrl+o to expand)
+
+● Update(README.md)
+  ⎿  Added 1 line, removed 1 line
+      515  | `README.md` (aplikasi) | Tidak ada daftar rute, parameter, d
+           an kode status | Ditambah §8.9 berisi tabel rute, contoh permi
+           ntaan nyata, dan tabel kode status 200, 302, 403, 404, 405, 41
+           9 |
+      516  | `README.md` (aplikasi) | Paragraf pengantar §10 terulang di 
+           §10.1 | Paragraf ganda dihapus |
+      517  | `README.md` (aplikasi) | Klaim "database dipulihkan ke isi p
+           ersis `complaintrack.sql`" tidak lagi benar setelah impor data
+            dummy | Disesuaikan: isi database sekarang seed ditambah data
+            dummy, dan angka 577 PASS dinyatakan belum dihitung ulang set
+           elah impor itu |
+      518 -| Kedua README | Tanda pisah "—" dipakai di 33 titik | Diganti
+          - titik dua, koma, atau tanda kurung |                         
+      518 +| Kedua README | Tanda pisah em dash dipakai di 33 titik | Dig
+          +anti titik dua, koma, atau tanda kurung |                     
+      519  
+      520  ---
+      521  
+
+  Thought for 27s, called plugin:context-mode:context-mode (ctrl+o to expand)
+
+● Update(README.md)
+  ⎿  Added 2 lines, removed 2 lines
+      508  | --- | --- | --- |
+      509  | `database/seed-dummy.sql` (baru) | Data seed hanya 10 pengad
+           uan, jadi filter, grafik, dan pagination belum bisa dicoba den
+           gan benar | Ditambah 30 pengaduan (`CT-2026-0012` sampai `CT-2
+           026-0041`), 8 pelapor, 2 akun petugas, dan 29 tindak lanjut. H
+           anya `INSERT`, id di luar rentang `AUTO_INCREMENT`, aman diula
+           ng |
+      510  | `database/seed-dummy.sql` | Dua baris awal menunjuk `id_pela
+           por` 23 yang hanya ada di database lokal, jadi impor ke databa
+           se bersih gagal | Kedua baris diarahkan ke pelapor hasil seed 
+           (`id_pelapor` 5 dan 4) |
+      511 -| `README.md` (root) dan `README.md` (aplikasi) | Isi yang sam
+          -a muncul di dua berkas (tabel akun demo, konfigurasi, struktur
+          - folder, cara menjalankan) dan sudah berbeda satu sama lain: a
+          -kun `petugas3` dan `petugas4` hanya ada di salah satu | Tiap i
+          -si dipindah ke satu sumber. Root jadi pintu masuk dengan quick
+          - start, aplikasi jadi referensi rinci |                       
+      511 +| `README.md` (root) dan `README.md` (aplikasi) | Isi yang sam
+          +a muncul di dua berkas dan sudah berbeda satu sama lain: akun 
+          +`petugas3` dan `petugas4` hanya ada di tabel root, padahal tab
+          +el aplikasi yang menyebut keduanya | Bagian yang tumpang tindi
+          +h dipisah. Tabel konfigurasi, struktur folder, dan cara menjal
+          +ankan pindah ke satu sumber: root jadi pintu masuk dengan quic
+          +k start, aplikasi jadi referensi rinci |                      
+      512  | `README.md` (root) | Langkah menjalankan tidak punya cara me
+           mastikan berhasil, sehingga kesalahan baru ketahuan setelah ha
+           laman dibuka | Tiap langkah diberi satu baris "Cek:" dengan pe
+           rintah atau hasil yang harus terlihat |
+      513 -| `README.md` (root) | Tabel akun demo tidak menyebut `petugas
+          -3` dan `petugas4` | Akun demo jadi satu tabel di §6 README apl
+          -ikasi, root menunjuk ke sana |                                
+      513 +| `README.md` (aplikasi) | Tabel akun demo tidak menyebut `pet
+          +ugas3` dan `petugas4` | Ditambah, beserta kolom nama lengkap |
+      514  | `README.md` (root) | Bagian "Modul aplikasi" hanya menyebut 
+           nama berkas | Ringkasan peran per modul, rincian rute ada di §
+           8 README aplikasi |
+      515  | `README.md` (aplikasi) | Tidak ada daftar rute, parameter, d
+           an kode status | Ditambah §8.9 berisi tabel rute, contoh permi
+           ntaan nyata, dan tabel kode status 200, 302, 403, 404, 405, 41
+           9 |
+      516  | `README.md` (aplikasi) | Paragraf pengantar §10 terulang di 
+           §10.1 | Paragraf ganda dihapus |
+
+● Update(/c/Users/LEGION/Downloads/FP-PWEB/README.md)
+  ⎿  Added 1 line, removed 1 line
+      76     bila database Anda sudah berisi data.
+      77  
+      78     Cek: `mysql -u root complaintrack -e "SELECT COUNT(*) FROM p
+          engaduan;"` keluar
+      79 -   angka `10`.                                                 
+      79 +   angka `10` pada database yang baru dibuat.                  
+      80  
+      81  4. Salin berkas konfigurasi lalu sesuaikan kredensialnya.
+      82  
+
+● Sekarang saya uji ulang semua "Cek:" yang saya tulis, supaya tidak ada klaim
+  tanpa bukti.
+
+  Thought for 21s, called plugin:context-mode:context-mode 3 times (ctrl+o to expand)
+
+● Ada perubahan status di database yang tidak saya lakukan. Saya lacak.
+
+  Thought for 13s, called plugin:context-mode:context-mode (ctrl+o to expand)
+
+● Ternyata itu aktivitas Anda sendiri (login sebagai petugas1, menindaklanjuti
+  CT-2026-0036 pada 17:31), bukan seed saya. Saya buat baris "Cek:" stabil
+  terhadap pemakaian.
+
+● Update(README.md)
+  ⎿  Error editing file
+
+  Read 1 file, ran 1 shell command (ctrl+o to expand)
+
+● Update(README.md)
+  ⎿  Added 1 line, removed 2 lines
+       99  dijalankan berulang kali. Id yang dipakai sengaja di luar rent
+           ang `AUTO_INCREMENT`
+      100  saat ini, jadi tidak bertabrakan dengan data yang dibuat lewat
+            aplikasi.
+      101  
+      102 -Cek: `mysql -u root complaintrack -e "SELECT status, COUNT(*) 
+          -FROM pengaduan GROUP BY status;"`                             
+      103 -menampilkan 14 Menunggu, 15 Diproses, dan 12 Selesai.         
+      102 +Cek: `mysql -u root complaintrack -e "SELECT COUNT(*) FROM pen
+          +gaduan WHERE id_pengaduan BETWEEN 101 AND 130;"` keluar angka 
+          +`30`. Jumlah per status berubah-ubah selama aplikasi dipakai, 
+          +jadi yang dicek adalah jumlah baris dummy-nya.                
+      103  
+      104  ---
+      105  
+
+● Update(/c/Users/LEGION/Downloads/FP-PWEB/README.md)
+  ⎿  Added 1 line, removed 2 lines
+      124  dijalankan berulang kali. Detailnya ada di
+      125  [§4.3 sistem-pengaduan/README.md](sistem-pengaduan/README.md#4
+           3-data-dummy-tambahan).
+      126  
+      127 -Cek: `mysql -u root complaintrack -e "SELECT COUNT(*) FROM pen
+          -gaduan;"` keluar angka                                        
+      128 -`41`.                                                         
+      127 +Cek: `mysql -u root complaintrack -e "SELECT COUNT(*) FROM pen
+          +gaduan WHERE id_pengaduan BETWEEN 101 AND 130;"` keluar angka 
+          +`30`. Total pengaduan setelah impor adalah `41` (10 dari seed 
+          +dan 30 dari berkas ini), dan bertambah lagi setiap ada laporan
+          + baru.                                                        
+      128  
+      129  ### 3.4 Konfigurasi
+      130  
+
+  Thought for 38s, read 1 file, called plugin:context-mode:context-mode 2 times (ctrl+o to expand)
+
+● Update(/c/Users/LEGION/Downloads/FP-PWEB/README.md)
+  ⎿  Added 2 lines
+      59     cp -r sistem-pengaduan /c/xampp/htdocs/complaintrack
+      60     ```
+      61  
+      62 +   Di PowerShell: `Copy-Item -Recurse sistem-pengaduan C:\xampp
+         +\htdocs\complaintrack`                                         
+      63 +                                                               
+      64     Cek: folder `C:\xampp\htdocs\complaintrack\config\koneksi.ph
+          p` ada.
+      65  
+      66  2. Jalankan Apache dan MySQL dari XAMPP.
+
+● Update(/c/Users/LEGION/Downloads/FP-PWEB/README.md)
+  ⎿  Added 2 lines
+      86     cp sistem-pengaduan/config/env.example.php sistem-pengaduan/
+          config/env.php
+      87     ```
+      88  
+      89 +   Di PowerShell: `Copy-Item sistem-pengaduan\config\env.exampl
+         +e.php sistem-pengaduan\config\env.php`                         
+      90 +                                                               
+      91     Yang wajib diubah hanya `DB_USER`, `DB_PASS`, dan `DB_NAME`.
+           `BASE_URL` dibiarkan
+      92     kosong selama aplikasi berada di akar web server.
+      93  
+
+  Called plugin:context-mode:context-mode 2 times (ctrl+o to expand)
+● Selesai. Kedua skill terpasang dan sudah dipakai untuk menulis ulang dua
+  README.
+
+  Skill yang dipasang
+
+  Skill: api-documentation-writer
+  Sumber: npx skills add https://github.com/onewave-ai/claude-skills --skill 
+  api-documentation-writer
+  Dipakai untuk: Struktur §8.9 baru: tabel rute, parameter, dan kode status,
+  plus
+  contoh permintaan nyata dan tabel galat
+  ────────────────────────────────────────
+  Skill: writing-for-agents
+  Sumber: npx skills add https://github.com/mattpocock/skills --skill 
+  writing-for-agents
+  Dipakai untuk: Prinsip sumber kebenaran tunggal, progresif disclosure, dan
+  kriteria selesai pada langkah instalasi
+
+  Keduanya terpasang di .agents/skills/ (symlink ke Claude Code), jadi ikut
+  ter-commit kalau Anda mau. Bukan file saya, jadi saya biarkan apa adanya.
+
+  Yang berubah di dua README
+
+  README.md (root, 237 baris): sekarang jadi pintu masuk. Quick start pakai
+  contoh yang bisa langsung di-copy (bash + PowerShell), dan tiap langkah punya
+  satu baris Cek: yang menjalankan perintah atau menunjukkan hasil yang harus
+  terlihat. Tabel konfigurasi, struktur folder, dan cara menjalankan yang
+  tumpang tindih dipindah ke README aplikasi.
+
+  sistem-pengaduan/README.md (531 baris): jadi referensi. Bagian baru §8.9
+  memuat rute, parameter per modul (dicek langsung ke $_POST/$_GET di kode,
+  bukan dikarang), kode status 200/302/403/404/405/419, dan satu contoh curl
+  yang hasilnya benar-benar diambil dari server yang hidup.
+
+  Anti-slop yang diterapkan
+
+  - Em dash: 33 titik hilang, sekarang 0 di kedua berkas (R-02).
+  - Klaim tanpa bukti: blok §10.1 yang terduplikasi dihapus; klaim "database
+  dipulihkan ke isi persis complaintrack.sql" dikoreksi karena sudah tidak benar
+  setelah impor data dummy; angka 577 PASS dinyatakan belum dihitung ulang
+  setelah impor itu (R-36, C-5).
+  - Baris "Cek:" diuji satu per satu: jumlah pengaduan dummy 30 ✓, total 41 ✓,
+  landing page memuat "Total pengaduan" dan "Cek Status" ✓,
+  /modules/auth/login.php 200 ✓, /modules/publik/cek-status.php 200 ✓.
+  - Tautan: 0 berkas hilang, 0 anchor hilang (dicek dengan pemeriksa slug
+  Markdown).
+  - Tumpang tindih: tabel akun demo dan konfigurasi yang sebelumnya berbeda
+  antara dua berkas (akun petugas3/petugas4 hanya ada di satu) sekarang
+  konsisten.
+
+  Satu hal yang perlu Anda tahu
+
+  Saat verifikasi, saya menemukan CT-2026-0036 berubah status Diproses → Selesai
+  dengan tanggapan berbahasa Mandarin,etic pada 17:31, dari id_user=2
+  (petugas1). Itu aktivitas Anda sendiri di browser, bukan seed saya. Saya tidak
+  menyentuhnya. Karena itu baris "Cek:" saya buat menghitung jumlah baris dummy
+  (30) dan bukan sebaran status, supaya tidak basi selama aplikasi dipakai.
+
+  Catatan: landing page masih punya heading <h2>Tiga langkah, satu tujuan.</h2>
+  yang kena pola slop R-05 ("How It Works always 3 steps"). Itu di UI, di luar
+  lingkup permintaan MD, tapi saya bisa rapikan kalau Anda mau.
+
+  Saya belum commit apa pun, sesuai aturan proyek.
+
+✻ Sautéed for 6m 53s
+
+>                                                                               
+  Oke, sekarang siapkan gitignore agar file2 atau folder yang tidak seharusnya  
+  dipush tidak terpush. Gunakan skill                                           
+    \gitignore-generator , dan buatkan panduan deploy ke hosting saya dengan    
+  domain complaintracker.theicads.com , langsung di direktori                   
+  public_html/complaintracker.theicads.com tanpa ada lapisan di atasnya.        
+  Berikut terkait database php nya sudah saya siapkan: username:                
+  thet8649_fppweb                                                               
+  pass: 01062007icadhebat                                                       
+  database: thet8649_fppweb                                                     
+
+  Thought for 1m 14s, read 1 file, listed 1 directory, ran 2 shell commands (ctrl+o to expand)
+
+● Ketemu skill-nya. Saya pasang.
+
+  Thought for 51s, read 1 file, called plugin:context-mode:context-mode 2 times, ran 1 shell command (ctrl+o to expand)
+  ⎿  1 skill available
+
+● Sekarang .gitignore. Saya tulis ulang denganECTION yang jelas, lalu validasi
+  tiap pola.
+
+● Write(/c/Users/LEGION/Downloads/FP-PWEB/.gitignore)
+  ⎿  Added 65 lines, removed 5 lines
+       1 -# Artefak sementara pengujian (history/test) — jangan ikut di-c
+         -ommit.                                                         
+       2 -# Script uji dan ringkasan hasil (_out.txt) tetap disimpan.    
+       3 -# Cookie jar berisi token sesi aktif: tidak boleh masuk reposit
+         -ory.                                                           
+       1 +# ============================================================ 
+       2 +# Kredensial dan konfigurasi lokal                             
+       3 +# ============================================================ 
+       4 +# config/env.php sudah diabaikan oleh sistem-pengaduan/.gitigno
+         +re                                                             
+       5 +# Berkas ini hanya ada di mesin lokal, tidak pernah ikut push. 
+       6 +docs/deploy-kredensial.local.md                                
+       7 +.env                                                           
+       8 +.env.*                                                         
+       9 +*.env.local                                                    
+      10 +                                                               
+      11 +# ============================================================ 
+      12 +# Dump basis data                                              
+      13 +# ============================================================ 
+      14 +# Backup hasil mysqldump berisi seluruh isi database, termasuk 
+      15 +# hash password dan data pelapor. Jangan pernah dipush.        
+      16 +history/backup/                                                
+      17 +*.dump                                                         
+      18 +*.sql.bak                                                      
+      19 +                                                               
+      20 +# ============================================================ 
+      21 +# Artefak pengujian (history/test)                             
+      22 +# ============================================================ 
+      23 +# Cookie jar berisi token sesi aktif, tidak boleh masuk reposit
+         +ory.                                                           
+      24  history/test/c_*.txt
+      25  history/test/k_*.txt
+      26  history/test/dbg.txt
+     ...
+      29  history/test/.uji_ids
+      30  history/test/_snap_*.txt
+      31  history/test/*.log
+      32 +history/test/*.sh                                              
+      33 +history/test/*.js                                              
+      34 +history/test/*.php                                             
+      35  history/test/besar.png
+      36  history/test/tiny.png
+      14 -                                                               
+      15 -# Berkas sementara pengujian lain                              
+      37  history/test/evil.php
+      38  history/test/teks.txt
+      39  history/test/k_*.png
+      40  history/test/k_*.php
+      41  history/test/k_*.png.php
+      42 +                                                               
+      43 +# ============================================================ 
+      44 +# Catatan mentah sesi pengembangan                             
+      45 +# ============================================================ 
+      46 +# Transkrip percakapan panjang. Ringkasan hasil uji yang dipaka
+         +i                                                              
+      47 +# sebagai bukti (history/test/*_out.txt) tetap disimpan.       
+      48 +history/*.txt                                                  
+      49 +                                                               
+      50 +# ============================================================ 
+      51 +# Alat dan konfigurasi lokal                                   
+      52 +# ============================================================ 
+      53 +# Cache alat audit, mengikuti mesin masing-masing.             
+      54 +.impeccable/                                                   
+      55 +.claude/skills/                                                
+      56 +.claude/settings.local.json                                    
+      57 +                                                               
+      58 +# Salinan skill pihak ketiga yang dipasang lewat npx skills.   
+      59 +# skills-lock.json tetap disimpan sebagai catatan asal-usulnya,
+      60 +# dan skill bisa dipulihkan dengan: npx skills install         
+      61 +.agents/skills/                                                
+      62 +                                                               
+      63 +# ============================================================ 
+      64 +# Berkas unggahan pengguna                                     
+      65 +# ============================================================ 
+      66 +# Diabaikan oleh sistem-pengaduan/uploads/lampiran/.gitignore  
+      67 +# (nama berkas acak, isi unggahan pengguna tidak masuk reposito
+         +ry).                                                           
+      68 +# Yang tetap dipush hanya .htaccess pemblokir eksekusi PHP.    
+      69 +                                                               
+      70 +# ============================================================ 
+      71 +# Sistem operasi dan editor                                    
+      72 +# ============================================================ 
+      73 +.DS_Store                                                      
+      74 +Thumbs.db                                                      
+      75 +desktop.ini                                                    
+      76 +.idea/                                                         
+      77 +.vscode/                                                       
+      78 +*.swp                                                          
+      79 +*.swo                                                          
+      80 +*~                                                             
+
+  Thought for 10s (ctrl+o to expand)
+
+● Update(/c/Users/LEGION/Downloads/FP-PWEB/.gitignore)
+  ⎿  Added 3 lines, removed 3 lines
+      29  history/test/.uji_ids
+      30  history/test/_snap_*.txt
+      31  history/test/*.log
+      32 -history/test/*.sh                                              
+      33 -history/test/*.js                                              
+      34 -history/test/*.php                                             
+      32  history/test/besar.png
+      33  history/test/tiny.png
+      34  history/test/evil.php
+     ...
+      36  history/test/k_*.png
+      37  history/test/k_*.php
+      38  history/test/k_*.png.php
+      39 +# Skrip uji (smoke.sh, fungsional.sh, keamanan.sh, visual.js,  
+      40 +# cek_bind_param.php, bersihkan.sh, jalankan_semua.sh) sengaja 
+      41 +# TIDAK diabaikan, karena README menjadikannya bagian perkakas 
+         +uji.                                                           
+      42  
+      43  # ============================================================
+      44  # Catatan mentah sesi pengembangan
+
+● Sekarang saya validasi setiap pola dengan git check-ignore, termasuk
+  memastikan skrip uji tetap terpush.
+
+  Thought for 39s, read 1 file, called plugin:context-mode:context-mode, ran 1 shell command (ctrl+o to expand)
+
+● Write(uploads\lampiran\.gitignore)
+  ⎿  Added 1 line
+      1  *
+      2 +!.gitignore                                                     
+      3  !.htaccess
+
+  Thought for 1m 38s, searched for 1 pattern, read 1 file, called plugin:context-mode:context-mode, ran 5 shell commands (ctrl+o to expand)
+
+● MySQL lokal sempat mati. Saya nyalakan lagi untuk memvalidasi berkas SQL
+  hosting.
+
+  Thought for 8s, ran 3 shell commands (ctrl+o to expand)
+
+● Sekarang panduan deploynya.
+
+● Write(/c/Users/LEGION/Downloads/FP-PWEB/docs/DEPLOY.md)
+  ⎿  Wrote 199 lines to
+     ..\..\..\..\..\c\Users\LEGION\Downloads\FP-PWEB\docs\DEPLOY.md
+       1 # Deploy ComplainTrack ke hosting
+       2 
+       3 Panduan untuk memindahkan ComplainTrack ke shared hosting cPanel
+       4 `complaintracker.theicads.com`.
+       5 
+       6 | | |
+       7 | --- | --- |
+       8 | **Domain** | `complaintracker.theicads.com` |
+      10 | **Isi folder** | Isi folder `sistem-pengaduan/` diletakkan **l
+         angsung** di sana, tanpa subfolder |
+     … +251 lines (ctrl+o to expand)
+
+● API Error: 400 Model provider temporarily unavailable. Please try 
+  again.
+
+✻ Brewed for 8m 32s

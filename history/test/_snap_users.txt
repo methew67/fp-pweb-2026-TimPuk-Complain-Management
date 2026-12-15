@@ -1,0 +1,6 @@
+1	admin	admin
+2	petugas1	petugas
+3	petugas2	petugas
+4	pelapor1	pelapor
+5	pelapor2	pelapor
+6	pelapor3	pelapor

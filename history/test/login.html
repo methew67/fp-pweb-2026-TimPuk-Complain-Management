@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="id" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2855e8">
+  <title>Masuk | ComplainTrack</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="preload" href="/assets/admin/assets/fonts/plus-jakarta-sans/PlusJakartaSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/admin/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/assets/admin/assets/css/vendor-icons.min.css">
+  <link rel="stylesheet" href="/assets/admin/assets/css/action-icons.css">
+  <link rel="stylesheet" href="/assets/admin/assets/css/design-system.css">
+  <link rel="stylesheet" href="/assets/admin/assets/css/admin.css">
+  <link rel="stylesheet" href="/assets/admin/assets/css/kit.css">
+  <link rel="stylesheet" href="/assets/css/custom.css">
+
+  <script src="/assets/admin/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+  <script src="/assets/admin/assets/js/admin.js" defer></script>
+</head>
+<body class="td-page td-admin standalone-page auth-page">
+  <a class="skip-link" href="#main-content">Lewati ke konten</a>
+  <noscript><div class="no-js-note">Aktifkan JavaScript agar semua fitur halaman ini berfungsi.</div></noscript>
+  <main id="main-content" tabindex="-1">
+    <div class="auth-layout">
+      <section class="auth-main">
+        <header class="auth-header">
+          <a class="kit-brand" href="/index.php" aria-label="ComplainTrack, ke beranda">
+            <span class="kit-brand-mark" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+            <span>Complain<span class="kit-brand-dot">Track</span></span>
+          </a>
+          <a class="text-link" href="/index.php">
+            Kembali ke beranda <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+          </a>
+        </header>
+        <div class="auth-content">          <div class="auth-title">
+            <h1>Masuk</h1>
+            <p>Masuk untuk mengirim atau menangani pengaduan.</p>
+          </div>
+
+
+
+          <form method="post" action="" id="form-login" data-validate novalidate>
+            <input type="hidden" name="csrf_token" value="6aeaa42f156e2f35a6ba7c5852147f04a5ff4063c7de0c8c110e56755a554917">
+            <div class="field">
+              <label for="username">Username <span aria-hidden="true">*</span></label>
+              <input class="form-control" id="username" name="username" type="text"
+                     placeholder="Masukkan username" value=""
+                     required minlength="3" maxlength="50" autocomplete="username" autofocus>
+              <span class="field-error" id="username-error"></span>
+            </div>
+
+            <div class="field">
+              <label for="password">Password <span aria-hidden="true">*</span></label>
+              <div class="kit-password">
+                <input class="form-control" id="password" name="password" type="password"
+                       placeholder="Masukkan password" required minlength="8" autocomplete="current-password">
+                <button class="btn kit-password-toggle" type="button" data-password="password"
+                        aria-label="Tampilkan password" aria-pressed="false">
+                  <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                </button>
+              </div>
+              <span class="field-error" id="password-error"></span>
+            </div>
+
+            <button type="submit" class="btn td-button td-button--primary">
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>Masuk
+            </button>
+          </form>
+
+          <p class="auth-footer-link">Belum punya akun?
+            <a class="text-link" href="register.php">Daftar sebagai pelapor</a></p>
+        </div>
+        <footer class="auth-main-footer">
+          <span>© 2026 ComplainTrack</span>
+          <span>TimPuk · Pemrograman Web</span>
+        </footer>
+      </section>
+
+      <aside class="auth-story" aria-label="Tentang ComplainTrack">
+        <div class="auth-story-top">
+          <i class="fa-solid fa-comments" aria-hidden="true"></i>
+          <span>Pengaduan tercatat. Penanganan terlihat.</span>
+        </div>
+        <div class="auth-conversation" aria-hidden="true">
+          <div class="auth-bubble-question">
+            <span class="auth-bubble-avatar">P</span>
+            <div><span class="auth-art-line"></span><span class="auth-art-line short"></span></div>
+            <span class="auth-question">?</span>
+          </div>
+          <div class="auth-bubble-answer">
+            <span class="auth-answer-check"><i class="fa-solid fa-check"></i></span>
+            <strong>Sedang kami tangani.</strong>
+            <span class="auth-art-line"></span><span class="auth-art-line short"></span>
+            <div class="auth-art-people"><span>A</span><span>M</span><span>I</span><em>Lebih tertib, bersama.</em></div>
+          </div>
+          <span class="auth-art-spark">✦</span><span class="auth-art-dot"></span><span class="auth-art-ring"></span>
+        </div>
+        <div class="auth-story-copy">
+          <h2>Setiap pengaduan.<br>Dicatat, ditanggapi, dituntaskan.</h2>
+          <p>Kirim pengaduan atau aspirasi, pantau statusnya dari Menunggu, Diproses, hingga Selesai.</p>
+        </div>
+        <div class="auth-story-foot"><span>Sistem pengaduan dan aspirasi</span><span>Transparan dan tertib</span></div>
+      </aside>
+    </div>
+  </main>
+
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="false"></div>
+  <script src="/assets/js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2855e8">
+  <meta name="description" content="ComplainTrack: sampaikan pengaduan dan aspirasi, lalu pantau penanganannya dari Menunggu hingga Selesai.">
+  <title>Cek Status Pengaduan | ComplainTrack</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="preload" href="/assets/front/assets/fonts/plus-jakarta-sans/PlusJakartaSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/front/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/assets/front/assets/css/vendor-icons.min.css">
+  <link rel="stylesheet" href="/assets/front/assets/css/action-icons.css">
+  <link rel="stylesheet" href="/assets/front/assets/css/design-system.css">
+  <link rel="stylesheet" href="/assets/front/assets/css/home.css">
+  <link rel="stylesheet" href="/assets/front/assets/css/home-refinements.css">
+  <link rel="stylesheet" href="/assets/css/custom.css">
+</head>
+<body class="td-page">
+  <a class="skip-link" href="#main-content">Lewati ke konten</a>
+  <header class="site-header fixed-top">
+    <div class="td-container header-inner">
+      <a class="brand" href="/index.php" aria-label="ComplainTrack, ke beranda">
+        <span class="brand-mark" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+        <span>Complain<span class="brand-dot">Track</span></span>
+      </a>
+      <span class="header-label">Layanan Pengaduan &amp; Aspirasi</span>
+      <button class="menu-toggle" id="site-menu-toggle" type="button"
+              aria-controls="site-navigation" aria-expanded="false" aria-label="Buka navigasi">
+        <span></span><span></span>
+      </button>
+      <nav class="site-navigation" id="site-navigation" aria-label="Navigasi utama">
+        <a href="/index.php">Beranda</a>
+        <a href="/modules/publik/cek-status.php" aria-current="page">Cek Status</a>
+        <a href="/index.php#faq">FAQ</a>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <span class="nav-actions">
+          <a class="btn td-button td-button--secondary nav-signin" href="/modules/auth/login.php">
+            <i class="icon fa-solid fa-right-to-bracket" aria-hidden="true"></i> Masuk
+          </a>
+          <a class="btn td-button td-button--primary nav-contact" href="/modules/auth/register.php">
+            Daftar Pelapor
+          </a>
+        </span>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" class="td-container" style="padding-top: 120px; padding-bottom: 80px;">
+    <div class="row justify-content-center">
+      <div class="col-12 col-lg-8">
+        <div class="card border-0 shadow-sm rounded-4 mb-4">
+          <div class="card-body p-4 p-md-5">
+            <div class="mb-4">
+              <span class="badge bg-primary-subtle text-primary mb-2">Pelacakan Tiket Publik</span>
+              <h1 class="h3 fw-bold mb-1">Cek Status Pengaduan</h1>
+              <p class="text-muted mb-0">Masukkan kode pengaduan dan nomor HP pelapor untuk melihat progres penanganan.</p>
+            </div>
+
+            
+            <form method="POST" action="" class="row g-3 needs-validation" novalidate>
+              <input type="hidden" name="csrf_token" value="75e8bcd6d3bf01304015564fb9039f9f578f2d60519a1d8a48df566ea09df790">              <div class="col-12 col-md-6">
+                <label for="kode_pengaduan" class="form-label fw-semibold">Kode Pengaduan <span class="text-danger">*</span></label>
+                <input type="text" class="form-control form-control-lg" id="kode_pengaduan" name="kode_pengaduan"
+                       value="" placeholder="Contoh: CT-2026-0001" required>
+              </div>
+              <div class="col-12 col-md-6">
+                <label for="no_hp" class="form-label fw-semibold">Nomor HP Pelapor <span class="text-danger">*</span></label>
+                <input type="tel" class="form-control form-control-lg" id="no_hp" name="no_hp"
+                       value="" placeholder="Contoh: 081234567890" required>
+              </div>
+              <div class="col-12 d-grid d-md-flex justify-content-md-end mt-3">
+                <button type="submit" class="btn td-button td-button--primary btn-lg px-4">
+                  <i class="fa-solid fa-magnifying-glass me-2"></i> Lacak Status
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+              </div>
+    </div>
+  </main>
+
+  <footer class="site-footer td-container">
+    <div class="footer-main">
+      <a class="brand" href="/index.php" aria-label="ComplainTrack, ke beranda">
+        <span class="brand-mark" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+        <span>Complain<span class="brand-dot">Track</span></span>
+      </a>
+      <p>Pengaduan tercatat. Penanganan terlihat.</p>
+      <nav aria-label="Navigasi footer">
+        <a href="/index.php">Beranda</a>
+        <a href="/modules/publik/cek-status.php">Cek Status</a>
+        <a href="/modules/auth/login.php">Masuk</a>
+        <a href="/modules/auth/register.php">Daftar</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 ComplainTrack. Dibuat oleh TimPuk.</span>
+      <span>Sistem Informasi Manajemen Pengaduan &amp; Aspirasi</span>
+    </div>
+  </footer>
+
+  <script src="/assets/js/app.js" defer></script>
+</body>
+</html>

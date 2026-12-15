@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="id" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2855e8">
+  <title>Buat Pengaduan Baru | ComplainTrack</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="preload" href="/assets/admin/assets/fonts/plus-jakarta-sans/PlusJakartaSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/admin/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/assets/admin/assets/css/vendor-icons.min.css">
+  <link rel="stylesheet" href="/assets/admin/assets/css/action-icons.css">
+  <link rel="stylesheet" href="/assets/admin/assets/css/design-system.css">
+  <link rel="stylesheet" href="/assets/admin/assets/css/admin.css">
+  <link rel="stylesheet" href="/assets/admin/assets/css/helpdesk.css">
+  <link rel="stylesheet" href="/assets/css/custom.css">
+
+  <script src="/assets/admin/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+  <script src="/assets/admin/assets/js/admin.js" defer></script>
+</head>
+<body class="td-page td-admin" data-page="pengaduan-baru">
+  <a class="skip-link" href="#main-content">Lewati ke konten</a>
+  <noscript><div class="no-js-note">Aktifkan JavaScript agar semua fitur halaman ini berfungsi.</div></noscript>  <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+  <aside class="sidebar" id="application-nav" aria-label="Navigasi utama">
+    <div class="sidebar-head">
+      <div class="sidebar-brand-row">
+        <a class="brand" href="/modules/dashboard/index.php" aria-label="Ke dashboard">
+          <span class="brand-mark"><i class="fa-solid fa-check" aria-hidden="true"></i></span><span>Complain<span class="brand-dot">Track</span></span>
+        </a>
+        <button class="btn icon-button sidebar-close" type="button" id="sidebar-close" aria-label="Tutup navigasi">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav class="sidebar-scroll" aria-label="Halaman aplikasi">
+      <div class="nav-group">
+        <p class="nav-label">Menu Utama</p>
+        <a class="nav-link" href="/modules/dashboard/index.php">
+          <i class="fa-solid fa-grip" aria-hidden="true"></i><span>Dashboard</span>
+        </a>
+        <a class="nav-link" href="/modules/pengaduan/index.php">
+          <i class="fa-solid fa-ticket" aria-hidden="true"></i><span>Pengaduan Saya</span>
+        </a>
+        <a class="nav-link" href="/modules/pengaduan/tambah.php" aria-current="page">
+          <i class="fa-solid fa-plus" aria-hidden="true"></i><span>Buat Pengaduan</span>
+        </a>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label">Akun</p>
+        <a class="nav-link" href="/modules/profil/index.php">
+          <i class="fa-solid fa-user" aria-hidden="true"></i><span>Profil Saya</span>
+        </a>
+      </div>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-user">
+        <span class="avatar avatar--lavender" aria-hidden="true">BS</span>
+        <span><strong>Budi Santoso</strong><small>Pelapor</small></span>
+        <a class="btn icon-button icon-button--plain" href="/modules/auth/logout.php" aria-label="Keluar">
+          <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+  </aside>
+<div class="app-frame">
+      <header class="topbar">
+      <button class="btn icon-button mobile-menu" id="menu-toggle" type="button"
+              aria-controls="application-nav" aria-expanded="false" aria-label="Buka navigasi">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+      <div class="topbar-breadcrumb">
+        <span>ComplainTrack</span>
+        <i class="fa-solid fa-angle-right" aria-hidden="true"></i>
+        <strong>Buat Pengaduan Baru</strong>
+      </div>
+      <div class="topbar-actions">
+        <a href="/modules/profil/index.php" class="avatar avatar--lavender"
+           aria-label="Profil Budi Santoso">BS</a>
+      </div>
+    </header>  <main class="main-content" id="main-content" tabindex="-1">
+    <div class="page-heading">
+      <div>
+        <h1>Buat Pengaduan atau Aspirasi</h1>
+        <p>Sampaikan laporan Anda dengan rinci agar petugas dapat segera menindaklanjuti.</p>
+      </div>
+      <div class="page-actions">
+        <a href="/modules/pengaduan/index.php" class="btn td-button td-button--secondary">
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Kembali ke Daftar
+        </a>
+      </div>
+    </div>
+
+    
+    <div class="hd-create-grid">
+      <form class="panel needs-validation" id="form-pengaduan" method="POST" action="" enctype="multipart/form-data" novalidate>
+        <input type="hidden" name="csrf_token" value="fbf65090ce4163790bf3e2d373de8a784fd04387bf0ec99d02874d16111ea898">        <div class="panel-heading">
+          <div>
+            <h2>Informasi Laporan</h2>
+            <p>Kolom bertanda <span class="text-danger">*</span> wajib diisi.</p>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="form-grid">
+            <div class="field">
+              <label for="jenis_laporan">Jenis Laporan <span class="text-danger">*</span></label>
+              <select class="form-select" id="jenis_laporan" name="jenis_laporan" required>
+                <option value="Pengaduan" selected>Pengaduan (Keluhan / Masalah)</option>
+                <option value="Aspirasi" >Aspirasi (Saran / Usulan)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="id_kategori">Kategori <span class="text-danger">*</span></label>
+              <select class="form-select" id="id_kategori" name="id_kategori" required>
+                <option value="" disabled selected>-- Pilih Kategori --</option>
+                                  <option value="3" >
+                    Akademik                  </option>
+                                  <option value="1" >
+                    Fasilitas                  </option>
+                                  <option value="4" >
+                    Keamanan                  </option>
+                                  <option value="2" >
+                    Pelayanan                  </option>
+                                  <option value="5" >
+                    Teknologi Informasi                  </option>
+                              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="judul_pengaduan">Judul Laporan <span class="text-danger">*</span></label>
+            <input class="form-control" id="judul_pengaduan" name="judul_pengaduan" type="text"
+                   value="" placeholder="Contoh: AC Ruang Kuliah IF-104 Mati Total" required minlength="5" maxlength="150">
+          </div>
+
+          <div class="field">
+            <label for="isi_pengaduan">Uraian Lengkap <span class="text-danger">*</span></label>
+            <textarea id="isi_pengaduan" name="isi_pengaduan" class="form-control" rows="6" required minlength="15"
+                      placeholder="Jelaskan kronologi kejadian, detail permasalahan, atau usulan aspirasi Anda..."></textarea>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="lokasi">Lokasi Kejadian / Unit Terkait</label>
+              <input class="form-control" id="lokasi" name="lokasi" type="text" value=""
+                     placeholder="Contoh: Gedung Teknik Informatika Lt. 2" maxlength="120">
+            </div>
+            <div class="field">
+              <label for="tanggal_pengaduan">Tanggal Kejadian / Pengajuan <span class="text-danger">*</span></label>
+              <input class="form-control" id="tanggal_pengaduan" name="tanggal_pengaduan" type="date"
+                     value="2026-12-15" required>
+            </div>
+            <div class="field">
+              <label for="prioritas">Tingkat Prioritas <span class="text-danger">*</span></label>
+              <select class="form-select" id="prioritas" name="prioritas" required>
+                <option value="Rendah" >Rendah</option>
+                <option value="Sedang" selected>Sedang</option>
+                <option value="Tinggi" >Tinggi</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="lampiran">Bukti Lampiran <span class="text-danger">*</span></label>
+            <input id="lampiran" name="lampiran" class="form-control" type="file"
+                   accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf" required>
+            <small class="text-muted">Wajib diisi. Format: <strong>JPG, JPEG, PNG, atau PDF</strong> (Maksimal <strong>5 MB</strong>).</small>
+            <div class="invalid-feedback" id="lampiran-error">Lampiran wajib diunggah (JPG/PNG/PDF, maks. 5 MB).</div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn td-button td-button--primary">
+              <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Kirim Pengaduan
+            </button>
+            <a href="/modules/pengaduan/index.php" class="text-link">Batal</a>
+          </div>
+        </div>
+      </form>
+
+      <aside class="stack">
+        <div class="hd-create-guide">
+          <span class="hd-guide-glyph"><i class="fa-solid fa-comments" aria-hidden="true"></i></span>
+          <h2>Detail yang jelas.<br>Penanganan lebih cepat.</h2>
+          <p>Laporan yang lengkap memudahkan petugas memverifikasi masalah.</p>
+          <ol>
+            <li><strong>Tulis judul spesifik</strong><span>Sebutkan inti masalah dan lokasi singkatnya.</span></li>
+            <li><strong>Sertakan bukti visual</strong><span>Unggah foto kondisi lapangan atau dokumen pendukung (maks. 5 MB).</span></li>
+            <li><strong>Simpan kode tiket</strong><span>Gunakan kode tiket &amp; nomor HP untuk memantau progres secara publik.</span></li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+  </main>
+      <footer class="app-footer">
+      <span>© 2026 ComplainTrack. Dibuat oleh TimPuk.</span>
+      <nav aria-label="Footer"><span>Pemrograman Web</span></nav>
+    </footer>
+
+    <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="false"></div>
+
+    <script src="/assets/js/app.js" defer></script>
+</div>
+
+<script>
+  const form = document.getElementById('form-pengaduan');
+  const fileInput = document.getElementById('lampiran');
+  const fileError = document.getElementById('lampiran-error');
+  const maxBytes = 5 * 1024 * 1024;
+  const allowedTypes = ['image/jpeg', 'image/png', 'application/pdf'];
+
+  fileInput.addEventListener('change', () => {
+    fileInput.setCustomValidity('');
+    const file = fileInput.files[0];
+    if (!file) return;
+    if (!allowedTypes.includes(file.type)) {
+      const msg = 'Format file tidak didukung. Gunakan JPG, JPEG, PNG, atau PDF.';
+      fileInput.setCustomValidity(msg);
+      fileError.textContent = msg;
+    } else if (file.size > maxBytes) {
+      const msg = 'Ukuran file melebihi batas maksimal 5 MB.';
+      fileInput.setCustomValidity(msg);
+      fileError.textContent = msg;
+    }
+  });
+
+  form.addEventListener('submit', (e) => {
+    if (!form.checkValidity()) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    form.classList.add('was-validated');
+  });
+</script>
+</body>
+</html>

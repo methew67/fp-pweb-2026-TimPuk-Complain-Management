@@ -1,0 +1,10 @@
+1	CT-2026-0001	AC ruang kuliah IF-104 mati total	Tinggi	Selesai
+2	CT-2026-0002	Wi-Fi perpustakaan sering terputus	Sedang	Selesai
+3	CT-2026-0003	Antrean layanan administrasi terlalu lama	Sedang	Selesai
+4	CT-2026-0004	Jadwal perkuliahan berubah tanpa pemberitahuan	Sedang	Diproses
+5	CT-2026-0005	Toilet lantai 2 tersumbat dan tidak ada air	Rendah	Diproses
+6	CT-2026-0006	Parkir motor di area kampus hilang	Tinggi	Diproses
+7	CT-2026-0007	Server LMS lambat saat jam sibuk	Sedang	Menunggu
+8	CT-2026-0008	Ruang tunggu sangat panas dan tidak ada kipas	Rendah	Menunggu
+9	CT-2026-0009	Judul Diubah Otomatis Uji	Tinggi	Menunggu
+10	CT-2026-0010	Nilai tugas belum muncul di portal	Tinggi	Menunggu

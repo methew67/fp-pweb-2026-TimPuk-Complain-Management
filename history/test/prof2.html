@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="id" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2855e8">
+  <title>Profil Saya | ComplainTrack</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="preload" href="/assets/admin/assets/fonts/plus-jakarta-sans/PlusJakartaSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/admin/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/assets/admin/assets/css/vendor-icons.min.css">
+  <link rel="stylesheet" href="/assets/admin/assets/css/action-icons.css">
+  <link rel="stylesheet" href="/assets/admin/assets/css/design-system.css">
+  <link rel="stylesheet" href="/assets/admin/assets/css/admin.css">
+  <link rel="stylesheet" href="/assets/admin/assets/css/helpdesk.css">
+  <link rel="stylesheet" href="/assets/css/custom.css">
+
+  <script src="/assets/admin/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+  <script src="/assets/admin/assets/js/admin.js" defer></script>
+</head>
+<body class="td-page td-admin" data-page="profil">
+  <a class="skip-link" href="#main-content">Lewati ke konten</a>
+  <noscript><div class="no-js-note">Aktifkan JavaScript agar semua fitur halaman ini berfungsi.</div></noscript>  <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+  <aside class="sidebar" id="application-nav" aria-label="Navigasi utama">
+    <div class="sidebar-head">
+      <div class="sidebar-brand-row">
+        <a class="brand" href="/modules/dashboard/index.php" aria-label="Ke dashboard">
+          <span class="brand-mark"><i class="fa-solid fa-check" aria-hidden="true"></i></span><span>Complain<span class="brand-dot">Track</span></span>
+        </a>
+        <button class="btn icon-button sidebar-close" type="button" id="sidebar-close" aria-label="Tutup navigasi">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <nav class="sidebar-scroll" aria-label="Halaman aplikasi">
+      <div class="nav-group">
+        <p class="nav-label">Menu Utama</p>
+        <a class="nav-link" href="/modules/dashboard/index.php">
+          <i class="fa-solid fa-grip" aria-hidden="true"></i><span>Dashboard</span>
+        </a>
+        <a class="nav-link" href="/modules/pengaduan/index.php">
+          <i class="fa-solid fa-ticket" aria-hidden="true"></i><span>Pengaduan Saya</span>
+        </a>
+        <a class="nav-link" href="/modules/pengaduan/tambah.php">
+          <i class="fa-solid fa-plus" aria-hidden="true"></i><span>Buat Pengaduan</span>
+        </a>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label">Akun</p>
+        <a class="nav-link" href="/modules/profil/index.php" aria-current="page">
+          <i class="fa-solid fa-user" aria-hidden="true"></i><span>Profil Saya</span>
+        </a>
+      </div>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-user">
+        <span class="avatar avatar--lavender" aria-hidden="true">UC</span>
+        <span><strong>Uji Coba Register</strong><small>Pelapor</small></span>
+        <a class="btn icon-button icon-button--plain" href="/modules/auth/logout.php" aria-label="Keluar">
+          <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+  </aside>
+<div class="app-frame">
+      <header class="topbar">
+      <button class="btn icon-button mobile-menu" id="menu-toggle" type="button"
+              aria-controls="application-nav" aria-expanded="false" aria-label="Buka navigasi">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+      <div class="topbar-breadcrumb">
+        <span>ComplainTrack</span>
+        <i class="fa-solid fa-angle-right" aria-hidden="true"></i>
+        <strong>Profil Saya</strong>
+      </div>
+      <div class="topbar-actions">
+        <a href="/modules/profil/index.php" class="avatar avatar--lavender"
+           aria-label="Profil Uji Coba Register">UC</a>
+      </div>
+    </header>  <main class="main-content" id="main-content" tabindex="-1">
+    <div class="alert alert-success" role="alert">Data profil berhasil disimpan.</div>
+    <div class="page-heading">
+      <div>
+        <h1>Profil Saya</h1>
+        <p>Perbarui data diri dan keamanan akunmu.</p>
+      </div>
+    </div>
+
+    <div class="row g-3">
+      <!-- Kartu 1: data diri -->
+      <div class="col-12 col-lg-7">
+        <section class="panel" aria-labelledby="judul-data-diri">
+          <div class="panel-heading">
+            <div><h2 id="judul-data-diri">Data diri</h2></div>
+            <span class="status status--blue">Pelapor</span>
+          </div>
+          <div class="panel-body">
+            
+            <form method="post" action="" id="form-profil" data-validate novalidate>
+              <input type="hidden" name="csrf_token" value="fc5bef4aabeb3aebf394eb995897b6f30bd2143aaab3991007996283450549ac">              <input type="hidden" name="aksi" value="profil">
+
+              <div class="field">
+                <label for="username">Username</label>
+                <input class="form-control" id="username" type="text" value="ujiuser15254" disabled>
+                <small>Username tidak dapat diubah.</small>
+              </div>
+
+              <div class="field">
+                <label for="nama_lengkap">Nama lengkap <span aria-hidden="true">*</span></label>
+                <input class="form-control" id="nama_lengkap" name="nama_lengkap" type="text"
+                       value="Uji Coba Register" required minlength="3" maxlength="100"
+                       autocomplete="name">
+                <span class="field-error" id="nama_lengkap-error"></span>
+              </div>
+
+              <div class="field">
+                <label for="email">Email <span aria-hidden="true">*</span></label>
+                <input class="form-control" id="email" name="email" type="email"
+                       value="ujiuser15254@example.test" required maxlength="120" autocomplete="email">
+                <span class="field-error" id="email-error"></span>
+              </div>
+
+                              <div class="field">
+                  <label for="no_hp">No. HP / WhatsApp <span aria-hidden="true">*</span></label>
+                  <input class="form-control" id="no_hp" name="no_hp" type="tel"
+                         value="081234567890" required maxlength="20"
+                         pattern="(\+62|62|0)8[0-9]{8,12}"
+                         data-pattern-message="Masukkan nomor HP yang valid, contoh: 081234567890."
+                         autocomplete="tel">
+                  <span class="field-error" id="no_hp-error"></span>
+                </div>
+              
+              <div class="d-flex justify-content-end mt-3">
+                <button type="submit" class="btn td-button td-button--primary">
+                  <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Simpan Perubahan
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </div>
+
+      <!-- Kartu 2: ganti password -->
+      <div class="col-12 col-lg-5">
+        <section class="panel" aria-labelledby="judul-ganti-password">
+          <div class="panel-heading"><div><h2 id="judul-ganti-password">Ganti password</h2></div></div>
+          <div class="panel-body">
+            
+            <form method="post" action="" id="form-password" data-validate novalidate>
+              <input type="hidden" name="csrf_token" value="fc5bef4aabeb3aebf394eb995897b6f30bd2143aaab3991007996283450549ac">              <input type="hidden" name="aksi" value="password">
+
+              <div class="field">
+                <label for="password_lama">Password saat ini <span aria-hidden="true">*</span></label>
+                <div class="kit-password">
+                  <input class="form-control" id="password_lama" name="password_lama" type="password"
+                         required autocomplete="current-password">
+                  <button class="btn kit-password-toggle" type="button" data-password="password_lama"
+                          aria-label="Tampilkan password" aria-pressed="false">
+                    <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <span class="field-error" id="password_lama-error"></span>
+              </div>
+
+              <div class="field">
+                <label for="password_baru">Password baru <span aria-hidden="true">*</span></label>
+                <div class="kit-password">
+                  <input class="form-control" id="password_baru" name="password_baru" type="password"
+                         required minlength="8" autocomplete="new-password" aria-describedby="password-baru-hint">
+                  <button class="btn kit-password-toggle" type="button" data-password="password_baru"
+                          aria-label="Tampilkan password baru" aria-pressed="false">
+                    <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <small id="password-baru-hint">Minimal 8 karakter.</small>
+                <span class="field-error" id="password_baru-error"></span>
+              </div>
+
+              <div class="field">
+                <label for="konfirmasi_baru">Konfirmasi password baru <span aria-hidden="true">*</span></label>
+                <div class="kit-password">
+                  <input class="form-control" id="konfirmasi_baru" name="konfirmasi_baru" type="password"
+                         required minlength="8" autocomplete="new-password" data-confirm="password_baru">
+                  <button class="btn kit-password-toggle" type="button" data-password="konfirmasi_baru"
+                          aria-label="Tampilkan konfirmasi password" aria-pressed="false">
+                    <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <span class="field-error" id="konfirmasi_baru-error"></span>
+              </div>
+
+              <div class="d-flex justify-content-end mt-3">
+                <button type="submit" class="btn td-button td-button--primary">
+                  <i class="fa-solid fa-key" aria-hidden="true"></i> Ganti Password
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+      <footer class="app-footer">
+      <span>© 2026 ComplainTrack. Dibuat oleh TimPuk.</span>
+      <nav aria-label="Footer"><span>Pemrograman Web</span></nav>
+    </footer>
+
+    <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="false"></div>
+
+    <script src="/assets/js/app.js" defer></script>
+</div>
+</body>
+</html>

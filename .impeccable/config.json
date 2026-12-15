@@ -1,0 +1,377 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "history/test/ls.html"
+        ],
+        "createdAt": "2026-12-15T08:29:14.939Z",
+        "reason": "False positive: artefak sementara hasil curl (dump HTML), sudah di-gitignore. Deteksi statis tidak dapat memuat CSS absolut (/assets/...) dari lokasi history/test/, sehingga mengukur ukuran default browser (body/h1/h2 = 16px). Audit pada server yang berjalan (impeccable detect http://127.0.0.1:8080/modules/auth/login.php) tidak melaporkan flat-type-hierarchy; ukuran terukur di Chrome h1 35px / h2 31px / body 14px (h1:body 2,5x, jauh di atas target 1,25x). Struktur heading berasal dari template tdesk (template/admin/login.html), di luar lingkup perubahan template."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "history/test/_f.html"
+        ],
+        "createdAt": "2026-12-15T08:29:32.686Z",
+        "reason": "False positive: artefak sementara hasil curl (dump HTML), sudah di-gitignore. Deteksi statis tidak dapat memuat CSS absolut (/assets/...) dari lokasi history/test/, sehingga mengukur ukuran default browser (body/h1/h2 = 16px). Audit pada server yang berjalan (impeccable detect http://127.0.0.1:8080/modules/auth/login.php) tidak melaporkan flat-type-hierarchy; ukuran terukur di Chrome h1 35px / h2 31px / body 14px (h1:body 2,5x, jauh di atas target 1,25x). Struktur heading berasal dari template tdesk (template/admin/login.html), di luar lingkup perubahan template."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "history/test/_k.html"
+        ],
+        "createdAt": "2026-12-15T08:29:33.035Z",
+        "reason": "False positive: artefak sementara hasil curl (dump HTML), sudah di-gitignore. Deteksi statis tidak dapat memuat CSS absolut (/assets/...) dari lokasi history/test/, sehingga mengukur ukuran default browser (body/h1/h2 = 16px). Audit pada server yang berjalan (impeccable detect http://127.0.0.1:8080/modules/auth/login.php) tidak melaporkan flat-type-hierarchy; ukuran terukur di Chrome h1 35px / h2 31px / body 14px (h1:body 2,5x, jauh di atas target 1,25x). Struktur heading berasal dari template tdesk (template/admin/login.html), di luar lingkup perubahan template."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "history/test/_l.html"
+        ],
+        "createdAt": "2026-12-15T08:29:33.399Z",
+        "reason": "False positive: artefak sementara hasil curl (dump HTML), sudah di-gitignore. Deteksi statis tidak dapat memuat CSS absolut (/assets/...) dari lokasi history/test/, sehingga mengukur ukuran default browser (body/h1/h2 = 16px). Audit pada server yang berjalan (impeccable detect http://127.0.0.1:8080/modules/auth/login.php) tidak melaporkan flat-type-hierarchy; ukuran terukur di Chrome h1 35px / h2 31px / body 14px (h1:body 2,5x, jauh di atas target 1,25x). Struktur heading berasal dari template tdesk (template/admin/login.html), di luar lingkup perubahan template."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "history/test/_o.html"
+        ],
+        "createdAt": "2026-12-15T08:29:33.753Z",
+        "reason": "False positive: artefak sementara hasil curl (dump HTML), sudah di-gitignore. Deteksi statis tidak dapat memuat CSS absolut (/assets/...) dari lokasi history/test/, sehingga mengukur ukuran default browser (body/h1/h2 = 16px). Audit pada server yang berjalan (impeccable detect http://127.0.0.1:8080/modules/auth/login.php) tidak melaporkan flat-type-hierarchy; ukuran terukur di Chrome h1 35px / h2 31px / body 14px (h1:body 2,5x, jauh di atas target 1,25x). Struktur heading berasal dari template tdesk (template/admin/login.html), di luar lingkup perubahan template."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "history/test/k_rx.html"
+        ],
+        "createdAt": "2026-12-15T08:29:34.106Z",
+        "reason": "False positive: artefak sementara hasil curl (dump HTML), sudah di-gitignore. Deteksi statis tidak dapat memuat CSS absolut (/assets/...) dari lokasi history/test/, sehingga mengukur ukuran default browser (body/h1/h2 = 16px). Audit pada server yang berjalan (impeccable detect http://127.0.0.1:8080/modules/auth/login.php) tidak melaporkan flat-type-hierarchy; ukuran terukur di Chrome h1 35px / h2 31px / body 14px (h1:body 2,5x, jauh di atas target 1,25x). Struktur heading berasal dari template tdesk (template/admin/login.html), di luar lingkup perubahan template."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "history/test/k_tb.html"
+        ],
+        "createdAt": "2026-12-15T08:29:34.453Z",
+        "reason": "False positive: artefak sementara hasil curl (dump HTML), sudah di-gitignore. Deteksi statis tidak dapat memuat CSS absolut (/assets/...) dari lokasi history/test/, sehingga mengukur ukuran default browser (body/h1/h2 = 16px). Audit pada server yang berjalan (impeccable detect http://127.0.0.1:8080/modules/auth/login.php) tidak melaporkan flat-type-hierarchy; ukuran terukur di Chrome h1 35px / h2 31px / body 14px (h1:body 2,5x, jauh di atas target 1,25x). Struktur heading berasal dari template tdesk (template/admin/login.html), di luar lingkup perubahan template."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "history/test/ke.html"
+        ],
+        "createdAt": "2026-12-15T08:29:34.819Z",
+        "reason": "False positive: artefak sementara hasil curl (dump HTML), sudah di-gitignore. Deteksi statis tidak dapat memuat CSS absolut (/assets/...) dari lokasi history/test/, sehingga mengukur ukuran default browser (body/h1/h2 = 16px). Audit pada server yang berjalan (impeccable detect http://127.0.0.1:8080/modules/auth/login.php) tidak melaporkan flat-type-hierarchy; ukuran terukur di Chrome h1 35px / h2 31px / body 14px (h1:body 2,5x, jauh di atas target 1,25x). Struktur heading berasal dari template tdesk (template/admin/login.html), di luar lingkup perubahan template."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "history/test/ki.html"
+        ],
+        "createdAt": "2026-12-15T08:29:35.156Z",
+        "reason": "False positive: artefak sementara hasil curl (dump HTML), sudah di-gitignore. Deteksi statis tidak dapat memuat CSS absolut (/assets/...) dari lokasi history/test/, sehingga mengukur ukuran default browser (body/h1/h2 = 16px). Audit pada server yang berjalan (impeccable detect http://127.0.0.1:8080/modules/auth/login.php) tidak melaporkan flat-type-hierarchy; ukuran terukur di Chrome h1 35px / h2 31px / body 14px (h1:body 2,5x, jauh di atas target 1,25x). Struktur heading berasal dari template tdesk (template/admin/login.html), di luar lingkup perubahan template."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "history/test/kt.html"
+        ],
+        "createdAt": "2026-12-15T08:29:35.488Z",
+        "reason": "False positive: artefak sementara hasil curl (dump HTML), sudah di-gitignore. Deteksi statis tidak dapat memuat CSS absolut (/assets/...) dari lokasi history/test/, sehingga mengukur ukuran default browser (body/h1/h2 = 16px). Audit pada server yang berjalan (impeccable detect http://127.0.0.1:8080/modules/auth/login.php) tidak melaporkan flat-type-hierarchy; ukuran terukur di Chrome h1 35px / h2 31px / body 14px (h1:body 2,5x, jauh di atas target 1,25x). Struktur heading berasal dari template tdesk (template/admin/login.html), di luar lingkup perubahan template."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "history/test/lb.html"
+        ],
+        "createdAt": "2026-12-15T08:29:35.836Z",
+        "reason": "False positive: artefak sementara hasil curl (dump HTML), sudah di-gitignore. Deteksi statis tidak dapat memuat CSS absolut (/assets/...) dari lokasi history/test/, sehingga mengukur ukuran default browser (body/h1/h2 = 16px). Audit pada server yang berjalan (impeccable detect http://127.0.0.1:8080/modules/auth/login.php) tidak melaporkan flat-type-hierarchy; ukuran terukur di Chrome h1 35px / h2 31px / body 14px (h1:body 2,5x, jauh di atas target 1,25x). Struktur heading berasal dari template tdesk (template/admin/login.html), di luar lingkup perubahan template."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "history/test/login.html"
+        ],
+        "createdAt": "2026-12-15T08:29:36.199Z",
+        "reason": "False positive: artefak sementara hasil curl (dump HTML), sudah di-gitignore. Deteksi statis tidak dapat memuat CSS absolut (/assets/...) dari lokasi history/test/, sehingga mengukur ukuran default browser (body/h1/h2 = 16px). Audit pada server yang berjalan (impeccable detect http://127.0.0.1:8080/modules/auth/login.php) tidak melaporkan flat-type-hierarchy; ukuran terukur di Chrome h1 35px / h2 31px / body 14px (h1:body 2,5x, jauh di atas target 1,25x). Struktur heading berasal dari template tdesk (template/admin/login.html), di luar lingkup perubahan template."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "history/test/login_baru.html"
+        ],
+        "createdAt": "2026-12-15T08:29:36.534Z",
+        "reason": "False positive: artefak sementara hasil curl (dump HTML), sudah di-gitignore. Deteksi statis tidak dapat memuat CSS absolut (/assets/...) dari lokasi history/test/, sehingga mengukur ukuran default browser (body/h1/h2 = 16px). Audit pada server yang berjalan (impeccable detect http://127.0.0.1:8080/modules/auth/login.php) tidak melaporkan flat-type-hierarchy; ukuran terukur di Chrome h1 35px / h2 31px / body 14px (h1:body 2,5x, jauh di atas target 1,25x). Struktur heading berasal dari template tdesk (template/admin/login.html), di luar lingkup perubahan template."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "history/test/login_csrf.html"
+        ],
+        "createdAt": "2026-12-15T08:29:36.870Z",
+        "reason": "False positive: artefak sementara hasil curl (dump HTML), sudah di-gitignore. Deteksi statis tidak dapat memuat CSS absolut (/assets/...) dari lokasi history/test/, sehingga mengukur ukuran default browser (body/h1/h2 = 16px). Audit pada server yang berjalan (impeccable detect http://127.0.0.1:8080/modules/auth/login.php) tidak melaporkan flat-type-hierarchy; ukuran terukur di Chrome h1 35px / h2 31px / body 14px (h1:body 2,5x, jauh di atas target 1,25x). Struktur heading berasal dari template tdesk (template/admin/login.html), di luar lingkup perubahan template."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "history/test/login2.html"
+        ],
+        "createdAt": "2026-12-15T08:29:37.251Z",
+        "reason": "False positive: artefak sementara hasil curl (dump HTML), sudah di-gitignore. Deteksi statis tidak dapat memuat CSS absolut (/assets/...) dari lokasi history/test/, sehingga mengukur ukuran default browser (body/h1/h2 = 16px). Audit pada server yang berjalan (impeccable detect http://127.0.0.1:8080/modules/auth/login.php) tidak melaporkan flat-type-hierarchy; ukuran terukur di Chrome h1 35px / h2 31px / body 14px (h1:body 2,5x, jauh di atas target 1,25x). Struktur heading berasal dari template tdesk (template/admin/login.html), di luar lingkup perubahan template."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "history/test/login3.html"
+        ],
+        "createdAt": "2026-12-15T08:29:37.610Z",
+        "reason": "False positive: artefak sementara hasil curl (dump HTML), sudah di-gitignore. Deteksi statis tidak dapat memuat CSS absolut (/assets/...) dari lokasi history/test/, sehingga mengukur ukuran default browser (body/h1/h2 = 16px). Audit pada server yang berjalan (impeccable detect http://127.0.0.1:8080/modules/auth/login.php) tidak melaporkan flat-type-hierarchy; ukuran terukur di Chrome h1 35px / h2 31px / body 14px (h1:body 2,5x, jauh di atas target 1,25x). Struktur heading berasal dari template tdesk (template/admin/login.html), di luar lingkup perubahan template."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "history/test/lsqli.html"
+        ],
+        "createdAt": "2026-12-15T08:29:38.308Z",
+        "reason": "False positive: artefak sementara hasil curl (dump HTML), sudah di-gitignore. Deteksi statis tidak dapat memuat CSS absolut (/assets/...) dari lokasi history/test/, sehingga mengukur ukuran default browser (body/h1/h2 = 16px). Audit pada server yang berjalan (impeccable detect http://127.0.0.1:8080/modules/auth/login.php) tidak melaporkan flat-type-hierarchy; ukuran terukur di Chrome h1 35px / h2 31px / body 14px (h1:body 2,5x, jauh di atas target 1,25x). Struktur heading berasal dari template tdesk (template/admin/login.html), di luar lingkup perubahan template."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "history/test/lu.html"
+        ],
+        "createdAt": "2026-12-15T08:29:38.681Z",
+        "reason": "False positive: artefak sementara hasil curl (dump HTML), sudah di-gitignore. Deteksi statis tidak dapat memuat CSS absolut (/assets/...) dari lokasi history/test/, sehingga mengukur ukuran default browser (body/h1/h2 = 16px). Audit pada server yang berjalan (impeccable detect http://127.0.0.1:8080/modules/auth/login.php) tidak melaporkan flat-type-hierarchy; ukuran terukur di Chrome h1 35px / h2 31px / body 14px (h1:body 2,5x, jauh di atas target 1,25x). Struktur heading berasal dari template tdesk (template/admin/login.html), di luar lingkup perubahan template."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "history/test/pa.html"
+        ],
+        "createdAt": "2026-12-15T08:29:39.032Z",
+        "reason": "False positive: artefak sementara hasil curl (dump HTML), sudah di-gitignore. Deteksi statis tidak dapat memuat CSS absolut (/assets/...) dari lokasi history/test/, sehingga mengukur ukuran default browser (body/h1/h2 = 16px). Audit pada server yang berjalan (impeccable detect http://127.0.0.1:8080/modules/auth/login.php) tidak melaporkan flat-type-hierarchy; ukuran terukur di Chrome h1 35px / h2 31px / body 14px (h1:body 2,5x, jauh di atas target 1,25x). Struktur heading berasal dari template tdesk (template/admin/login.html), di luar lingkup perubahan template."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "history/test/pa2.html"
+        ],
+        "createdAt": "2026-12-15T08:29:39.391Z",
+        "reason": "False positive: artefak sementara hasil curl (dump HTML), sudah di-gitignore. Deteksi statis tidak dapat memuat CSS absolut (/assets/...) dari lokasi history/test/, sehingga mengukur ukuran default browser (body/h1/h2 = 16px). Audit pada server yang berjalan (impeccable detect http://127.0.0.1:8080/modules/auth/login.php) tidak melaporkan flat-type-hierarchy; ukuran terukur di Chrome h1 35px / h2 31px / body 14px (h1:body 2,5x, jauh di atas target 1,25x). Struktur heading berasal dari template tdesk (template/admin/login.html), di luar lingkup perubahan template."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "history/test/pl.html"
+        ],
+        "createdAt": "2026-12-15T08:29:39.726Z",
+        "reason": "False positive: artefak sementara hasil curl (dump HTML), sudah di-gitignore. Deteksi statis tidak dapat memuat CSS absolut (/assets/...) dari lokasi history/test/, sehingga mengukur ukuran default browser (body/h1/h2 = 16px). Audit pada server yang berjalan (impeccable detect http://127.0.0.1:8080/modules/auth/login.php) tidak melaporkan flat-type-hierarchy; ukuran terukur di Chrome h1 35px / h2 31px / body 14px (h1:body 2,5x, jauh di atas target 1,25x). Struktur heading berasal dari template tdesk (template/admin/login.html), di luar lingkup perubahan template."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "history/test/pl2.html"
+        ],
+        "createdAt": "2026-12-15T08:29:40.083Z",
+        "reason": "False positive: artefak sementara hasil curl (dump HTML), sudah di-gitignore. Deteksi statis tidak dapat memuat CSS absolut (/assets/...) dari lokasi history/test/, sehingga mengukur ukuran default browser (body/h1/h2 = 16px). Audit pada server yang berjalan (impeccable detect http://127.0.0.1:8080/modules/auth/login.php) tidak melaporkan flat-type-hierarchy; ukuran terukur di Chrome h1 35px / h2 31px / body 14px (h1:body 2,5x, jauh di atas target 1,25x). Struktur heading berasal dari template tdesk (template/admin/login.html), di luar lingkup perubahan template."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "history/test/plp.html"
+        ],
+        "createdAt": "2026-12-15T08:29:40.424Z",
+        "reason": "False positive: artefak sementara hasil curl (dump HTML), sudah di-gitignore. Deteksi statis tidak dapat memuat CSS absolut (/assets/...) dari lokasi history/test/, sehingga mengukur ukuran default browser (body/h1/h2 = 16px). Audit pada server yang berjalan (impeccable detect http://127.0.0.1:8080/modules/auth/login.php) tidak melaporkan flat-type-hierarchy; ukuran terukur di Chrome h1 35px / h2 31px / body 14px (h1:body 2,5x, jauh di atas target 1,25x). Struktur heading berasal dari template tdesk (template/admin/login.html), di luar lingkup perubahan template."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "history/test/prof.html"
+        ],
+        "createdAt": "2026-12-15T08:29:40.745Z",
+        "reason": "False positive: artefak sementara hasil curl (dump HTML), sudah di-gitignore. Deteksi statis tidak dapat memuat CSS absolut (/assets/...) dari lokasi history/test/, sehingga mengukur ukuran default browser (body/h1/h2 = 16px). Audit pada server yang berjalan (impeccable detect http://127.0.0.1:8080/modules/auth/login.php) tidak melaporkan flat-type-hierarchy; ukuran terukur di Chrome h1 35px / h2 31px / body 14px (h1:body 2,5x, jauh di atas target 1,25x). Struktur heading berasal dari template tdesk (template/admin/login.html), di luar lingkup perubahan template."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "history/test/prof2.html"
+        ],
+        "createdAt": "2026-12-15T08:29:41.094Z",
+        "reason": "False positive: artefak sementara hasil curl (dump HTML), sudah di-gitignore. Deteksi statis tidak dapat memuat CSS absolut (/assets/...) dari lokasi history/test/, sehingga mengukur ukuran default browser (body/h1/h2 = 16px). Audit pada server yang berjalan (impeccable detect http://127.0.0.1:8080/modules/auth/login.php) tidak melaporkan flat-type-hierarchy; ukuran terukur di Chrome h1 35px / h2 31px / body 14px (h1:body 2,5x, jauh di atas target 1,25x). Struktur heading berasal dari template tdesk (template/admin/login.html), di luar lingkup perubahan template."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "history/test/prof3.html"
+        ],
+        "createdAt": "2026-12-15T08:29:41.468Z",
+        "reason": "False positive: artefak sementara hasil curl (dump HTML), sudah di-gitignore. Deteksi statis tidak dapat memuat CSS absolut (/assets/...) dari lokasi history/test/, sehingga mengukur ukuran default browser (body/h1/h2 = 16px). Audit pada server yang berjalan (impeccable detect http://127.0.0.1:8080/modules/auth/login.php) tidak melaporkan flat-type-hierarchy; ukuran terukur di Chrome h1 35px / h2 31px / body 14px (h1:body 2,5x, jauh di atas target 1,25x). Struktur heading berasal dari template tdesk (template/admin/login.html), di luar lingkup perubahan template."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "history/test/pt.html"
+        ],
+        "createdAt": "2026-12-15T08:29:41.793Z",
+        "reason": "False positive: artefak sementara hasil curl (dump HTML), sudah di-gitignore. Deteksi statis tidak dapat memuat CSS absolut (/assets/...) dari lokasi history/test/, sehingga mengukur ukuran default browser (body/h1/h2 = 16px). Audit pada server yang berjalan (impeccable detect http://127.0.0.1:8080/modules/auth/login.php) tidak melaporkan flat-type-hierarchy; ukuran terukur di Chrome h1 35px / h2 31px / body 14px (h1:body 2,5x, jauh di atas target 1,25x). Struktur heading berasal dari template tdesk (template/admin/login.html), di luar lingkup perubahan template."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "history/test/reg.html"
+        ],
+        "createdAt": "2026-12-15T08:29:42.132Z",
+        "reason": "False positive: artefak sementara hasil curl (dump HTML), sudah di-gitignore. Deteksi statis tidak dapat memuat CSS absolut (/assets/...) dari lokasi history/test/, sehingga mengukur ukuran default browser (body/h1/h2 = 16px). Audit pada server yang berjalan (impeccable detect http://127.0.0.1:8080/modules/auth/login.php) tidak melaporkan flat-type-hierarchy; ukuran terukur di Chrome h1 35px / h2 31px / body 14px (h1:body 2,5x, jauh di atas target 1,25x). Struktur heading berasal dari template tdesk (template/admin/login.html), di luar lingkup perubahan template."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "history/test/reg2.html"
+        ],
+        "createdAt": "2026-12-15T08:29:42.473Z",
+        "reason": "False positive: artefak sementara hasil curl (dump HTML), sudah di-gitignore. Deteksi statis tidak dapat memuat CSS absolut (/assets/...) dari lokasi history/test/, sehingga mengukur ukuran default browser (body/h1/h2 = 16px). Audit pada server yang berjalan (impeccable detect http://127.0.0.1:8080/modules/auth/login.php) tidak melaporkan flat-type-hierarchy; ukuran terukur di Chrome h1 35px / h2 31px / body 14px (h1:body 2,5x, jauh di atas target 1,25x). Struktur heading berasal dari template tdesk (template/admin/login.html), di luar lingkup perubahan template."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "history/test/rf.html"
+        ],
+        "createdAt": "2026-12-15T08:29:42.831Z",
+        "reason": "False positive: artefak sementara hasil curl (dump HTML), sudah di-gitignore. Deteksi statis tidak dapat memuat CSS absolut (/assets/...) dari lokasi history/test/, sehingga mengukur ukuran default browser (body/h1/h2 = 16px). Audit pada server yang berjalan (impeccable detect http://127.0.0.1:8080/modules/auth/login.php) tidak melaporkan flat-type-hierarchy; ukuran terukur di Chrome h1 35px / h2 31px / body 14px (h1:body 2,5x, jauh di atas target 1,25x). Struktur heading berasal dari template tdesk (template/admin/login.html), di luar lingkup perubahan template."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "history/test/rx.html"
+        ],
+        "createdAt": "2026-12-15T08:29:43.177Z",
+        "reason": "False positive: artefak sementara hasil curl (dump HTML), sudah di-gitignore. Deteksi statis tidak dapat memuat CSS absolut (/assets/...) dari lokasi history/test/, sehingga mengukur ukuran default browser (body/h1/h2 = 16px). Audit pada server yang berjalan (impeccable detect http://127.0.0.1:8080/modules/auth/login.php) tidak melaporkan flat-type-hierarchy; ukuran terukur di Chrome h1 35px / h2 31px / body 14px (h1:body 2,5x, jauh di atas target 1,25x). Struktur heading berasal dari template tdesk (template/admin/login.html), di luar lingkup perubahan template."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "history/test/tambah.html"
+        ],
+        "createdAt": "2026-12-15T08:29:43.579Z",
+        "reason": "False positive: artefak sementara hasil curl (dump HTML), sudah di-gitignore. Deteksi statis tidak dapat memuat CSS absolut (/assets/...) dari lokasi history/test/, sehingga mengukur ukuran default browser (body/h1/h2 = 16px). Audit pada server yang berjalan (impeccable detect http://127.0.0.1:8080/modules/auth/login.php) tidak melaporkan flat-type-hierarchy; ukuran terukur di Chrome h1 35px / h2 31px / body 14px (h1:body 2,5x, jauh di atas target 1,25x). Struktur heading berasal dari template tdesk (template/admin/login.html), di luar lingkup perubahan template."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "history/test/tambah2.html"
+        ],
+        "createdAt": "2026-12-15T08:29:43.933Z",
+        "reason": "False positive: artefak sementara hasil curl (dump HTML), sudah di-gitignore. Deteksi statis tidak dapat memuat CSS absolut (/assets/...) dari lokasi history/test/, sehingga mengukur ukuran default browser (body/h1/h2 = 16px). Audit pada server yang berjalan (impeccable detect http://127.0.0.1:8080/modules/auth/login.php) tidak melaporkan flat-type-hierarchy; ukuran terukur di Chrome h1 35px / h2 31px / body 14px (h1:body 2,5x, jauh di atas target 1,25x). Struktur heading berasal dari template tdesk (template/admin/login.html), di luar lingkup perubahan template."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "history/test/tambah3.html"
+        ],
+        "createdAt": "2026-12-15T08:29:44.292Z",
+        "reason": "False positive: artefak sementara hasil curl (dump HTML), sudah di-gitignore. Deteksi statis tidak dapat memuat CSS absolut (/assets/...) dari lokasi history/test/, sehingga mengukur ukuran default browser (body/h1/h2 = 16px). Audit pada server yang berjalan (impeccable detect http://127.0.0.1:8080/modules/auth/login.php) tidak melaporkan flat-type-hierarchy; ukuran terukur di Chrome h1 35px / h2 31px / body 14px (h1:body 2,5x, jauh di atas target 1,25x). Struktur heading berasal dari template tdesk (template/admin/login.html), di luar lingkup perubahan template."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "history/test/tb.html"
+        ],
+        "createdAt": "2026-12-15T08:29:44.675Z",
+        "reason": "False positive: artefak sementara hasil curl (dump HTML), sudah di-gitignore. Deteksi statis tidak dapat memuat CSS absolut (/assets/...) dari lokasi history/test/, sehingga mengukur ukuran default browser (body/h1/h2 = 16px). Audit pada server yang berjalan (impeccable detect http://127.0.0.1:8080/modules/auth/login.php) tidak melaporkan flat-type-hierarchy; ukuran terukur di Chrome h1 35px / h2 31px / body 14px (h1:body 2,5x, jauh di atas target 1,25x). Struktur heading berasal dari template tdesk (template/admin/login.html), di luar lingkup perubahan template."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "history/test/tb2.html"
+        ],
+        "createdAt": "2026-12-15T08:29:45.008Z",
+        "reason": "False positive: artefak sementara hasil curl (dump HTML), sudah di-gitignore. Deteksi statis tidak dapat memuat CSS absolut (/assets/...) dari lokasi history/test/, sehingga mengukur ukuran default browser (body/h1/h2 = 16px). Audit pada server yang berjalan (impeccable detect http://127.0.0.1:8080/modules/auth/login.php) tidak melaporkan flat-type-hierarchy; ukuran terukur di Chrome h1 35px / h2 31px / body 14px (h1:body 2,5x, jauh di atas target 1,25x). Struktur heading berasal dari template tdesk (template/admin/login.html), di luar lingkup perubahan template."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "history/test/tb3.html"
+        ],
+        "createdAt": "2026-12-15T08:29:45.352Z",
+        "reason": "False positive: artefak sementara hasil curl (dump HTML), sudah di-gitignore. Deteksi statis tidak dapat memuat CSS absolut (/assets/...) dari lokasi history/test/, sehingga mengukur ukuran default browser (body/h1/h2 = 16px). Audit pada server yang berjalan (impeccable detect http://127.0.0.1:8080/modules/auth/login.php) tidak melaporkan flat-type-hierarchy; ukuran terukur di Chrome h1 35px / h2 31px / body 14px (h1:body 2,5x, jauh di atas target 1,25x). Struktur heading berasal dari template tdesk (template/admin/login.html), di luar lingkup perubahan template."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "history/test/tb4.html"
+        ],
+        "createdAt": "2026-12-15T08:29:45.694Z",
+        "reason": "False positive: artefak sementara hasil curl (dump HTML), sudah di-gitignore. Deteksi statis tidak dapat memuat CSS absolut (/assets/...) dari lokasi history/test/, sehingga mengukur ukuran default browser (body/h1/h2 = 16px). Audit pada server yang berjalan (impeccable detect http://127.0.0.1:8080/modules/auth/login.php) tidak melaporkan flat-type-hierarchy; ukuran terukur di Chrome h1 35px / h2 31px / body 14px (h1:body 2,5x, jauh di atas target 1,25x). Struktur heading berasal dari template tdesk (template/admin/login.html), di luar lingkup perubahan template."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "history/test/tb5.html"
+        ],
+        "createdAt": "2026-12-15T08:29:46.039Z",
+        "reason": "False positive: artefak sementara hasil curl (dump HTML), sudah di-gitignore. Deteksi statis tidak dapat memuat CSS absolut (/assets/...) dari lokasi history/test/, sehingga mengukur ukuran default browser (body/h1/h2 = 16px). Audit pada server yang berjalan (impeccable detect http://127.0.0.1:8080/modules/auth/login.php) tidak melaporkan flat-type-hierarchy; ukuran terukur di Chrome h1 35px / h2 31px / body 14px (h1:body 2,5x, jauh di atas target 1,25x). Struktur heading berasal dari template tdesk (template/admin/login.html), di luar lingkup perubahan template."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "history/test/ui.html"
+        ],
+        "createdAt": "2026-12-15T08:29:46.391Z",
+        "reason": "False positive: artefak sementara hasil curl (dump HTML), sudah di-gitignore. Deteksi statis tidak dapat memuat CSS absolut (/assets/...) dari lokasi history/test/, sehingga mengukur ukuran default browser (body/h1/h2 = 16px). Audit pada server yang berjalan (impeccable detect http://127.0.0.1:8080/modules/auth/login.php) tidak melaporkan flat-type-hierarchy; ukuran terukur di Chrome h1 35px / h2 31px / body 14px (h1:body 2,5x, jauh di atas target 1,25x). Struktur heading berasal dari template tdesk (template/admin/login.html), di luar lingkup perubahan template."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "history/test/ut.html"
+        ],
+        "createdAt": "2026-12-15T08:29:46.758Z",
+        "reason": "False positive: artefak sementara hasil curl (dump HTML), sudah di-gitignore. Deteksi statis tidak dapat memuat CSS absolut (/assets/...) dari lokasi history/test/, sehingga mengukur ukuran default browser (body/h1/h2 = 16px). Audit pada server yang berjalan (impeccable detect http://127.0.0.1:8080/modules/auth/login.php) tidak melaporkan flat-type-hierarchy; ukuran terukur di Chrome h1 35px / h2 31px / body 14px (h1:body 2,5x, jauh di atas target 1,25x). Struktur heading berasal dari template tdesk (template/admin/login.html), di luar lingkup perubahan template."
+      }
+    ]
+  }
+}
