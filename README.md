@@ -8,7 +8,8 @@ dari **Menunggu** ke **Diproses** lalu **Selesai**.
 | | |
 | --- | --- |
 | **Mata kuliah** | Pemrograman Web: Ujian Praktik Berbasis Project (Soal 9: Complaint Management) |
-| **Tim** | TimPuk (Azka Fairus Syamsa - 5025251067: front end, Matthew Adrian Putra - 5025251252: modul pengaduan dan tindak lanjut, Irsyad Akbar - 5025251243: back end, database, integrasi) |
+| **Nama Tim** | TimPuk |
+| **Anggota Tim** | Azka Fairus Syamsa - 5025251067: Front End <br> Matthew Adrian Putra - 5025251252: Modul Pengaduan dan Tindak Lanjut <br> Irsyad Akbar - 5025251243: Back End, Database, dan Integrasi |
 | **PRD** | [`docs/PRD.md`](docs/PRD.md) |
 | **Desain back end** | [`docs/superpowers/specs/2026-12-15-backend-complaintrack-design.md`](docs/superpowers/specs/2026-12-15-backend-complaintrack-design.md) |
 | **Panduan deploy** | [`docs/DEPLOY.md`](docs/DEPLOY.md) |
