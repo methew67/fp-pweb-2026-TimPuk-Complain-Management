@@ -21,7 +21,6 @@ dari **Menunggu** ke **Diproses** lalu **Selesai**.
 ```text
 FP-PWEB/
 ├── sistem-pengaduan/    # Aplikasi PHP Native 
-├── tools/               # Skrip penyusun zip siap-deploy
 └── docs/                # PRD, dokumen desain, panduan deploy          
 ```
 
