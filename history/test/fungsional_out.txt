@@ -1,0 +1,68 @@
+=== A. REGISTRASI PELAPOR BARU ===
+PASS | registrasi membuat user dengan role pelapor
+PASS | registrasi membuat 1 baris pelapor
+
+=== B. REGISTRASI DITOLAK (username bentrok / email bentrok / password pendek) ===
+PASS | username yang sudah dipakai ditolak
+PASS | password < 8 karakter ditolak
+PASS | konfirmasi password tidak cocok ditolak
+
+=== C. LOGIN PENGGUNA BARU + BUAT PENGADUAN DENGAN UPLOAD ===
+PASS | login pengguna baru
+PASS | pengaduan tersimpan dengan kode CT-2026-0011
+PASS | format kode pengaduan CT-TAHUN-NNNN
+PASS | file lampiran tersimpan di uploads/lampiran
+
+=== D. UPLOAD TIDAK VALID DITOLAK ===
+PASS | upload .php ditolak (jumlah baris tidak bertambah)
+PASS | upload .txt ditolak (jumlah baris tidak bertambah)
+
+=== E. TINDAK LANJUT PETUGAS ===
+PASS | status berubah menjadi Diproses setelah tindak lanjut
+PASS | riwayat tindak lanjut tersimpan
+  -- pelapor tidak boleh ubah pengaduan yang sudah Diproses --
+PASS | edit pengaduan Diproses oleh pelapor ditolak
+PASS | judul pengaduan tidak berubah
+  -- petugas menyelesaikan pengaduan --
+PASS | status berubah menjadi Selesai
+
+=== F. ATURAN BISNIS: HARUS DAPAT DIHAPUS ===
+PASS | kategori yang dipakai pengaduan tidak bisa dihapus
+PASS | admin tidak bisa menghapus akunnya sendiri
+PASS | pelapor yang punya pengaduan tidak bisa dihapus
+
+=== G. CRUD DATA MASTER (admin) ===
+PASS | kategori baru tersimpan (id 6)
+PASS | kategori berhasil diubah
+PASS | kategori yang tidak terpakai berhasil dihapus
+
+=== H. CRUD PENGGUNA (admin) ===
+PASS | pengguna petugas baru tersimpan
+PASS | petugas baru bisa login
+PASS | pengguna yang belum pernah menanggapi bisa dihapus
+
+=== I. CEK STATUS PUBLIK ===
+PASS | cek status publik menampilkan pengaduan yang benar
+PASS | nomor HP salah -> pesan umum 'Data tidak ditemukan'
+
+=== J. XSS & SQL INJECTION ===
+PASS | pendaftaran dengan payload XSS tetap tersimpan apa adanya
+PASS | payload XSS di-escape saat ditampilkan
+PASS | SQL injection di parameter pencarian tidak membuat error (HTTP 200)
+PASS | tidak ada pesan error database di halaman
+PASS | SQL injection di login tidak causing error
+
+=== K. PROFIL & GANTI PASSWORD ===
+PASS | profil pelapor tersimpan
+PASS | password lama salah ditolak
+PASS | login dengan password baru berhasil
+
+=== L. LOGOUT ===
+PASS | setelah logout dashboard tidak bisa diakses
+
+=== M. PEMBERSIHAN DATA UJI ===
+  (6 entri data uji dibersihkan)
+PASS | data uji tidak tersisa di database
+
+=== RINGKASAN ===
+PASS: 37   FAIL: 0

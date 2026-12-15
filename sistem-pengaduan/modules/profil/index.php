@@ -2,32 +2,126 @@
 // modules/profil/index.php   (UI: Anggota 1 | proses simpan: Anggota 3)
 // Dipakai SEMUA role: ubah data diri dan ganti password.
 
-// ===== [Anggota 3] AKTIFKAN BARIS INI SETELAH KONEKSI SIAP =====
-// require_once __DIR__ . '/../../config/koneksi.php';
-// require_once __DIR__ . '/../../config/helpers.php';
-// wajib_login();
-// wajib_role(['admin', 'petugas', 'pelapor']);
-// ================================================================
+require_once __DIR__ . '/../../config/koneksi.php';
+require_once __DIR__ . '/../../config/helpers.php';
+
+wajib_login();
+wajib_role(['admin', 'petugas', 'pelapor']);
 
 $page_title = 'Profil Saya';
 $error_profil   = '';   // pesan kesalahan untuk kartu "Data diri"
 $error_password = '';   // pesan kesalahan untuk kartu "Ganti password"
 
-// ===== [Anggota 3] AMBIL DATA PROFIL DAN TULIS LOGIKA SIMPAN =========
-// Data diambil dari users (dan tabel pelapor untuk no_hp jika role = pelapor), berdasarkan
-// $_SESSION['user']['id_user']. Dua form dibedakan oleh field tersembunyi "aksi":
-//   aksi = 'profil'   → validasi lalu UPDATE nama_lengkap, email (+ no_hp pelapor); perbarui juga
-//                       $_SESSION['user']['nama_lengkap'] agar sidebar ikut berubah.
-//   aksi = 'password' → password_verify(password_lama) → password_baru >= 8 karakter dan sama dengan
-//                       konfirmasi → password_hash → UPDATE users.
-// Setelah sukses: set_flash('success', '...') lalu redirect ke halaman ini (Post/Redirect/Get).
+$id_user = (int) ($_SESSION['user']['id_user'] ?? 0);
+$role    = $_SESSION['user']['role'] ?? '';
+
+$stmt = $conn->prepare('SELECT id_user, username, nama_lengkap, email FROM users WHERE id_user = ? LIMIT 1');
+$stmt->bind_param('i', $id_user);
+$stmt->execute();
+$akun = $stmt->get_result()->fetch_assoc();
+$stmt->close();
+
+if (!$akun) {
+    http_response_code(404);
+    require __DIR__ . '/../../error-404.php';
+    exit;
+}
+
 $nilai = [
-    'nama_lengkap' => 'Pengguna Contoh',
-    'username'     => 'pengguna',
-    'email'        => 'pengguna@complaintrack.test',
-    'no_hp'        => '081234567890',
+    'nama_lengkap' => $akun['nama_lengkap'],
+    'username'     => $akun['username'],
+    'email'        => $akun['email'],
+    'no_hp'        => '',
 ];
-// =====================================================================
+
+if ($role === 'pelapor') {
+    $stmt = $conn->prepare('SELECT COALESCE(no_hp, \'\') AS no_hp FROM pelapor WHERE id_user = ? LIMIT 1');
+    $stmt->bind_param('i', $id_user);
+    $stmt->execute();
+    $baris_plp = $stmt->get_result()->fetch_assoc();
+    $nilai['no_hp'] = (string) ($baris_plp['no_hp'] ?? '');
+    $stmt->close();
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    verifikasi_csrf();
+
+    $aksi = $_POST['aksi'] ?? '';
+
+    if ($aksi === 'profil') {
+        $nilai['nama_lengkap'] = trim($_POST['nama_lengkap'] ?? '');
+        $nilai['email']        = trim($_POST['email'] ?? '');
+        if ($role === 'pelapor') {
+            $nilai['no_hp'] = trim($_POST['no_hp'] ?? '');
+        }
+
+        if ($nilai['nama_lengkap'] === '') {
+            $error_profil = 'Nama lengkap wajib diisi.';
+        } elseif (mb_strlen($nilai['nama_lengkap']) < 3 || mb_strlen($nilai['nama_lengkap']) > 100) {
+            $error_profil = 'Nama lengkap harus antara 3 hingga 100 karakter.';
+        } elseif (!filter_var($nilai['email'], FILTER_VALIDATE_EMAIL)) {
+            $error_profil = 'Format email tidak valid.';
+        } elseif ($role === 'pelapor' && !preg_match('/^(\+62|62|0)8[0-9]{8,12}$/', $nilai['no_hp'])) {
+            $error_profil = 'Masukkan nomor HP yang valid, contoh: 081234567890.';
+        } else {
+            $stmt = $conn->prepare('SELECT id_user FROM users WHERE email = ? AND id_user <> ? LIMIT 1');
+            $stmt->bind_param('si', $nilai['email'], $id_user);
+            $stmt->execute();
+            $bentrok = $stmt->get_result()->fetch_assoc();
+            $stmt->close();
+
+            if ($bentrok) {
+                $error_profil = 'Email ini sudah dipakai akun lain.';
+            } else {
+                $stmt = $conn->prepare('UPDATE users SET nama_lengkap = ?, email = ? WHERE id_user = ?');
+                $stmt->bind_param('ssi', $nilai['nama_lengkap'], $nilai['email'], $id_user);
+                $stmt->execute();
+                $stmt->close();
+
+                if ($role === 'pelapor') {
+                    $stmt = $conn->prepare('UPDATE pelapor SET nama_pelapor = ?, email = ?, no_hp = ? WHERE id_user = ?');
+                    $stmt->bind_param('sssi', $nilai['nama_lengkap'], $nilai['email'], $nilai['no_hp'], $id_user);
+                    $stmt->execute();
+                    $stmt->close();
+                }
+
+                // Sidebar menampilkan nama dari session, jadi ikut diperbarui.
+                $_SESSION['user']['nama_lengkap'] = $nilai['nama_lengkap'];
+
+                set_flash('success', 'Data profil berhasil disimpan.');
+                redirect(BASE_URL . '/modules/profil/index.php');
+            }
+        }
+    } elseif ($aksi === 'password') {
+        $password_lama = (string) ($_POST['password_lama'] ?? '');
+        $password_baru = (string) ($_POST['password_baru'] ?? '');
+        $konfirmasi    = (string) ($_POST['konfirmasi_baru'] ?? '');
+
+        $stmt = $conn->prepare('SELECT password FROM users WHERE id_user = ? LIMIT 1');
+        $stmt->bind_param('i', $id_user);
+        $stmt->execute();
+        $baris_hash = $stmt->get_result()->fetch_assoc();
+        $hash = (string) ($baris_hash['password'] ?? '');
+        $stmt->close();
+
+        if (!password_verify($password_lama, $hash)) {
+            $error_password = 'Password saat ini salah.';
+        } elseif (strlen($password_baru) < 8) {
+            $error_password = 'Password baru minimal 8 karakter.';
+        } elseif ($password_baru !== $konfirmasi) {
+            $error_password = 'Konfirmasi password baru tidak cocok.';
+        } else {
+            $stmt = $conn->prepare('UPDATE users SET password = ? WHERE id_user = ?');
+            $hash_baru = password_hash($password_baru, PASSWORD_DEFAULT);
+            $stmt->bind_param('si', $hash_baru, $id_user);
+            $stmt->execute();
+            $stmt->close();
+
+            set_flash('success', 'Password berhasil diganti.');
+            redirect(BASE_URL . '/modules/profil/index.php');
+        }
+    }
+}
 
 require_once __DIR__ . '/../../layout/header.php';
 require_once __DIR__ . '/../../layout/sidebar.php';

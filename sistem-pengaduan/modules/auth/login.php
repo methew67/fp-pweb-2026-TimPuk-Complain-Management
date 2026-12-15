@@ -1,15 +1,52 @@
 <?php
 // modules/auth/login.php   (UI: Anggota 1 | proses login: Anggota 3)
-$judul = 'Masuk';
+require_once __DIR__ . '/../../config/koneksi.php';
+require_once __DIR__ . '/../../config/helpers.php';
 
-// ============ [Anggota 3] LOGIKA LOGIN DITULIS DI BLOK INI ============
-// Alur: kalau $_SERVER['REQUEST_METHOD'] === 'POST' → verifikasi CSRF → ambil
-// $_POST['username'] dan $_POST['password'] → cari di tabel users (prepared
-// statement) → password_verify → session_regenerate_id(true) → isi
-// $_SESSION['user'] = ['id_user' => ..., 'nama_lengkap' => ..., 'role' => ...] → redirect ke dashboard.
+$judul = 'Masuk';
 $error = '';                    // isi pesan kesalahan; otomatis tampil di form
 $nilai = ['username' => ''];    // isi ulang kolom username setelah gagal
-// ============ AKHIR BLOK ANGGOTA 3 ====================================
+
+// Sudah login? Tidak perlu melihat halaman ini.
+if (!empty($_SESSION['user']['id_user'])) {
+    redirect(BASE_URL . '/modules/dashboard/index.php');
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    verifikasi_csrf();
+
+    $username = trim($_POST['username'] ?? '');
+    $password = (string) ($_POST['password'] ?? '');
+    $nilai['username'] = $username;
+
+    if ($username === '' || $password === '') {
+        $error = 'Username dan password wajib diisi.';
+    } else {
+        $stmt = $conn->prepare(
+            'SELECT id_user, username, nama_lengkap, password, role FROM users WHERE username = ? LIMIT 1'
+        );
+        $stmt->bind_param('s', $username);
+        $stmt->execute();
+        $akun = $stmt->get_result()->fetch_assoc();
+        $stmt->close();
+
+        // Pesan umum supaya tidak membocorkan apakah username-nya terdaftar.
+        if (!$akun || !password_verify($password, $akun['password'])) {
+            $error = 'Username atau password salah.';
+        } else {
+            session_regenerate_id(true);
+            $_SESSION['user'] = [
+                'id_user'      => (int) $akun['id_user'],
+                'username'     => $akun['username'],
+                'nama_lengkap' => $akun['nama_lengkap'],
+                'role'         => $akun['role'],
+            ];
+            $_SESSION['last_activity'] = time();
+            $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+            redirect(BASE_URL . '/modules/dashboard/index.php');
+        }
+    }
+}
 
 require_once __DIR__ . '/../../layout/auth_header.php';
 ?>
@@ -18,12 +55,14 @@ require_once __DIR__ . '/../../layout/auth_header.php';
             <p>Masuk untuk mengirim atau menangani pengaduan.</p>
           </div>
 
+<?php if (function_exists('render_flash')) { render_flash(); } ?>
+
 <?php if ($error !== ''): ?>
           <div class="alert alert-danger" role="alert"><?= e($error) ?></div>
 <?php endif; ?>
 
           <form method="post" action="" id="form-login" data-validate novalidate>
-            <?php if (function_exists('csrf_field')) { echo csrf_field(); } ?>
+            <?= csrf_field() ?>
 
             <div class="field">
               <label for="username">Username <span aria-hidden="true">*</span></label>

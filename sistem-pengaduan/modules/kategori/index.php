@@ -1,29 +1,35 @@
 <?php
 // modules/kategori/index.php   (UI: Anggota 1 | query dan proses: Anggota 3)
 
-// ===== [Anggota 3] AKTIFKAN BARIS INI SETELAH KONEKSI SIAP =====
-// require_once __DIR__ . '/../../config/koneksi.php';
-// require_once __DIR__ . '/../../config/helpers.php';
-// wajib_login();
-// wajib_role(['admin', 'petugas']);
-// ================================================================
+require_once __DIR__ . '/../../config/koneksi.php';
+require_once __DIR__ . '/../../config/helpers.php';
+
+wajib_login();
+wajib_role(['admin', 'petugas']);
 
 $page_title = 'Kategori';
 
-// ===== [Anggota 3] GANTI DATA CONTOH INI DENGAN QUERY DATABASE ======
-// Pencarian ($q): LIKE pada nama_kategori dan deskripsi (prepared statement).
-// jumlah_pengaduan: COUNT pengaduan per kategori (LEFT JOIN + GROUP BY).
-// Jumlah kategori sedikit, jadi tidak memakai pagination.
 $q = trim($_GET['q'] ?? '');
 
-$daftar = [
-    ['id_kategori' => 1, 'nama_kategori' => 'Fasilitas',           'deskripsi' => 'Sarana dan prasarana: ruang kelas, AC, toilet, parkir.', 'jumlah_pengaduan' => 4, 'created_at' => '2026-10-01 08:00:00'],
-    ['id_kategori' => 2, 'nama_kategori' => 'Pelayanan',           'deskripsi' => 'Layanan administrasi dan sikap petugas.',                'jumlah_pengaduan' => 3, 'created_at' => '2026-10-01 08:00:00'],
-    ['id_kategori' => 3, 'nama_kategori' => 'Akademik',            'deskripsi' => 'Perkuliahan, jadwal, nilai, dan dosen.',                 'jumlah_pengaduan' => 2, 'created_at' => '2026-10-01 08:00:00'],
-    ['id_kategori' => 4, 'nama_kategori' => 'Keamanan',            'deskripsi' => '',                                                       'jumlah_pengaduan' => 1, 'created_at' => '2026-10-01 08:00:00'],
-    ['id_kategori' => 5, 'nama_kategori' => 'Teknologi Informasi', 'deskripsi' => 'Jaringan, Wi-Fi, dan sistem informasi kampus.',          'jumlah_pengaduan' => 0, 'created_at' => '2026-10-01 08:00:00'],
-];
-// =====================================================================
+// Jumlah pengaduan per kategori, searched by name or description.
+$sql = "SELECT k.id_kategori, k.nama_kategori, COALESCE(k.deskripsi, '') AS deskripsi,
+               k.created_at, COUNT(p.id_pengaduan) AS jumlah_pengaduan
+        FROM kategori k
+        LEFT JOIN pengaduan p ON p.id_kategori = k.id_kategori";
+
+if ($q !== '') {
+    $sql .= ' WHERE k.nama_kategori LIKE ? OR k.deskripsi LIKE ?';
+}
+$sql .= ' GROUP BY k.id_kategori, k.nama_kategori, k.deskripsi, k.created_at ORDER BY k.nama_kategori ASC';
+
+$stmt = $conn->prepare($sql);
+if ($q !== '') {
+    $kunci = "%{$q}%";
+    $stmt->bind_param('ss', $kunci, $kunci);
+}
+$stmt->execute();
+$daftar = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+$stmt->close();
 
 require_once __DIR__ . '/../../layout/header.php';
 require_once __DIR__ . '/../../layout/sidebar.php';

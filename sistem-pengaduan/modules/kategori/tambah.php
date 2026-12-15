@@ -1,24 +1,50 @@
 <?php
 // modules/kategori/tambah.php   (UI: Anggota 1 | proses simpan: Anggota 3)
 
-// ===== [Anggota 3] AKTIFKAN BARIS INI SETELAH KONEKSI SIAP =====
-// require_once __DIR__ . '/../../config/koneksi.php';
-// require_once __DIR__ . '/../../config/helpers.php';
-// wajib_login();
-// wajib_role(['admin']);
-// ================================================================
+require_once __DIR__ . '/../../config/koneksi.php';
+require_once __DIR__ . '/../../config/helpers.php';
+
+wajib_login();
+wajib_role(['admin']);
 
 $page_title = 'Tambah Kategori';
 $mode  = 'tambah';
 $error = '';
 $nilai = ['nama_kategori' => '', 'deskripsi' => ''];
 
-// ===== [Anggota 3] LOGIKA SIMPAN DITULIS DI BLOK INI ================
-// Alur: jika POST → verifikasi_csrf() → validasi ulang di server (nama wajib, 3 sampai 80 karakter,
-// belum dipakai kategori lain karena kolomnya UNIQUE) → INSERT INTO kategori
-// → set_flash('success', '...') → header('Location: index.php'); exit;
-// Jika gagal: isi $error dan isi ulang $nilai dari $_POST agar input tidak hilang.
-// =====================================================================
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    verifikasi_csrf();
+
+    $nilai['nama_kategori'] = trim($_POST['nama_kategori'] ?? '');
+    $nilai['deskripsi']     = trim($_POST['deskripsi'] ?? '');
+
+    if ($nilai['nama_kategori'] === '') {
+        $error = 'Nama kategori wajib diisi.';
+    } elseif (mb_strlen($nilai['nama_kategori']) < 3 || mb_strlen($nilai['nama_kategori']) > 80) {
+        $error = 'Nama kategori harus antara 3 hingga 80 karakter.';
+    } elseif (mb_strlen($nilai['deskripsi']) > 255) {
+        $error = 'Deskripsi maksimal 255 karakter.';
+    } else {
+        $stmt = $conn->prepare('SELECT id_kategori FROM kategori WHERE nama_kategori = ? LIMIT 1');
+        $stmt->bind_param('s', $nilai['nama_kategori']);
+        $stmt->execute();
+        $bentrok = $stmt->get_result()->fetch_assoc();
+        $stmt->close();
+
+        if ($bentrok) {
+            $error = 'Nama kategori sudah dipakai. Silakan pilih nama lain.';
+        } else {
+            $stmt = $conn->prepare('INSERT INTO kategori (nama_kategori, deskripsi) VALUES (?, ?)');
+            $deskripsi = $nilai['deskripsi'] !== '' ? $nilai['deskripsi'] : null;
+            $stmt->bind_param('ss', $nilai['nama_kategori'], $deskripsi);
+            $stmt->execute();
+            $stmt->close();
+
+            set_flash('success', 'Kategori <strong>' . e($nilai['nama_kategori']) . '</strong> berhasil ditambahkan.');
+            redirect(BASE_URL . '/modules/kategori/index.php');
+        }
+    }
+}
 
 require_once __DIR__ . '/../../layout/header.php';
 require_once __DIR__ . '/../../layout/sidebar.php';

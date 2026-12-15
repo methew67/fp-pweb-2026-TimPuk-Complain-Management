@@ -1,0 +1,45 @@
+=== TC-03. LOGIN SALAH -> PESAN UMUM ===
+PASS | password salah -> pesan umum
+PASS | username tidak terdaftar -> pesan yang sama (tidak membocorkan)
+
+=== TC-08. UPLOAD > 5 MB DITOLAK ===
+PASS | upload > 5 MB ditolak
+
+=== TC-08b. LAMPIRAN WAJIB DIUNGGAH (BR-10) ===
+PASS | pengaduan tanpa lampiran ditolak
+
+=== TC-10. PELAPOR UBAH PENGADUAN STATUS MENUNGGU ===
+PASS | pelapor bisa mengubah pengaduan Menunggu
+PASS | field prioritas ikut terupdate
+PASS | status tetap Menunggu
+
+=== TC-16. ADMIN HAPUS PENGADUAN + RIWAYAT + FILE LAMPIRAN ===
+PASS | lampiran pengaduan uji ada
+PASS | tindak lanjut tercatat sebelum dihapus
+PASS | pengaduan terhapus
+PASS | riwayat tindak lanjut ikut terhapus (CASCADE)
+PASS | file lampiran ikut terhapus
+
+=== TC-20. PENCARIAN + FILTER GABUNGAN & FILTER TETAP AKTIF SAAT PAGINASI ===
+PASS | filter status+kategori mengembalikan jumlah yang benar
+INFO | belum ada halaman 2, cek filter lewat URL lain
+PASS | filter kategori tetap terpilih di form
+
+=== TC-20b. FILTER TETAP AKTIF PADA LINK PAGINATION (>10 baris terfilter) ===
+PASS | halaman terfilter menampilkan 10 baris
+PASS | link halaman 2 mempertahankan filter (?status=Menunggu&amp;id_kategori=3&amp;page=2)
+
+=== TC-21. PAGINATION 10 DATA PER HALAMAN ===
+PASS | halaman 1 menampilkan 10 baris
+PASS | ada navigasi halaman 2
+
+=== TC-23. DASHBOARD PELAPOR VS ADMIN ===
+PASS | dashboard admin menampilkan total keseluruhan
+PASS | dashboard pelapor hanya menghitung miliknya
+
+=== PEMBERSIHAN DATA UJI ===
+  (5 entri data uji dibersihkan)
+PASS | tidak ada pengaduan uji tersisa
+
+=== RINGKASAN ===
+PASS: 21   FAIL: 0

@@ -1,0 +1,34 @@
+# Aturan Apache untuk ComplainTrack.
+# Struktur folder di hosting: isi folder sistem-pengaduan/ diletakkan
+# langsung di public_html/complaintracker.theicads.com/ tanpa subfolder.
+
+DirectoryIndex index.php
+
+# Halaman galat khusus. Path-nya absolut karena aplikasi diletakkan
+# langsung di document root domain, tanpa subfolder.
+ErrorDocument 403 /error-403.php
+ErrorDocument 404 /error-404.php
+
+# Matikan daftar isi direktori.
+<IfModule mod_autoindex.c>
+    Options -Indexes
+</IfModule>
+
+# Berkas pendukung tidak perlu dipublikasikan.
+<FilesMatch "\.(?i:sql|md|log|ini|bak)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Arahkan HTTPS ke HTTP. Aktifkan hanya bila hosting tidak punya
+# sakelar "Force HTTPS" sendiri, karena dua-duanya bisa membuat loop.
+# <IfModule mod_rewrite.c>
+#     RewriteEngine On
+#     RewriteCond %{HTTPS} off
+#     RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# </IfModule>

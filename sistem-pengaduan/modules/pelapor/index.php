@@ -1,31 +1,57 @@
 <?php
 // modules/pelapor/index.php   (UI: Anggota 1 | query dan proses: Anggota 3)
 
-// ===== [Anggota 3] AKTIFKAN BARIS INI SETELAH KONEKSI SIAP =====
-// require_once __DIR__ . '/../../config/koneksi.php';
-// require_once __DIR__ . '/../../config/helpers.php';
-// wajib_login();
-// wajib_role(['admin', 'petugas']);
-// ================================================================
+require_once __DIR__ . '/../../config/koneksi.php';
+require_once __DIR__ . '/../../config/helpers.php';
+
+wajib_login();
+wajib_role(['admin', 'petugas']);
 
 $page_title = 'Data Pelapor';
 
-// ===== [Anggota 3] GANTI DATA CONTOH INI DENGAN QUERY DATABASE ======
-// Pencarian ($q): LIKE pada nama_pelapor, no_identitas, email, no_hp (prepared statement).
-// Pagination   : LIMIT $per_halaman OFFSET $offset.
-// jumlah_pengaduan: COUNT pengaduan milik tiap pelapor (LEFT JOIN + GROUP BY).
 $q           = trim($_GET['q'] ?? '');
 $halaman     = max(1, (int) ($_GET['page'] ?? 1));
 $per_halaman = 10;
-$total_data  = 4;   // hasil COUNT(*) dengan filter pencarian yang sama
 
-$daftar = [
-    ['id_pelapor' => 1, 'no_identitas' => '5025251001', 'nama_pelapor' => 'Budi Santoso',  'email' => 'budi@mail.com',  'no_hp' => '081234567890', 'jumlah_pengaduan' => 3, 'created_at' => '2026-11-02 09:12:00'],
-    ['id_pelapor' => 2, 'no_identitas' => '',           'nama_pelapor' => 'Siti Aisyah',   'email' => 'siti@mail.com',  'no_hp' => '081298765432', 'jumlah_pengaduan' => 1, 'created_at' => '2026-11-10 14:30:00'],
-    ['id_pelapor' => 3, 'no_identitas' => '5025251033', 'nama_pelapor' => 'Rizky Pratama', 'email' => '',               'no_hp' => '085711223344', 'jumlah_pengaduan' => 0, 'created_at' => '2026-11-21 08:05:00'],
-    ['id_pelapor' => 4, 'no_identitas' => '',           'nama_pelapor' => 'Dewi Lestari',  'email' => 'dewi@mail.com',  'no_hp' => '082255667788', 'jumlah_pengaduan' => 2, 'created_at' => '2026-12-01 16:45:00'],
-];
-// =====================================================================
+$sql_count = 'SELECT COUNT(*) AS total FROM pelapor';
+if ($q !== '') {
+    $sql_count .= ' WHERE nama_pelapor LIKE ? OR no_identitas LIKE ? OR email LIKE ? OR no_hp LIKE ?';
+}
+$stmt = $conn->prepare($sql_count);
+if ($q !== '') {
+    $kunci = "%{$q}%";
+    $stmt->bind_param('ssss', $kunci, $kunci, $kunci, $kunci);
+}
+$stmt->execute();
+$total_data = (int) ($stmt->get_result()->fetch_assoc()['total'] ?? 0);
+$stmt->close();
+
+// Halaman di luar jangkauan diarahkan ke halaman terakhir.
+$total_halaman = max(1, (int) ceil($total_data / $per_halaman));
+$halaman       = min($halaman, $total_halaman);
+$offset        = ($halaman - 1) * $per_halaman;
+
+$sql = "SELECT p.id_pelapor, COALESCE(p.no_identitas, '') AS no_identitas, p.nama_pelapor,
+               COALESCE(p.email, '') AS email, p.no_hp, p.created_at,
+               COUNT(g.id_pengaduan) AS jumlah_pengaduan
+        FROM pelapor p
+        LEFT JOIN pengaduan g ON g.id_pelapor = p.id_pelapor";
+if ($q !== '') {
+    $sql .= ' WHERE p.nama_pelapor LIKE ? OR p.no_identitas LIKE ? OR p.email LIKE ? OR p.no_hp LIKE ?';
+}
+$sql .= ' GROUP BY p.id_pelapor, p.no_identitas, p.nama_pelapor, p.email, p.no_hp, p.created_at
+         ORDER BY p.created_at DESC LIMIT ? OFFSET ?';
+
+$stmt = $conn->prepare($sql);
+if ($q !== '') {
+    $kunci = "%{$q}%";
+    $stmt->bind_param('ssssii', $kunci, $kunci, $kunci, $kunci, $per_halaman, $offset);
+} else {
+    $stmt->bind_param('ii', $per_halaman, $offset);
+}
+$stmt->execute();
+$daftar = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+$stmt->close();
 
 // Nilai turunan (tidak perlu diubah)
 $total_halaman = max(1, (int) ceil($total_data / $per_halaman));

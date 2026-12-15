@@ -1,0 +1,10 @@
+# Konfigurasi lokal berisi kredensial database.
+config/env.php
+
+# Kredensial produksi untuk penyusunan zip siap-deploy.
+config/env.deploy.php
+
+# Berkas bukti pengaduan yang diunggah pengguna.
+uploads/lampiran/*
+!uploads/lampiran/.gitignore
+!uploads/lampiran/.htaccess

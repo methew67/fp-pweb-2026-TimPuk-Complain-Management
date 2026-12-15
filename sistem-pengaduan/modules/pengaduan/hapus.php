@@ -40,6 +40,16 @@ if (!$data) {
     exit;
 }
 
+// BR-06 & Matriks 5.2: Pelapor hanya bisa menghapus miliknya saat Menunggu.
+// IDOR dicek lebih dulu supaya pelapor selalu mendapat 403 untuk pengaduan orang lain.
+if ($role === 'pelapor') {
+    if ((int) $data['pemilik_user_id'] !== $id_user) {
+        http_response_code(403);
+        require __DIR__ . '/../../error-403.php';
+        exit;
+    }
+}
+
 // BR-05: Status Selesai bersifat final
 if ($data['status'] === 'Selesai') {
     set_flash('danger', 'Pengaduan yang sudah Selesai tidak dapat dihapus.');
@@ -47,18 +57,10 @@ if ($data['status'] === 'Selesai') {
     exit;
 }
 
-// BR-06 & Matriks 5.2: Pelapor hanya bisa menghapus miliknya saat Menunggu
-if ($role === 'pelapor') {
-    if ((int) $data['pemilik_user_id'] !== $id_user) {
-        http_response_code(403);
-        require __DIR__ . '/../../error-403.php';
-        exit;
-    }
-    if ($data['status'] !== 'Menunggu') {
-        set_flash('danger', 'Pengaduan yang sudah diproses tidak dapat dihapus oleh pelapor.');
-        header('Location: ' . BASE_URL . '/modules/pengaduan/index.php');
-        exit;
-    }
+if ($role === 'pelapor' && $data['status'] !== 'Menunggu') {
+    set_flash('danger', 'Pengaduan yang sudah diproses tidak dapat dihapus oleh pelapor.');
+    header('Location: ' . BASE_URL . '/modules/pengaduan/index.php');
+    exit;
 }
 
 // Hapus record (tindak_lanjut otomatis terhapus via ON DELETE CASCADE)

@@ -1,20 +1,15 @@
 <?php
 // index.php   Landing page publik ComplainTrack   (UI: Anggota 1)
 
-// ===== [Anggota 3] AKTIFKAN BARIS INI SETELAH KONEKSI SIAP =====
-// require_once __DIR__ . '/config/koneksi.php';
-// require_once __DIR__ . '/config/helpers.php';
-// ================================================================
-
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+require_once __DIR__ . '/config/koneksi.php';
+require_once __DIR__ . '/config/helpers.php';
 
 // Pengguna yang sudah login langsung diarahkan ke dashboard (PRD: FR-PUB-01)
-if (!empty($_SESSION['user'])) {
-    header('Location: ' . (defined('BASE_URL') ? BASE_URL : '') . '/modules/dashboard/index.php');
-    exit;
+if (!empty($_SESSION['user']['id_user'])) {
+    redirect(BASE_URL . '/modules/dashboard/index.php');
 }
+
+$statistik = statistik_pengaduan();
 
 $page_title = 'Beranda';
 $nav_aktif  = 'beranda';
@@ -122,6 +117,54 @@ require_once __DIR__ . '/layout/publik_header.php';
           <span class="topic-title">Pantau status</span>
           <span class="topic-description">Lihat riwayat tanggapan petugas<br>hingga laporan selesai.</span>
           <span class="topic-card__bottom">Cek status tiket <i class="icon fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- RINGKASAN -->
+    <section class="topics-section td-container" id="ringkasan" aria-labelledby="ringkasan-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="ringkasan-title">Penanganan sejauh ini.</h2>
+          <p>Rekap pengaduan yang sudah tercatat di sistem ComplainTrack.</p>
+        </div>
+      </div>
+      <div class="topic-grid">
+        <a class="topic-card topic-card--blue" href="<?= BASE_URL ?>/modules/pengaduan/index.php">
+          <span class="topic-card__top">
+            <span class="topic-icon"><i class="icon fa-solid fa-ticket" aria-hidden="true"></i></span>
+            <span class="topic-count"><?= (int) $statistik['total'] ?> laporan</span>
+          </span>
+          <span class="topic-title">Total pengaduan</span>
+          <span class="topic-description">Semua laporan yang<br>sudah tercatat masuk.</span>
+          <span class="topic-card__bottom">Lihat daftar pengaduan <i class="icon fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+        </a>
+        <a class="topic-card topic-card--peach" href="<?= BASE_URL ?>/modules/pengaduan/index.php?status=Menunggu">
+          <span class="topic-card__top">
+            <span class="topic-icon"><i class="icon fa-solid fa-clock" aria-hidden="true"></i></span>
+            <span class="topic-count"><?= (int) $statistik['Menunggu'] ?> laporan</span>
+          </span>
+          <span class="topic-title">Menunggu</span>
+          <span class="topic-description">Sudah tercatat, belum<br>direspons petugas.</span>
+          <span class="topic-card__bottom">Lihat yang menunggu <i class="icon fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+        </a>
+        <a class="topic-card topic-card--lavender" href="<?= BASE_URL ?>/modules/pengaduan/index.php?status=Diproses">
+          <span class="topic-card__top">
+            <span class="topic-icon"><i class="icon fa-solid fa-spinner" aria-hidden="true"></i></span>
+            <span class="topic-count"><?= (int) $statistik['Diproses'] ?> laporan</span>
+          </span>
+          <span class="topic-title">Diproses</span>
+          <span class="topic-description">Sedang ditangani<br>oleh petugas.</span>
+          <span class="topic-card__bottom">Lihat yang diproses <i class="icon fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+        </a>
+        <a class="topic-card topic-card--mint" href="<?= BASE_URL ?>/modules/pengaduan/index.php?status=Selesai">
+          <span class="topic-card__top">
+            <span class="topic-icon"><i class="icon fa-solid fa-circle-check" aria-hidden="true"></i></span>
+            <span class="topic-count"><?= (int) $statistik['Selesai'] ?> laporan</span>
+          </span>
+          <span class="topic-title">Selesai</span>
+          <span class="topic-description">Penanganan tuntas<br>dan riwayat tersimpan.</span>
+          <span class="topic-card__bottom">Lihat yang selesai <i class="icon fa-solid fa-arrow-right" aria-hidden="true"></i></span>
         </a>
       </div>
     </section>

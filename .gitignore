@@ -1,0 +1,100 @@
+# ============================================================
+# Kredensial dan konfigurasi lokal
+# ============================================================
+# config/env.php sudah diabaikan oleh sistem-pengaduan/.gitignore
+# Berkas ini hanya ada di mesin lokal, tidak pernah ikut push.
+# Catat kredensial hosting di docs/ pun tetap diabaikan: setiap berkas
+# yang namanya memuat "kredensial" tidak ikut ter-commit.
+docs/*kredensial*.md
+.env
+.env.*
+*.env.local
+.envrc
+
+# ============================================================
+# Dump basis data
+# ============================================================
+# Backup hasil mysqldump berisi seluruh isi database, termasuk
+# hash password dan data pelapor. Jangan pernah dipush.
+history/backup/
+*.dump
+*.sql.bak
+
+# ============================================================
+# Artefak pengujian (history/test)
+# ============================================================
+# Cookie jar berisi token sesi aktif, tidak boleh masuk repository.
+history/test/c_*.txt
+history/test/k_*.txt
+history/test/dbg.txt
+history/test/*.html
+history/test/shot/
+history/test/.uji_ids
+history/test/_snap_*.txt
+history/test/*.log
+history/test/besar.png
+history/test/tiny.png
+history/test/evil.php
+history/test/teks.txt
+history/test/k_*.png
+history/test/k_*.php
+history/test/k_*.png.php
+# Skrip uji (smoke.sh, fungsional.sh, keamanan.sh, visual.js,
+# cek_bind_param.php, bersihkan.sh, jalankan_semua.sh) sengaja
+# TIDAK diabaikan, karena README menjadikannya bagian perkakas uji.
+
+# ============================================================
+# Catatan mentah sesi pengembangan
+# ============================================================
+# Transkrip percakapan panjang. Ringkasan hasil uji yang dipakai
+# sebagai bukti (history/test/*_out.txt) tetap disimpan.
+history/*.txt
+
+# ============================================================
+# Alat dan konfigurasi lokal
+# ============================================================
+# Cache alat audit, mengikuti mesin masing-masing.
+.impeccable/
+.claude/skills/
+.claude/settings.local.json
+
+# Salinan skill pihak ketiga yang dipasang lewat npx skills.
+# skills-lock.json tetap disimpan sebagai catatan asal-usulnya,
+# dan skill bisa dipulihkan dengan: npx skills install
+.agents/skills/
+
+# ============================================================
+# Berkas unggahan pengguna
+# ============================================================
+# Diabaikan oleh sistem-pengaduan/uploads/lampiran/.gitignore
+# (nama berkas acak, isi unggahan pengguna tidak masuk repository).
+# Yang tetap dipush hanya .htaccess pemblokir eksekusi PHP.
+
+# ============================================================
+# Paket siap-deploy
+# ============================================================
+# dist/ berisi zip aplikasi yang sudah disisipi config/env.php
+# dengan password database. Jangan pernah dipush.
+dist/
+
+# ============================================================
+# Artefak umum
+# ============================================================
+# Berkas sementara, log, dan salinan cadangan dari editor atau skrip.
+*.log
+*.tmp
+*.bak
+*.pem
+*.key
+
+# ============================================================
+# Sistem operasi dan editor
+# ============================================================
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+*~

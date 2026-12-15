@@ -54,13 +54,11 @@ if (!function_exists('tanggal_indo')) {
 
 // Data pengguna untuk sidebar/navbar. Format session mengikuti kode modul pengaduan:
 //   $_SESSION['user'] = ['id_user' => ..., 'nama_lengkap' => ..., 'role' => 'admin|petugas|pelapor']
-// TODO-HAPUS: fallback "?role=" hanya untuk pratinjau tampilan tanpa login.
-// Hapus bagian ($_GET['role'] ?? 'admin') setelah login Anggota 3 berfungsi.
-$role = $_SESSION['user']['role'] ?? $_SESSION['role'] ?? ($_GET['role'] ?? 'admin');
+$role = $_SESSION['user']['role'] ?? '';
 if (!in_array($role, ['admin', 'petugas', 'pelapor'], true)) {
-    $role = 'admin';
+    $role = 'pelapor';
 }
-$nama_pengguna = $_SESSION['user']['nama_lengkap'] ?? $_SESSION['nama_lengkap'] ?? 'Pengguna Contoh';
+$nama_pengguna = $_SESSION['user']['nama_lengkap'] ?? 'Pengguna';
 $label_role    = ['admin' => 'Administrator', 'petugas' => 'Petugas', 'pelapor' => 'Pelapor'][$role];
 
 // Inisial untuk avatar (maks. 2 huruf dari 2 kata pertama nama)

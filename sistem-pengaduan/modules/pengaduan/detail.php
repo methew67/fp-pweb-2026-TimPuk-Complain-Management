@@ -262,11 +262,11 @@ require_once __DIR__ . '/../../layout/sidebar.php';
 </div>
 
 <?php if (!$is_selesai && in_array($role, ['petugas', 'admin'], true)): ?>
-  <div class="modal fade" id="modalEditTanggapan" tabindex="-1" aria-hidden="true">
+  <div class="modal fade" id="modalEditTanggapan" tabindex="-1" aria-labelledby="modal-edit-tanggapan-judul" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <form method="POST" action="<?= e(BASE_URL) ?>/modules/tindak-lanjut/edit.php" class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title">Ubah Teks Tanggapan</h5>
+          <h2 class="modal-title fs-5" id="modal-edit-tanggapan-judul">Ubah Teks Tanggapan</h2>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
         </div>
         <div class="modal-body">

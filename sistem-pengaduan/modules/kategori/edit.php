@@ -1,29 +1,73 @@
 <?php
 // modules/kategori/edit.php   (UI: Anggota 1 | proses ubah: Anggota 3)
 
-// ===== [Anggota 3] AKTIFKAN BARIS INI SETELAH KONEKSI SIAP =====
-// require_once __DIR__ . '/../../config/koneksi.php';
-// require_once __DIR__ . '/../../config/helpers.php';
-// wajib_login();
-// wajib_role(['admin']);
-// ================================================================
+require_once __DIR__ . '/../../config/koneksi.php';
+require_once __DIR__ . '/../../config/helpers.php';
+
+wajib_login();
+wajib_role(['admin']);
 
 $page_title = 'Ubah Kategori';
 $mode  = 'ubah';
 $error = '';
 
-// ===== [Anggota 3] AMBIL DATA DARI DATABASE DAN TULIS LOGIKA UBAH ===
-// 1) $id = (int) ($_GET['id'] ?? 0); SELECT kategori WHERE id_kategori = ?
-//    Jika tidak ada: http_response_code(404); require __DIR__ . '/../../error-404.php'; exit;
-// 2) Isi $nilai dengan baris hasil query (kunci sama seperti di bawah).
-// 3) Jika POST → verifikasi_csrf() → validasi ulang (nama unik, kecuali milik kategori ini sendiri)
-//    → UPDATE kategori → set_flash('success', '...') → header('Location: index.php'); exit;
-$nilai = [
-    'id_kategori'   => 1,
-    'nama_kategori' => 'Fasilitas',
-    'deskripsi'     => 'Sarana dan prasarana: ruang kelas, AC, toilet, parkir.',
-];
-// =====================================================================
+$id         = (int) ($_GET['id'] ?? $_POST['id_kategori'] ?? 0);
+$nilai = ['id_kategori' => $id, 'nama_kategori' => '', 'deskripsi' => ''];
+
+if ($id > 0) {
+    $stmt = $conn->prepare(
+        'SELECT id_kategori, nama_kategori, COALESCE(deskripsi, \'\') AS deskripsi FROM kategori WHERE id_kategori = ? LIMIT 1'
+    );
+    $stmt->bind_param('i', $id);
+    $stmt->execute();
+    $baris = $stmt->get_result()->fetch_assoc();
+    $stmt->close();
+
+    if (!$baris) {
+        http_response_code(404);
+        require __DIR__ . '/../../error-404.php';
+        exit;
+    }
+    $nilai = $baris;
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    verifikasi_csrf();
+
+    $id = (int) ($_POST['id_kategori'] ?? 0);
+    $nilai['id_kategori']   = $id;
+    $nilai['nama_kategori'] = trim($_POST['nama_kategori'] ?? '');
+    $nilai['deskripsi']     = trim($_POST['deskripsi'] ?? '');
+
+    if ($id <= 0) {
+        $error = 'Kategori tidak valid.';
+    } elseif ($nilai['nama_kategori'] === '') {
+        $error = 'Nama kategori wajib diisi.';
+    } elseif (mb_strlen($nilai['nama_kategori']) < 3 || mb_strlen($nilai['nama_kategori']) > 80) {
+        $error = 'Nama kategori harus antara 3 hingga 80 karakter.';
+    } elseif (mb_strlen($nilai['deskripsi']) > 255) {
+        $error = 'Deskripsi maksimal 255 karakter.';
+    } else {
+        $stmt = $conn->prepare('SELECT id_kategori FROM kategori WHERE nama_kategori = ? AND id_kategori <> ? LIMIT 1');
+        $stmt->bind_param('si', $nilai['nama_kategori'], $id);
+        $stmt->execute();
+        $bentrok = $stmt->get_result()->fetch_assoc();
+        $stmt->close();
+
+        if ($bentrok) {
+            $error = 'Nama kategori sudah dipakai. Silakan pilih nama lain.';
+        } else {
+            $stmt = $conn->prepare('UPDATE kategori SET nama_kategori = ?, deskripsi = ? WHERE id_kategori = ?');
+            $deskripsi = $nilai['deskripsi'] !== '' ? $nilai['deskripsi'] : null;
+            $stmt->bind_param('ssi', $nilai['nama_kategori'], $deskripsi, $id);
+            $stmt->execute();
+            $stmt->close();
+
+            set_flash('success', 'Kategori <strong>' . e($nilai['nama_kategori']) . '</strong> berhasil diperbarui.');
+            redirect(BASE_URL . '/modules/kategori/index.php');
+        }
+    }
+}
 
 require_once __DIR__ . '/../../layout/header.php';
 require_once __DIR__ . '/../../layout/sidebar.php';
