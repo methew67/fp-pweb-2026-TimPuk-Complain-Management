@@ -8,7 +8,7 @@ dari **Menunggu** ke **Diproses** lalu **Selesai**.
 | | |
 | --- | --- |
 | **Mata kuliah** | Pemrograman Web: Ujian Praktik Berbasis Project (Soal 9: Complaint Management) |
-| **Tim** | TimPuk (Anggota 1: front end, Anggota 2: modul pengaduan dan tindak lanjut, Anggota 3: back end, database, integrasi) |
+| **Tim** | TimPuk (Azka Fairus Syamsa - 5025251067: front end, Matthew Adrian Putra - 5025251252: modul pengaduan dan tindak lanjut, Irsyad Akbar - 5025251243: back end, database, integrasi) |
 | **PRD** | [`docs/PRD.md`](docs/PRD.md) |
 | **Desain back end** | [`docs/superpowers/specs/2026-12-15-backend-complaintrack-design.md`](docs/superpowers/specs/2026-12-15-backend-complaintrack-design.md) |
 | **Panduan deploy** | [`docs/DEPLOY.md`](docs/DEPLOY.md) |
@@ -44,9 +44,6 @@ saat dijalankan.
 | Front end | HTML5, CSS, JavaScript, Bootstrap 5, Chart.js 4.4.1 dari CDN |
 | Tampilan | Template tdesk, folio `template/admin` dan `template/front` |
 | Server lokal | XAMPP (Apache, MariaDB, PHP) atau server bawaan PHP |
-
-Tidak ada dependensi npm, Composer, atau framework PHP. Seluruh aset sudah berada
-di dalam repository, jadi tidak perlu proses build.
 
 ---
 
@@ -230,10 +227,3 @@ Matriks ancaman dan penanganannya lengkap ada di
 [§9 sistem-pengaduan/README.md](sistem-pengaduan/README.md#9-keamanan-yang-diterapkan).
 
 ---
-
-## 9. Lisensi dan atribusi
-
-Tampilan memakai template **tdesk** (folder `template/` dan `sistem-pengaduan/assets/`).
-Font memakai Plus Jakarta Sans (SIL Open Font License, berkas lisensi disertakan).
-Bootstrap, Font Awesome, Simple Line Icons, dan Jodit menyertakan berkas lisensi
-masing-masing di dalam folder `vendor/`.
