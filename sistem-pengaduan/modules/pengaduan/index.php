@@ -14,7 +14,8 @@ if ($role === 'pelapor') {
     $stmt_plp = $conn->prepare("SELECT id_pelapor FROM pelapor WHERE id_user = ? LIMIT 1");
     $stmt_plp->bind_param('i', $id_user);
     $stmt_plp->execute();
-    $id_pelapor_sesi = (int) ($stmt_plp->get_result()->fetch_assoc()['id_pelapor'] ?? 0);
+    $baris_plp = $stmt_plp->get_result()->fetch_assoc();
+    $id_pelapor_sesi = (int) ($baris_plp['id_pelapor'] ?? 0);
     $stmt_plp->close();
 }
 
@@ -363,11 +364,11 @@ require_once __DIR__ . '/../../layout/sidebar.php';
 </div>
 
 <!-- Modal Konfirmasi Hapus -->
-<div class="modal fade" id="modalHapusPengaduan" tabindex="-1" aria-hidden="true">
+<div class="modal fade" id="modalHapusPengaduan" tabindex="-1" aria-labelledby="modal-hapus-pengaduan-judul" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
     <form method="POST" action="hapus.php" class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title">Konfirmasi Hapus Pengaduan</h5>
+        <h2 class="modal-title fs-5" id="modal-hapus-pengaduan-judul">Konfirmasi Hapus Pengaduan</h2>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
       </div>
       <div class="modal-body">

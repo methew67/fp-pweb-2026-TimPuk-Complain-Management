@@ -34,23 +34,24 @@ if (!$data) {
 }
 
 // Cek hak akses & aturan bisnis (BR-05 & BR-06)
+// IDOR dicek lebih dulu supaya pelapor selalu mendapat 403 untuk pengaduan orang lain,
+// apa pun statusnya (tidak boleh ada bocor status lewat perbedaan respons).
+if ($role === 'pelapor' && (int) $data['pemilik_user_id'] !== $id_user) {
+    http_response_code(403);
+    require __DIR__ . '/../../error-403.php';
+    exit;
+}
+
 if ($data['status'] === 'Selesai') {
     set_flash('danger', 'Pengaduan yang sudah Selesai bersifat final dan tidak dapat diubah.');
     header('Location: ' . BASE_URL . '/modules/pengaduan/detail.php?id=' . $id_pengaduan);
     exit;
 }
 
-if ($role === 'pelapor') {
-    if ((int) $data['pemilik_user_id'] !== $id_user) {
-        http_response_code(403);
-        require __DIR__ . '/../../error-403.php';
-        exit;
-    }
-    if ($data['status'] !== 'Menunggu') {
-        set_flash('danger', 'Pengaduan yang sudah diproses tidak dapat diubah oleh pelapor.');
-        header('Location: ' . BASE_URL . '/modules/pengaduan/detail.php?id=' . $id_pengaduan);
-        exit;
-    }
+if ($role === 'pelapor' && $data['status'] !== 'Menunggu') {
+    set_flash('danger', 'Pengaduan yang sudah diproses tidak dapat diubah oleh pelapor.');
+    header('Location: ' . BASE_URL . '/modules/pengaduan/detail.php?id=' . $id_pengaduan);
+    exit;
 }
 
 $kategori_list = [];

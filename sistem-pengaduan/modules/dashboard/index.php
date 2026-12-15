@@ -1,43 +1,96 @@
 <?php
 // modules/dashboard/index.php   (UI: Anggota 1 | data dinamis: Anggota 3)
 
-// ===== [Anggota 3] AKTIFKAN BARIS INI SETELAH KONEKSI SIAP =====
-// require_once __DIR__ . '/../../config/koneksi.php';
-// require_once __DIR__ . '/../../config/helpers.php';
-// wajib_login();
-// wajib_role(['pelapor', 'petugas', 'admin']);
-// ================================================================
+require_once __DIR__ . '/../../config/koneksi.php';
+require_once __DIR__ . '/../../config/helpers.php';
+
+wajib_login();
+wajib_role(['pelapor', 'petugas', 'admin']);
 
 $page_title = 'Dashboard';
 
-// ===== [Anggota 3] GANTI DATA CONTOH INI DENGAN QUERY DATABASE ======
-// Admin/petugas: hitung dari SEMUA pengaduan.
-// Pelapor     : hitung hanya pengaduan miliknya (WHERE id_pelapor = ...).
-// Bentuk array harus tetap sama agar tampilan di bawah tidak perlu diubah.
-$statistik = ['total' => 10, 'Menunggu' => 4, 'Diproses' => 3, 'Selesai' => 3];
+$role    = $_SESSION['user']['role'] ?? '';
+$id_user = (int) ($_SESSION['user']['id_user'] ?? 0);
 
-$per_kategori = [   // jumlah pengaduan per kategori (GROUP BY id_kategori)
-    ['nama' => 'Fasilitas',  'jumlah' => 4],
-    ['nama' => 'Pelayanan',  'jumlah' => 3],
-    ['nama' => 'Akademik',   'jumlah' => 2],
-    ['nama' => 'Keamanan',   'jumlah' => 1],
-];
+// Pelapor hanya melihat pengaduannya sendiri.
+$id_pelapor_saya = null;
+if ($role === 'pelapor') {
+    $stmt = $conn->prepare('SELECT id_pelapor FROM pelapor WHERE id_user = ? LIMIT 1');
+    $stmt->bind_param('i', $id_user);
+    $stmt->execute();
+    $baris_plp = $stmt->get_result()->fetch_assoc();
+    $id_pelapor_saya = (int) ($baris_plp['id_pelapor'] ?? 0);
+    $stmt->close();
+}
 
-$per_bulan = [      // 6 bulan terakhir, urut dari yang terlama
-    ['bulan' => 'Jul', 'jumlah' => 1],
-    ['bulan' => 'Agu', 'jumlah' => 0],
-    ['bulan' => 'Sep', 'jumlah' => 2],
-    ['bulan' => 'Okt', 'jumlah' => 3],
-    ['bulan' => 'Nov', 'jumlah' => 2],
-    ['bulan' => 'Des', 'jumlah' => 2],
-];
+$statistik = statistik_pengaduan($id_pelapor_saya);
 
-$terbaru = [        // 5 pengaduan terbaru (ORDER BY created_at DESC LIMIT 5)
-    ['id_pengaduan' => 10, 'kode_pengaduan' => 'CT-2026-0010', 'judul_pengaduan' => 'AC ruang kuliah IF-104 mati total', 'nama_kategori' => 'Fasilitas', 'status' => 'Menunggu', 'tanggal_pengaduan' => '2026-12-10'],
-    ['id_pengaduan' => 9,  'kode_pengaduan' => 'CT-2026-0009', 'judul_pengaduan' => 'Wi-Fi perpustakaan sering terputus', 'nama_kategori' => 'Teknologi Informasi', 'status' => 'Diproses', 'tanggal_pengaduan' => '2026-12-08'],
-    ['id_pengaduan' => 8,  'kode_pengaduan' => 'CT-2026-0008', 'judul_pengaduan' => 'Antrean layanan administrasi terlalu lama', 'nama_kategori' => 'Pelayanan', 'status' => 'Selesai', 'tanggal_pengaduan' => '2026-12-05'],
-];
-// =====================================================================
+// Jumlah pengaduan per kategori untuk grafik batang.
+$sql_kategori = 'SELECT k.nama_kategori AS nama, COUNT(*) AS jumlah
+                 FROM pengaduan p
+                 JOIN kategori k ON p.id_kategori = k.id_kategori';
+if ($id_pelapor_saya !== null) {
+    $sql_kategori .= ' WHERE p.id_pelapor = ?';
+}
+$sql_kategori .= ' GROUP BY k.id_kategori, k.nama_kategori ORDER BY jumlah DESC';
+
+$per_kategori = [];
+$stmt = $conn->prepare($sql_kategori);
+if ($id_pelapor_saya !== null) {
+    $stmt->bind_param('i', $id_pelapor_saya);
+}
+$stmt->execute();
+$per_kategori = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+$stmt->close();
+
+// Jumlah pengaduan per bulan untuk grafik garis (12 bulan terakhir, FR-DSH-03).
+$nama_bulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+$per_bulan = [];
+$stmt = $conn->prepare(
+    'SELECT YEAR(tanggal_pengaduan) AS tahun, MONTH(tanggal_pengaduan) AS bulan, COUNT(*) AS jumlah
+     FROM pengaduan'
+    . ($id_pelapor_saya !== null ? ' WHERE id_pelapor = ?' : '')
+    . ' GROUP BY tahun, bulan'
+);
+if ($id_pelapor_saya !== null) {
+    $stmt->bind_param('i', $id_pelapor_saya);
+}
+$stmt->execute();
+$jumlah_per_bulan = [];
+$hasil = $stmt->get_result();
+while ($baris = $hasil->fetch_assoc()) {
+    $jumlah_per_bulan[(int) $baris['tahun'] . '-' . (int) $baris['bulan']] = (int) $baris['jumlah'];
+}
+$hasil->free();
+$stmt->close();
+
+for ($mundur = 11; $mundur >= 0; $mundur--) {
+    $waktu = strtotime("-{$mundur} months");
+    $kunci = date('Y', $waktu) . '-' . date('n', $waktu);
+    $per_bulan[] = [
+        'bulan'  => $nama_bulan[(int) date('n', $waktu) - 1],
+        'jumlah' => $jumlah_per_bulan[$kunci] ?? 0,
+    ];
+}
+
+// Lima pengaduan terbaru.
+$sql_terbaru = 'SELECT p.id_pengaduan, p.kode_pengaduan, p.judul_pengaduan, p.status,
+                       p.tanggal_pengaduan, k.nama_kategori
+                FROM pengaduan p
+                JOIN kategori k ON p.id_kategori = k.id_kategori';
+if ($id_pelapor_saya !== null) {
+    $sql_terbaru .= ' WHERE p.id_pelapor = ?';
+}
+$sql_terbaru .= ' ORDER BY p.created_at DESC LIMIT 5';
+
+$terbaru = [];
+$stmt = $conn->prepare($sql_terbaru);
+if ($id_pelapor_saya !== null) {
+    $stmt->bind_param('i', $id_pelapor_saya);
+}
+$stmt->execute();
+$terbaru = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+$stmt->close();
 
 $kelas_status = ['Menunggu' => 'status--amber', 'Diproses' => 'status--blue', 'Selesai' => 'status--green'];
 

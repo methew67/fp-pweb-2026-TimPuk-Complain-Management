@@ -1,17 +1,84 @@
 <?php
 // modules/auth/register.php   (UI: Anggota 1 | proses registrasi: Anggota 3)
+require_once __DIR__ . '/../../config/koneksi.php';
+require_once __DIR__ . '/../../config/helpers.php';
+
 $judul          = 'Daftar';
 $layout_panjang = true;
 
-// ============ [Anggota 3] LOGIKA REGISTRASI DITULIS DI BLOK INI ========
-// Alur: POST → verifikasi CSRF → validasi ulang di server (wajib diisi,
-// email valid, no. HP valid, password >= 8 karakter, konfirmasi cocok,
-// username/email belum dipakai) → password_hash → dalam SATU transaksi:
-// INSERT users (role 'pelapor') lalu INSERT pelapor (id_user = id user baru)
-// → redirect ke login.php dengan pesan sukses.
 $error = '';                    // isi pesan kesalahan; otomatis tampil di form
 $nilai = ['nama_lengkap' => '', 'username' => '', 'email' => '', 'no_hp' => ''];
-// ============ AKHIR BLOK ANGGOTA 3 =====================================
+
+if (!empty($_SESSION['user']['id_user'])) {
+    redirect(BASE_URL . '/modules/dashboard/index.php');
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    verifikasi_csrf();
+
+    $nilai['nama_lengkap'] = trim($_POST['nama_lengkap'] ?? '');
+    $nilai['username']     = trim($_POST['username'] ?? '');
+    $nilai['email']        = trim($_POST['email'] ?? '');
+    $nilai['no_hp']        = trim($_POST['no_hp'] ?? '');
+    $password             = (string) ($_POST['password'] ?? '');
+    $konfirmasi           = (string) ($_POST['konfirmasi_password'] ?? '');
+
+    if ($nilai['nama_lengkap'] === '') {
+        $error = 'Nama lengkap wajib diisi.';
+    } elseif (mb_strlen($nilai['nama_lengkap']) < 3 || mb_strlen($nilai['nama_lengkap']) > 100) {
+        $error = 'Nama lengkap harus antara 3 hingga 100 karakter.';
+    } elseif (!preg_match('/^[A-Za-z0-9_]{3,30}$/', $nilai['username'])) {
+        $error = 'Username harus 3 hingga 30 karakter: huruf, angka, atau garis bawah.';
+    } elseif (!filter_var($nilai['email'], FILTER_VALIDATE_EMAIL)) {
+        $error = 'Format email tidak valid.';
+    } elseif (!preg_match('/^(\+62|62|0)8[0-9]{8,12}$/', $nilai['no_hp'])) {
+        $error = 'Masukkan nomor HP yang valid, contoh: 081234567890.';
+    } elseif (strlen($password) < 8) {
+        $error = 'Password minimal 8 karakter.';
+    } elseif ($password !== $konfirmasi) {
+        $error = 'Konfirmasi password tidak cocok.';
+    }
+
+    if ($error === '') {
+        $stmt = $conn->prepare('SELECT id_user FROM users WHERE username = ? OR email = ? LIMIT 1');
+        $stmt->bind_param('ss', $nilai['username'], $nilai['email']);
+        $stmt->execute();
+        $bentrok = $stmt->get_result()->fetch_assoc();
+        $stmt->close();
+
+        if ($bentrok) {
+            $error = 'Username atau email sudah dipakai. Silakan pakai yang lain.';
+        } else {
+            $hash = password_hash($password, PASSWORD_DEFAULT);
+
+            $conn->begin_transaction();
+            try {
+                $stmt = $conn->prepare(
+                    "INSERT INTO users (username, nama_lengkap, email, password, role) VALUES (?, ?, ?, ?, 'pelapor')"
+                );
+                $stmt->bind_param('ssss', $nilai['username'], $nilai['nama_lengkap'], $nilai['email'], $hash);
+                $stmt->execute();
+                $id_user = (int) $conn->insert_id;
+                $stmt->close();
+
+                $stmt = $conn->prepare('INSERT INTO pelapor (id_user, nama_pelapor, email, no_hp) VALUES (?, ?, ?, ?)');
+                $stmt->bind_param('isss', $id_user, $nilai['nama_lengkap'], $nilai['email'], $nilai['no_hp']);
+                $stmt->execute();
+                $stmt->close();
+
+                $conn->commit();
+            } catch (Throwable $kesalahan) {
+                $conn->rollback();
+                $error = 'Pendaftaran gagal. Silakan coba lagi.';
+            }
+
+            if ($error === '') {
+                set_flash('success', 'Akun berhasil dibuat. Silakan masuk.');
+                redirect(BASE_URL . '/modules/auth/login.php');
+            }
+        }
+    }
+}
 
 require_once __DIR__ . '/../../layout/auth_header.php';
 ?>
@@ -19,6 +86,8 @@ require_once __DIR__ . '/../../layout/auth_header.php';
             <h1>Buat akun pelapor</h1>
             <p>Daftar untuk mengirim pengaduan dan memantau statusnya.</p>
           </div>
+
+<?php if (function_exists('render_flash')) { render_flash(); } ?>
 
 <?php if ($error !== ''): ?>
           <div class="alert alert-danger" role="alert"><?= e($error) ?></div>

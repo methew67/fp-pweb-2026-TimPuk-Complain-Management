@@ -1,32 +1,95 @@
 <?php
 // modules/pelapor/edit.php   (UI: Anggota 1 | proses ubah: Anggota 3)
 
-// ===== [Anggota 3] AKTIFKAN BARIS INI SETELAH KONEKSI SIAP =====
-// require_once __DIR__ . '/../../config/koneksi.php';
-// require_once __DIR__ . '/../../config/helpers.php';
-// wajib_login();
-// wajib_role(['admin']);
-// ================================================================
+require_once __DIR__ . '/../../config/koneksi.php';
+require_once __DIR__ . '/../../config/helpers.php';
+
+wajib_login();
+wajib_role(['admin']);
 
 $page_title = 'Ubah Pelapor';
 $mode  = 'ubah';
 $error = '';
 
-// ===== [Anggota 3] AMBIL DATA DARI DATABASE DAN TULIS LOGIKA UBAH ===
-// 1) $id = (int) ($_GET['id'] ?? 0); SELECT pelapor WHERE id_pelapor = ?
-//    Jika tidak ada: http_response_code(404); require __DIR__ . '/../../error-404.php'; exit;
-// 2) Isi $nilai dengan baris hasil query (kunci sama seperti di bawah).
-// 3) Jika POST → verifikasi_csrf() → validasi ulang → UPDATE pelapor
-//    → set_flash('success', '...') → header('Location: index.php'); exit;
-$nilai = [
-    'id_pelapor'   => 1,
-    'no_identitas' => '5025251001',
-    'nama_pelapor' => 'Budi Santoso',
-    'email'        => 'budi@mail.com',
-    'no_hp'        => '081234567890',
-    'alamat'       => 'Surabaya',
-];
-// =====================================================================
+$id    = (int) ($_GET['id'] ?? $_POST['id_pelapor'] ?? 0);
+$nilai = ['id_pelapor' => $id, 'no_identitas' => '', 'nama_pelapor' => '', 'email' => '', 'no_hp' => '', 'alamat' => ''];
+
+if ($id > 0) {
+    $stmt = $conn->prepare(
+        "SELECT id_pelapor, COALESCE(no_identitas, '') AS no_identitas, nama_pelapor,
+                COALESCE(email, '') AS email, no_hp, COALESCE(alamat, '') AS alamat
+         FROM pelapor WHERE id_pelapor = ? LIMIT 1"
+    );
+    $stmt->bind_param('i', $id);
+    $stmt->execute();
+    $baris = $stmt->get_result()->fetch_assoc();
+    $stmt->close();
+
+    if (!$baris) {
+        http_response_code(404);
+        require __DIR__ . '/../../error-404.php';
+        exit;
+    }
+    $nilai = $baris;
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    verifikasi_csrf();
+
+    $id = (int) ($_POST['id_pelapor'] ?? 0);
+    $nilai['id_pelapor']   = $id;
+    $nilai['no_identitas'] = trim($_POST['no_identitas'] ?? '');
+    $nilai['nama_pelapor'] = trim($_POST['nama_pelapor'] ?? '');
+    $nilai['email']       = trim($_POST['email'] ?? '');
+    $nilai['no_hp']       = trim($_POST['no_hp'] ?? '');
+    $nilai['alamat']      = trim($_POST['alamat'] ?? '');
+
+    if ($id <= 0) {
+        $error = 'Pelapor tidak valid.';
+    } elseif ($nilai['nama_pelapor'] === '') {
+        $error = 'Nama pelapor wajib diisi.';
+    } elseif (mb_strlen($nilai['nama_pelapor']) < 3 || mb_strlen($nilai['nama_pelapor']) > 100) {
+        $error = 'Nama pelapor harus antara 3 hingga 100 karakter.';
+    } elseif ($nilai['no_hp'] === '' || !preg_match('/^(\+62|62|0)8[0-9]{8,12}$/', $nilai['no_hp'])) {
+        $error = 'Masukkan nomor HP yang valid, contoh: 081234567890.';
+    } elseif ($nilai['email'] !== '' && !filter_var($nilai['email'], FILTER_VALIDATE_EMAIL)) {
+        $error = 'Format email tidak valid.';
+    } elseif ($nilai['no_identitas'] !== '' && !preg_match('/^[A-Za-z0-9.\-]{5,30}$/', $nilai['no_identitas'])) {
+        $error = 'No. identitas harus 5 sampai 30 karakter: huruf, angka, titik, atau strip.';
+    } elseif (mb_strlen($nilai['alamat']) > 500) {
+        $error = 'Alamat maksimal 500 karakter.';
+    } else {
+        $no_identitas = $nilai['no_identitas'] !== '' ? $nilai['no_identitas'] : null;
+
+        if ($no_identitas !== null) {
+            $stmt = $conn->prepare('SELECT id_pelapor FROM pelapor WHERE no_identitas = ? AND id_pelapor <> ? LIMIT 1');
+            $stmt->bind_param('si', $no_identitas, $id);
+            $stmt->execute();
+            $bentrok = $stmt->get_result()->fetch_assoc();
+            $stmt->close();
+
+            if ($bentrok) {
+                $error = 'No. identitas ini sudah dipakai pelapor lain.';
+            }
+        }
+    }
+
+    if ($error === '') {
+        $no_identitas = $nilai['no_identitas'] !== '' ? $nilai['no_identitas'] : null;
+        $email        = $nilai['email'] !== '' ? $nilai['email'] : null;
+        $alamat       = $nilai['alamat'] !== '' ? $nilai['alamat'] : null;
+
+        $stmt = $conn->prepare(
+            'UPDATE pelapor SET nama_pelapor = ?, no_identitas = ?, email = ?, no_hp = ?, alamat = ? WHERE id_pelapor = ?'
+        );
+        $stmt->bind_param('sssssi', $nilai['nama_pelapor'], $no_identitas, $email, $nilai['no_hp'], $alamat, $id);
+        $stmt->execute();
+        $stmt->close();
+
+        set_flash('success', 'Data pelapor <strong>' . e($nilai['nama_pelapor']) . '</strong> berhasil diperbarui.');
+        redirect(BASE_URL . '/modules/pelapor/index.php');
+    }
+}
 
 require_once __DIR__ . '/../../layout/header.php';
 require_once __DIR__ . '/../../layout/sidebar.php';

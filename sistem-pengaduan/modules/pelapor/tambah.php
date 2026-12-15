@@ -1,24 +1,70 @@
 <?php
 // modules/pelapor/tambah.php   (UI: Anggota 1 | proses simpan: Anggota 3)
 
-// ===== [Anggota 3] AKTIFKAN BARIS INI SETELAH KONEKSI SIAP =====
-// require_once __DIR__ . '/../../config/koneksi.php';
-// require_once __DIR__ . '/../../config/helpers.php';
-// wajib_login();
-// wajib_role(['admin']);
-// ================================================================
+require_once __DIR__ . '/../../config/koneksi.php';
+require_once __DIR__ . '/../../config/helpers.php';
+
+wajib_login();
+wajib_role(['admin']);
 
 $page_title = 'Tambah Pelapor';
 $mode  = 'tambah';
 $error = '';
 $nilai = ['no_identitas' => '', 'nama_pelapor' => '', 'email' => '', 'no_hp' => '', 'alamat' => ''];
 
-// ===== [Anggota 3] LOGIKA SIMPAN DITULIS DI BLOK INI ================
-// Alur: jika POST → verifikasi_csrf() → validasi ulang di server (nama dan no. HP wajib,
-// email valid bila diisi, no_identitas belum dipakai) → INSERT INTO pelapor (id_user = NULL)
-// → set_flash('success', '...') → header('Location: index.php'); exit;
-// Jika gagal: isi $error dan isi ulang $nilai dari $_POST agar input tidak hilang.
-// =====================================================================
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    verifikasi_csrf();
+
+    $nilai['no_identitas'] = trim($_POST['no_identitas'] ?? '');
+    $nilai['nama_pelapor'] = trim($_POST['nama_pelapor'] ?? '');
+    $nilai['email']       = trim($_POST['email'] ?? '');
+    $nilai['no_hp']       = trim($_POST['no_hp'] ?? '');
+    $nilai['alamat']      = trim($_POST['alamat'] ?? '');
+
+    if ($nilai['nama_pelapor'] === '') {
+        $error = 'Nama pelapor wajib diisi.';
+    } elseif (mb_strlen($nilai['nama_pelapor']) < 3 || mb_strlen($nilai['nama_pelapor']) > 100) {
+        $error = 'Nama pelapor harus antara 3 hingga 100 karakter.';
+    } elseif ($nilai['no_hp'] === '' || !preg_match('/^(\+62|62|0)8[0-9]{8,12}$/', $nilai['no_hp'])) {
+        $error = 'Masukkan nomor HP yang valid, contoh: 081234567890.';
+    } elseif ($nilai['email'] !== '' && !filter_var($nilai['email'], FILTER_VALIDATE_EMAIL)) {
+        $error = 'Format email tidak valid.';
+    } elseif ($nilai['no_identitas'] !== '' && !preg_match('/^[A-Za-z0-9.\-]{5,30}$/', $nilai['no_identitas'])) {
+        $error = 'No. identitas harus 5 sampai 30 karakter: huruf, angka, titik, atau strip.';
+    } elseif (mb_strlen($nilai['alamat']) > 500) {
+        $error = 'Alamat maksimal 500 karakter.';
+    } else {
+        $no_identitas = $nilai['no_identitas'] !== '' ? $nilai['no_identitas'] : null;
+
+        if ($no_identitas !== null) {
+            $stmt = $conn->prepare('SELECT id_pelapor FROM pelapor WHERE no_identitas = ? LIMIT 1');
+            $stmt->bind_param('s', $no_identitas);
+            $stmt->execute();
+            $bentrok = $stmt->get_result()->fetch_assoc();
+            $stmt->close();
+
+            if ($bentrok) {
+                $error = 'No. identitas ini sudah dipakai pelapor lain.';
+            }
+        }
+    }
+
+    if ($error === '') {
+        $no_identitas = $nilai['no_identitas'] !== '' ? $nilai['no_identitas'] : null;
+        $email        = $nilai['email'] !== '' ? $nilai['email'] : null;
+        $alamat       = $nilai['alamat'] !== '' ? $nilai['alamat'] : null;
+
+        $stmt = $conn->prepare(
+            'INSERT INTO pelapor (id_user, nama_pelapor, no_identitas, email, no_hp, alamat) VALUES (NULL, ?, ?, ?, ?, ?)'
+        );
+        $stmt->bind_param('sssss', $nilai['nama_pelapor'], $no_identitas, $email, $nilai['no_hp'], $alamat);
+        $stmt->execute();
+        $stmt->close();
+
+        set_flash('success', 'Pelapor <strong>' . e($nilai['nama_pelapor']) . '</strong> berhasil ditambahkan.');
+        redirect(BASE_URL . '/modules/pelapor/index.php');
+    }
+}
 
 require_once __DIR__ . '/../../layout/header.php';
 require_once __DIR__ . '/../../layout/sidebar.php';

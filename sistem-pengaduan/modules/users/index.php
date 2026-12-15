@@ -3,30 +3,46 @@
 // Halaman KHUSUS ADMIN: mengelola akun petugas dan admin.
 // (Akun pelapor dibuat lewat registrasi, bukan dari halaman ini.)
 
-// ===== [Anggota 3] AKTIFKAN BARIS INI SETELAH KONEKSI SIAP =====
-// require_once __DIR__ . '/../../config/koneksi.php';
-// require_once __DIR__ . '/../../config/helpers.php';
-// wajib_login();
-// wajib_role(['admin']);
-// ================================================================
+require_once __DIR__ . '/../../config/koneksi.php';
+require_once __DIR__ . '/../../config/helpers.php';
+
+wajib_login();
+wajib_role(['admin']);
 
 $page_title = 'Pengguna';
 
-// ===== [Anggota 3] GANTI DATA CONTOH INI DENGAN QUERY DATABASE ======
-// Hanya tampilkan users dengan role 'admin' atau 'petugas'.
-// Pencarian ($q): LIKE pada nama_lengkap, username, email. Filter $filter_role: 'admin' / 'petugas' / ''.
-// jumlah_tindak_lanjut: COUNT tindak_lanjut per user (LEFT JOIN + GROUP BY).
-// $id_saya: id user yang sedang login ($_SESSION['user']['id_user']).
 $q           = trim($_GET['q'] ?? '');
-$filter_role = $_GET['role_filter'] ?? '';
-$id_saya     = (int) ($_SESSION['user']['id_user'] ?? 1);
+$filter_role = in_array($_GET['role_filter'] ?? '', ['admin', 'petugas'], true) ? $_GET['role_filter'] : '';
+$id_saya     = (int) ($_SESSION['user']['id_user'] ?? 0);
 
-$daftar = [
-    ['id_user' => 1, 'nama_lengkap' => 'Administrator Sistem', 'username' => 'admin',    'email' => 'admin@complaintrack.test',    'role' => 'admin',   'jumlah_tindak_lanjut' => 0, 'created_at' => '2026-10-01 08:00:00'],
-    ['id_user' => 2, 'nama_lengkap' => 'Matthew Adrian',       'username' => 'petugas1', 'email' => 'petugas1@complaintrack.test', 'role' => 'petugas', 'jumlah_tindak_lanjut' => 5, 'created_at' => '2026-10-02 09:30:00'],
-    ['id_user' => 3, 'nama_lengkap' => 'Irsyad Akbar',         'username' => 'petugas2', 'email' => 'petugas2@complaintrack.test', 'role' => 'petugas', 'jumlah_tindak_lanjut' => 0, 'created_at' => '2026-10-02 09:35:00'],
-];
-// =====================================================================
+$sql = "SELECT u.id_user, u.nama_lengkap, u.username, u.email, u.role, u.created_at,
+               COUNT(t.id_tindak_lanjut) AS jumlah_tindak_lanjut
+        FROM users u
+        LEFT JOIN tindak_lanjut t ON t.id_user = u.id_user
+        WHERE u.role IN ('admin', 'petugas')";
+
+if ($q !== '') {
+    $sql .= ' AND (u.nama_lengkap LIKE ? OR u.username LIKE ? OR u.email LIKE ?)';
+}
+if ($filter_role !== '') {
+    $sql .= ' AND u.role = ?';
+}
+$sql .= ' GROUP BY u.id_user, u.nama_lengkap, u.username, u.email, u.role, u.created_at
+          ORDER BY u.nama_lengkap ASC';
+
+$stmt = $conn->prepare($sql);
+if ($q !== '' && $filter_role !== '') {
+    $kunci = "%{$q}%";
+    $stmt->bind_param('ssss', $kunci, $kunci, $kunci, $filter_role);
+} elseif ($q !== '') {
+    $kunci = "%{$q}%";
+    $stmt->bind_param('sss', $kunci, $kunci, $kunci);
+} elseif ($filter_role !== '') {
+    $stmt->bind_param('s', $filter_role);
+}
+$stmt->execute();
+$daftar = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+$stmt->close();
 
 require_once __DIR__ . '/../../layout/header.php';
 require_once __DIR__ . '/../../layout/sidebar.php';

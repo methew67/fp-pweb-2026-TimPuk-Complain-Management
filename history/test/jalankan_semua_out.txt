@@ -1,0 +1,724 @@
+== PHP lint ==
+Berkas PHP diperiksa: 48, bermasalah: 0
+
+############################################################
+# Pemeriksa statis bind_param
+############################################################
+LEWAT  modules/pengaduan/index.php:122  tipe dinamis ($types)
+LEWAT  modules/pengaduan/index.php:140  tipe dinamis ($types_data)
+----
+68 pemanggilan bind_param diperiksa, 0 bermasalah
+
+############################################################
+# Smoke test
+############################################################
+=== 1. HALAMAN PUBLIK ===
+PASS | landing /index.php (HTTP 200)
+PASS | cek-status GET (HTTP 200)
+PASS | login GET (HTTP 200)
+PASS | register GET (HTTP 200)
+
+=== 2. AKSES TANPA LOGIN (harus diarahkan / 403) ===
+PASS | modules/dashboard/index.php tanpa login -> 302 (login)
+PASS | modules/pengaduan/index.php tanpa login -> 302 (login)
+PASS | modules/pengaduan/tambah.php tanpa login -> 302 (login)
+PASS | modules/kategori/index.php tanpa login -> 302 (login)
+PASS | modules/pelapor/index.php tanpa login -> 302 (login)
+PASS | modules/users/index.php tanpa login -> 302 (login)
+PASS | modules/profil/index.php tanpa login -> 302 (login)
+PASS | modules/pengaduan/detail.php?id=1 tanpa login -> 302 (login)
+PASS | modules/pengaduan/hapus.php tanpa login -> 302 (login)
+
+=== 3. LOGIN ADMIN ===
+302
+PASS | dashboard admin (HTTP 200)
+PASS | admin GET modules/dashboard/index.php (HTTP 200)
+PASS | admin GET modules/pengaduan/index.php (HTTP 200)
+PASS | admin GET modules/kategori/index.php (HTTP 200)
+PASS | admin GET modules/pelapor/index.php (HTTP 200)
+PASS | admin GET modules/users/index.php (HTTP 200)
+PASS | admin GET modules/profil/index.php (HTTP 200)
+PASS | admin GET modules/kategori/tambah.php (HTTP 200)
+PASS | admin GET modules/pelapor/tambah.php (HTTP 200)
+PASS | admin GET modules/users/tambah.php (HTTP 200)
+PASS | admin GET modules/pengaduan/detail.php?id=1 (HTTP 200)
+PASS | admin GET modules/pengaduan/edit.php?id=1 (Selesai -> redirect) (HTTP 302)
+
+=== 4. LOGIN PETUGAS ===
+PASS | dashboard petugas (HTTP 200)
+PASS | petugas boleh buka daftar pengaduan (HTTP 200)
+PASS | petugas boleh buka kategori (HTTP 200)
+PASS | petugas boleh buka pelapor (HTTP 200)
+PASS | petugas TIDAK boleh buka users (HTTP 403)
+PASS | petugas TIDAK boleh tambah kategori (HTTP 403)
+PASS | petugas TIDAK boleh tambah pengguna (HTTP 403)
+PASS | petugas TIDAK boleh tambah pelapor (HTTP 403)
+PASS | petugas TIDAK boleh buat pengaduan (HTTP 403)
+
+=== 5. LOGIN PELAPOR ===
+PASS | dashboard pelapor (HTTP 200)
+PASS | pelapor boleh buat pengaduan (HTTP 200)
+PASS | pelapor TIDAK boleh buka kategori (HTTP 403)
+PASS | pelapor TIDAK boleh buka pelapor (HTTP 403)
+PASS | pelapor TIDAK boleh buka users (HTTP 403)
+
+=== 6. IDOR: pelapor1 buka pengaduan milik orang lain ===
+  (id pengaduan milik pelapor2 = 2)
+PASS | pelapor1 buka detail milik pelapor2 (HTTP 403)
+PASS | pelapor1 buka edit milik pelapor2 (HTTP 403)
+PASS | pelapor1 hapus milik pelapor2 (HTTP 403)
+
+=== 7. CSRF ditolak ===
+PASS | hapus kategori tanpa CSRF (HTTP 419)
+PASS | login dengan CSRF palsu (HTTP 419)
+
+=== 8. Transisi status (aturan bisnis) ===
+PASS | status pengaduan Selesai tidak bisa dimundurkan
+PASS | tindak lanjut baru pada pengaduan Selesai tidak disimpan
+  pesan: alert-danger" role="alert">Perubahan status tidak diizinkan oleh aturan sistem.</div>
+
+=== 9. Akses_method salah (harus 405) ===
+PASS | GET modules/kategori/hapus.php (HTTP 405)
+PASS | GET modules/pelapor/hapus.php (HTTP 405)
+PASS | GET modules/users/hapus.php (HTTP 405)
+PASS | GET modules/pengaduan/hapus.php (HTTP 405)
+PASS | GET modules/tindak-lanjut/simpan.php (HTTP 405)
+PASS | GET modules/tindak-lanjut/edit.php (HTTP 405)
+
+=== RINGKASAN ===
+PASS: 52   FAIL: 0
+
+############################################################
+# Fungsional 1
+############################################################
+=== A. REGISTRASI PELAPOR BARU ===
+PASS | registrasi membuat user dengan role pelapor
+PASS | registrasi membuat 1 baris pelapor
+
+=== B. REGISTRASI DITOLAK (username bentrok / email bentrok / password pendek) ===
+PASS | username yang sudah dipakai ditolak
+PASS | password < 8 karakter ditolak
+PASS | konfirmasi password tidak cocok ditolak
+
+=== C. LOGIN PENGGUNA BARU + BUAT PENGADUAN DENGAN UPLOAD ===
+PASS | login pengguna baru
+PASS | pengaduan tersimpan dengan kode CT-2026-0011
+PASS | format kode pengaduan CT-TAHUN-NNNN
+PASS | file lampiran tersimpan di uploads/lampiran
+
+=== D. UPLOAD TIDAK VALID DITOLAK ===
+PASS | upload .php ditolak (jumlah baris tidak bertambah)
+PASS | upload .txt ditolak (jumlah baris tidak bertambah)
+
+=== E. TINDAK LANJUT PETUGAS ===
+PASS | status berubah menjadi Diproses setelah tindak lanjut
+PASS | riwayat tindak lanjut tersimpan
+  -- pelapor tidak boleh ubah pengaduan yang sudah Diproses --
+PASS | edit pengaduan Diproses oleh pelapor ditolak
+PASS | judul pengaduan tidak berubah
+  -- petugas menyelesaikan pengaduan --
+PASS | status berubah menjadi Selesai
+
+=== F. ATURAN BISNIS: HARUS DAPAT DIHAPUS ===
+PASS | kategori yang dipakai pengaduan tidak bisa dihapus
+PASS | admin tidak bisa menghapus akunnya sendiri
+PASS | pelapor yang punya pengaduan tidak bisa dihapus
+
+=== G. CRUD DATA MASTER (admin) ===
+PASS | kategori baru tersimpan (id 10)
+PASS | kategori berhasil diubah
+PASS | kategori yang tidak terpakai berhasil dihapus
+
+=== H. CRUD PENGGUNA (admin) ===
+PASS | pengguna petugas baru tersimpan
+PASS | petugas baru bisa login
+PASS | pengguna yang belum pernah menanggapi bisa dihapus
+
+=== I. CEK STATUS PUBLIK ===
+PASS | cek status publik menampilkan pengaduan yang benar
+PASS | nomor HP salah -> pesan umum 'Data tidak ditemukan'
+
+=== J. XSS & SQL INJECTION ===
+PASS | pendaftaran dengan payload XSS tetap tersimpan apa adanya
+PASS | payload XSS di-escape saat ditampilkan
+PASS | SQL injection di parameter pencarian tidak membuat error (HTTP 200)
+PASS | tidak ada pesan error database di halaman
+PASS | SQL injection di login tidak causing error
+
+=== K. PROFIL & GANTI PASSWORD ===
+PASS | profil pelapor tersimpan
+PASS | password lama salah ditolak
+PASS | login dengan password baru berhasil
+
+=== L. LOGOUT ===
+PASS | setelah logout dashboard tidak bisa diakses
+
+=== M. PEMBERSIHAN DATA UJI ===
+  (6 entri data uji dibersihkan)
+PASS | data uji tidak tersisa di database
+
+=== RINGKASAN ===
+PASS: 37   FAIL: 0
+
+############################################################
+# Fungsional 2
+############################################################
+=== TC-03. LOGIN SALAH -> PESAN UMUM ===
+PASS | password salah -> pesan umum
+PASS | username tidak terdaftar -> pesan yang sama (tidak membocorkan)
+
+=== TC-08. UPLOAD > 5 MB DITOLAK ===
+PASS | upload > 5 MB ditolak
+
+=== TC-08b. LAMPIRAN WAJIB DIUNGGAH (BR-10) ===
+PASS | pengaduan tanpa lampiran ditolak
+
+=== TC-10. PELAPOR UBAH PENGADUAN STATUS MENUNGGU ===
+PASS | pelapor bisa mengubah pengaduan Menunggu
+PASS | field prioritas ikut terupdate
+PASS | status tetap Menunggu
+
+=== TC-16. ADMIN HAPUS PENGADUAN + RIWAYAT + FILE LAMPIRAN ===
+PASS | lampiran pengaduan uji ada
+PASS | tindak lanjut tercatat sebelum dihapus
+PASS | pengaduan terhapus
+PASS | riwayat tindak lanjut ikut terhapus (CASCADE)
+PASS | file lampiran ikut terhapus
+
+=== TC-20. PENCARIAN + FILTER GABUNGAN & FILTER TETAP AKTIF SAAT PAGINASI ===
+PASS | filter status+kategori mengembalikan jumlah yang benar
+INFO | belum ada halaman 2, cek filter lewat URL lain
+PASS | filter kategori tetap terpilih di form
+
+=== TC-20b. FILTER TETAP AKTIF PADA LINK PAGINATION (>10 baris terfilter) ===
+PASS | halaman terfilter menampilkan 10 baris
+PASS | link halaman 2 mempertahankan filter (?status=Menunggu&amp;id_kategori=3&amp;page=2)
+
+=== TC-21. PAGINATION 10 DATA PER HALAMAN ===
+PASS | halaman 1 menampilkan 10 baris
+PASS | ada navigasi halaman 2
+
+=== TC-23. DASHBOARD PELAPOR VS ADMIN ===
+PASS | dashboard admin menampilkan total keseluruhan
+PASS | dashboard pelapor hanya menghitung miliknya
+
+=== PEMBERSIHAN DATA UJI ===
+  (5 entri data uji dibersihkan)
+PASS | tidak ada pengaduan uji tersisa
+
+=== RINGKASAN ===
+PASS: 21   FAIL: 0
+
+############################################################
+# Keamanan
+############################################################
+=== A. SQL INJECTION DI SELURUH PARAMETER ===
+PASS | modules/pengaduan/detail.php?id=... tidak menghasilkan 500
+PASS | modules/pengaduan/detail.php?id=... tidak menghasilkan 500
+PASS | modules/pengaduan/detail.php?id=... tidak menghasilkan 500
+PASS | modules/pengaduan/detail.php?id=... tidak menghasilkan 500
+PASS | modules/pengaduan/detail.php?id=... tidak menghasilkan 500
+PASS | modules/pengaduan/edit.php?id=... tidak menghasilkan 500
+PASS | modules/pengaduan/edit.php?id=... tidak menghasilkan 500
+PASS | modules/pengaduan/edit.php?id=... tidak menghasilkan 500
+PASS | modules/pengaduan/edit.php?id=... tidak menghasilkan 500
+PASS | modules/pengaduan/edit.php?id=... tidak menghasilkan 500
+PASS | modules/kategori/edit.php?id=... tidak menghasilkan 500
+PASS | modules/kategori/edit.php?id=... tidak menghasilkan 500
+PASS | modules/kategori/edit.php?id=... tidak menghasilkan 500
+PASS | modules/kategori/edit.php?id=... tidak menghasilkan 500
+PASS | modules/kategori/edit.php?id=... tidak menghasilkan 500
+PASS | modules/pelapor/edit.php?id=... tidak menghasilkan 500
+PASS | modules/pelapor/edit.php?id=... tidak menghasilkan 500
+PASS | modules/pelapor/edit.php?id=... tidak menghasilkan 500
+PASS | modules/pelapor/edit.php?id=... tidak menghasilkan 500
+PASS | modules/pelapor/edit.php?id=... tidak menghasilkan 500
+PASS | modules/users/edit.php?id=... tidak menghasilkan 500
+PASS | modules/users/edit.php?id=... tidak menghasilkan 500
+PASS | modules/users/edit.php?id=... tidak menghasilkan 500
+PASS | modules/users/edit.php?id=... tidak menghasilkan 500
+PASS | modules/users/edit.php?id=... tidak menghasilkan 500
+PASS | modules/pengaduan/index.php?q=... tidak memunculkan error database
+PASS | modules/pengaduan/index.php?q=... tidak memunculkan error database
+PASS | modules/pengaduan/index.php?q=... tidak memunculkan error database
+PASS | modules/pengaduan/index.php?q=... tidak memunculkan error database
+PASS | modules/kategori/index.php?q=... tidak memunculkan error database
+PASS | modules/kategori/index.php?q=... tidak memunculkan error database
+PASS | modules/kategori/index.php?q=... tidak memunculkan error database
+PASS | modules/kategori/index.php?q=... tidak memunculkan error database
+PASS | modules/pelapor/index.php?q=... tidak memunculkan error database
+PASS | modules/pelapor/index.php?q=... tidak memunculkan error database
+PASS | modules/pelapor/index.php?q=... tidak memunculkan error database
+PASS | modules/pelapor/index.php?q=... tidak memunculkan error database
+PASS | modules/users/index.php?q=... tidak memunculkan error database
+PASS | modules/users/index.php?q=... tidak memunculkan error database
+PASS | modules/users/index.php?q=... tidak memunculkan error database
+PASS | modules/users/index.php?q=... tidak memunculkan error database
+PASS | modules/pengaduan/hapus.php dengan id SQLi tidak menghasilkan 500
+PASS | modules/kategori/hapus.php dengan id SQLi tidak menghasilkan 500
+PASS | modules/pelapor/hapus.php dengan id SQLi tidak menghasilkan 500
+PASS | modules/users/hapus.php dengan id SQLi tidak menghasilkan 500
+PASS | cek-status.php?kode=... tidak memunculkan error database
+
+=== B. XSS ===
+PASS | pendaftaran pelapor dengan payload XSS tersimpan apa adanya
+PASS | payload XSS ter-escape di daftar pelapor
+PASS | payload XSS di kotak pencarian ter-escape
+PASS | payload XSS di parameter page ter-escape
+PASS | payload XSS di parameter login ter-escape
+
+=== C. CSRF ===
+PASS | tanpa CSRF modules/auth/login.php -> 302 (ditolak)
+PASS | tanpa CSRF modules/auth/register.php -> 302 (ditolak)
+PASS | tanpa CSRF modules/pengaduan/tambah.php -> 403 (ditolak)
+PASS | tanpa CSRF modules/pengaduan/edit.php?id=1&id_kategori=1 -> 302 (ditolak)
+PASS | tanpa CSRF modules/pengaduan/hapus.php -> 419 (ditolak)
+PASS | tanpa CSRF modules/kategori/tambah.php -> 419 (ditolak)
+PASS | tanpa CSRF modules/kategori/edit.php?id_kategori=1&nama_kategori=Uji -> 419 (ditolak)
+PASS | tanpa CSRF modules/kategori/hapus.php -> 419 (ditolak)
+PASS | tanpa CSRF modules/pelapor/tambah.php -> 419 (ditolak)
+PASS | tanpa CSRF modules/pelapor/edit.php?id_pelapor=1&nama_lengkap=Uji -> 419 (ditolak)
+PASS | tanpa CSRF modules/pelapor/hapus.php -> 419 (ditolak)
+PASS | tanpa CSRF modules/users/tambah.php -> 419 (ditolak)
+PASS | tanpa CSRF modules/users/edit.php?id_user=1&username=admin -> 419 (ditolak)
+PASS | tanpa CSRF modules/users/hapus.php -> 419 (ditolak)
+PASS | tanpa CSRF modules/tindak-lanjut/simpan.php -> 419 (ditolak)
+PASS | tanpa CSRF modules/tindak-lanjut/edit.php -> 419 (ditolak)
+PASS | tanpa CSRF modules/profil/index.php -> 419 (ditolak)
+PASS | tanpa CSRF modules/publik/cek-status.php -> 419 (ditolak)
+PASS | CSRF palsu ditolak (419)
+
+=== D. MATRIKS ROLE PERMISSION ===
+PASS | admin boleh modules/dashboard/index.php (200)
+PASS | petugas boleh modules/dashboard/index.php (200)
+PASS | pelapor boleh modules/dashboard/index.php (200)
+PASS | admin boleh modules/profil/index.php (200)
+PASS | petugas boleh modules/profil/index.php (200)
+PASS | pelapor boleh modules/profil/index.php (200)
+PASS | admin boleh modules/pengaduan/index.php (200)
+PASS | petugas boleh modules/pengaduan/index.php (200)
+PASS | pelapor boleh modules/pengaduan/index.php (200)
+PASS | admin boleh modules/pengaduan/detail.php?id=9 (200)
+PASS | petugas boleh modules/pengaduan/detail.php?id=9 (200)
+PASS | pelapor boleh modules/pengaduan/detail.php?id=9 (200)
+PASS | pelapor boleh modules/pengaduan/tambah.php (200)
+PASS | admin boleh modules/pengaduan/edit.php?id=9 (200)
+PASS | petugas dilarang modules/pengaduan/edit.php?id=9 (403)
+PASS | pelapor boleh modules/pengaduan/edit.php?id=9 (200)
+PASS | admin boleh modules/pengaduan/hapus.php (405)
+PASS | petugas dilarang modules/pengaduan/hapus.php (403)
+PASS | pelapor boleh modules/pengaduan/hapus.php (405)
+PASS | admin boleh modules/kategori/index.php (200)
+PASS | petugas boleh modules/kategori/index.php (200)
+PASS | pelapor dilarang modules/kategori/index.php (403)
+PASS | admin boleh modules/kategori/tambah.php (200)
+PASS | admin boleh modules/kategori/edit.php?id=1 (200)
+PASS | admin boleh modules/kategori/hapus.php (405)
+PASS | admin boleh modules/pelapor/index.php (200)
+PASS | petugas boleh modules/pelapor/index.php (200)
+PASS | pelapor dilarang modules/pelapor/index.php (403)
+PASS | admin boleh modules/pelapor/tambah.php (200)
+PASS | admin boleh modules/pelapor/edit.php?id=1 (200)
+PASS | admin boleh modules/pelapor/hapus.php (405)
+PASS | admin boleh modules/users/index.php (200)
+PASS | admin boleh modules/users/tambah.php (200)
+PASS | admin boleh modules/users/edit.php?id=1 (200)
+PASS | admin boleh modules/users/hapus.php (405)
+PASS | admin boleh modules/tindak-lanjut/simpan.php (405)
+PASS | petugas boleh modules/tindak-lanjut/simpan.php (405)
+PASS | pelapor dilarang modules/tindak-lanjut/simpan.php (403)
+PASS | admin boleh modules/tindak-lanjut/edit.php?id=1 (405)
+PASS | petugas boleh modules/tindak-lanjut/edit.php?id=1 (405)
+PASS | pelapor dilarang modules/tindak-lanjut/edit.php?id=1 (403)
+
+=== E. AKSES TANPA LOGIN ===
+PASS | tanpa login modules/dashboard/index.php -> 302
+PASS | tanpa login modules/profil/index.php -> 302
+PASS | tanpa login modules/pengaduan/index.php -> 302
+PASS | tanpa login modules/pengaduan/tambah.php -> 302
+PASS | tanpa login modules/pengaduan/detail.php?id=1 -> 302
+PASS | tanpa login modules/pengaduan/edit.php?id=1 -> 302
+PASS | tanpa login modules/pengaduan/hapus.php -> 302
+PASS | tanpa login modules/kategori/index.php -> 302
+PASS | tanpa login modules/kategori/tambah.php -> 302
+PASS | tanpa login modules/pelapor/index.php -> 302
+PASS | tanpa login modules/pelapor/hapus.php -> 302
+PASS | tanpa login modules/users/index.php -> 302
+PASS | tanpa login modules/users/hapus.php -> 302
+PASS | tanpa login modules/tindak-lanjut/simpan.php -> 302
+PASS | tanpa login modules/profil/index.php -> 302
+
+=== F. SESSION & AUTENTIKASI ===
+PASS | cookie sesi HttpOnly
+PASS | cookie sesi SameSite diset
+PASS | id sesi berganti setelah login (anti session fixation)
+PASS | setelah logout dashboard tidak bisa diakses
+PASS | password pelapor1 disimpan sebagai hash bcrypt
+PASS | password admin disimpan sebagai hash bcrypt
+
+=== G. UPLOAD FILE ===
+PASS | berkas .php ditolak
+PASS | berkas .png.php (ekstensi ganda) ditolak
+PASS | berkas .png berisi kode PHP ditolak
+PASS | berkas .png dengan MIME dipalsukan ditolak
+PASS | berkas .txt ditolak
+PASS | berkas > 5 MB ditolak
+PASS | nama berkas lampiran di server diacak (hex + ekstensi aman)
+PASS | uploads/lampiran/.htaccess tersedia
+PASS | .htaccess memblokir eksekusi skrip di folder unggahan
+
+=== H. IDOR ===
+PASS | pelapor1 tidak boleh buka detail milik pelapor2
+PASS | pelapor1 tidak boleh buka edit milik pelapor2
+PASS | pelapor1 tidak boleh hapus milik pelapor2
+PASS | id pengaduan di luar rentang ditangani sebagai 404
+PASS | petugas tidak boleh buka edit pengguna
+
+=== I. TRANSISI STATUS PENGADUAN ===
+PASS | status Selesai tidak bisa dimundurkan
+PASS | tindak lanjut ditolak
+PASS | pengaduan Selesai tidak bisa diedit
+
+=== J. PENGHAPUSAN DATA YANG MEMILIKI RELASI ===
+PASS | kategori yang dipakai pengaduan tidak bisa dihapus
+PASS | pelapor yang punya pengaduan tidak bisa dihapus
+PASS | akun yang pernah menanggapi pengaduan tidak bisa dihapus
+PASS | admin tidak bisa menghapus akunnya sendiri
+PASS | pelapor tidak bisa menghapus pengaduan Diproses
+
+=== K. HALAMAN ERROR ===
+PASS | halaman terlarang balas 403
+PASS | halaman 403 menampilkan pesan yang sesuai
+
+=== L. PEMBERSIHAN DATA UJI ===
+  (2 entri data uji dibersihkan)
+PASS | data uji tidak tersisa
+
+=== RINGKASAN KEAMANAN ===
+PASS: 157   FAIL: 0
+
+############################################################
+# Visual
+############################################################
+PASS | landing (mobile) tidak ada overflow horizontal
+PASS | landing (mobile) elemen #main-content ada
+PASS | landing (mobile) punya isi teks (1881 karakter)
+PASS | landing (mobile) tidak ada exception JavaScript
+PASS | landing (mobile) semua sumber daya termuat
+PASS | landing (tablet) tidak ada overflow horizontal
+PASS | landing (tablet) elemen #main-content ada
+PASS | landing (tablet) punya isi teks (1917 karakter)
+PASS | landing (tablet) tidak ada exception JavaScript
+PASS | landing (tablet) semua sumber daya termuat
+PASS | landing (desktop) tidak ada overflow horizontal
+PASS | landing (desktop) elemen #main-content ada
+PASS | landing (desktop) punya isi teks (1961 karakter)
+PASS | landing (desktop) tidak ada exception JavaScript
+PASS | landing (desktop) semua sumber daya termuat
+PASS | cek-status (mobile) tidak ada overflow horizontal
+PASS | cek-status (mobile) elemen #main-content ada
+PASS | cek-status (mobile) punya isi teks (383 karakter)
+PASS | cek-status (mobile) tidak ada exception JavaScript
+PASS | cek-status (mobile) semua sumber daya termuat
+PASS | cek-status (tablet) tidak ada overflow horizontal
+PASS | cek-status (tablet) elemen #main-content ada
+PASS | cek-status (tablet) punya isi teks (412 karakter)
+PASS | cek-status (tablet) tidak ada exception JavaScript
+PASS | cek-status (tablet) semua sumber daya termuat
+PASS | cek-status (desktop) tidak ada overflow horizontal
+PASS | cek-status (desktop) elemen #main-content ada
+PASS | cek-status (desktop) punya isi teks (456 karakter)
+PASS | cek-status (desktop) tidak ada exception JavaScript
+PASS | cek-status (desktop) semua sumber daya termuat
+PASS | login (mobile) tidak ada overflow horizontal
+PASS | login (mobile) elemen #username ada
+PASS | login (mobile) elemen #password ada
+PASS | login (mobile) elemen #form-login ada
+PASS | login (mobile) punya isi teks (221 karakter)
+PASS | login (mobile) tidak ada exception JavaScript
+PASS | login (mobile) semua sumber daya termuat
+PASS | login (tablet) tidak ada overflow horizontal
+PASS | login (tablet) elemen #username ada
+PASS | login (tablet) elemen #password ada
+PASS | login (tablet) elemen #form-login ada
+PASS | login (tablet) punya isi teks (491 karakter)
+PASS | login (tablet) tidak ada exception JavaScript
+PASS | login (tablet) semua sumber daya termuat
+PASS | login (desktop) tidak ada overflow horizontal
+PASS | login (desktop) elemen #username ada
+PASS | login (desktop) elemen #password ada
+PASS | login (desktop) elemen #form-login ada
+PASS | login (desktop) punya isi teks (513 karakter)
+PASS | login (desktop) tidak ada exception JavaScript
+PASS | login (desktop) semua sumber daya termuat
+PASS | register (mobile) tidak ada overflow horizontal
+PASS | register (mobile) elemen #main-content ada
+PASS | register (mobile) elemen form ada
+PASS | register (mobile) punya isi teks (311 karakter)
+PASS | register (mobile) tidak ada exception JavaScript
+PASS | register (mobile) semua sumber daya termuat
+PASS | register (tablet) tidak ada overflow horizontal
+PASS | register (tablet) elemen #main-content ada
+PASS | register (tablet) elemen form ada
+PASS | register (tablet) punya isi teks (581 karakter)
+PASS | register (tablet) tidak ada exception JavaScript
+PASS | register (tablet) semua sumber daya termuat
+PASS | register (desktop) tidak ada overflow horizontal
+PASS | register (desktop) elemen #main-content ada
+PASS | register (desktop) elemen form ada
+PASS | register (desktop) punya isi teks (603 karakter)
+PASS | register (desktop) tidak ada exception JavaScript
+PASS | register (desktop) semua sumber daya termuat
+PASS | login admin berhasil, halaman dashboard terbuka
+PASS | dashboard-admin (mobile) tidak ada overflow horizontal
+PASS | dashboard-admin (mobile) elemen #main-content ada
+PASS | dashboard-admin (mobile) elemen #application-nav ada
+PASS | dashboard-admin (mobile) elemen .topbar ada
+PASS | dashboard-admin (mobile) elemen #chart-kategori ada
+PASS | dashboard-admin (mobile) elemen #chart-bulan ada
+PASS | dashboard-admin (mobile) punya isi teks (902 karakter)
+PASS | dashboard-admin (mobile) tidak ada exception JavaScript
+PASS | dashboard-admin (mobile) semua sumber daya termuat
+PASS | dashboard-admin (mobile) grafik ter-render (chart-kategori:26694 chart-bulan:26746)
+PASS | dashboard-admin (tablet) tidak ada overflow horizontal
+PASS | dashboard-admin (tablet) elemen #main-content ada
+PASS | dashboard-admin (tablet) elemen #application-nav ada
+PASS | dashboard-admin (tablet) elemen .topbar ada
+PASS | dashboard-admin (tablet) elemen #chart-kategori ada
+PASS | dashboard-admin (tablet) elemen #chart-bulan ada
+PASS | dashboard-admin (tablet) punya isi teks (873 karakter)
+PASS | dashboard-admin (tablet) tidak ada exception JavaScript
+PASS | dashboard-admin (tablet) semua sumber daya termuat
+PASS | dashboard-admin (tablet) grafik ter-render (chart-kategori:38590 chart-bulan:64311)
+PASS | dashboard-admin (desktop) tidak ada overflow horizontal
+PASS | dashboard-admin (desktop) elemen #main-content ada
+PASS | dashboard-admin (desktop) elemen #application-nav ada
+PASS | dashboard-admin (desktop) elemen .topbar ada
+PASS | dashboard-admin (desktop) elemen #chart-kategori ada
+PASS | dashboard-admin (desktop) elemen #chart-bulan ada
+PASS | dashboard-admin (desktop) punya isi teks (1022 karakter)
+PASS | dashboard-admin (desktop) tidak ada exception JavaScript
+PASS | dashboard-admin (desktop) semua sumber daya termuat
+PASS | dashboard-admin (desktop) grafik ter-render (chart-kategori:38127 chart-bulan:35964)
+PASS | daftar-pengaduan (mobile) tidak ada overflow horizontal
+PASS | daftar-pengaduan (mobile) elemen #main-content ada
+PASS | daftar-pengaduan (mobile) elemen #application-nav ada
+PASS | daftar-pengaduan (mobile) elemen .topbar ada
+PASS | daftar-pengaduan (mobile) elemen .hd-ticket-subject ada
+PASS | daftar-pengaduan (mobile) punya isi teks (2022 karakter)
+PASS | daftar-pengaduan (mobile) tidak ada exception JavaScript
+PASS | daftar-pengaduan (mobile) semua sumber daya termuat
+PASS | daftar-pengaduan (tablet) tidak ada overflow horizontal
+PASS | daftar-pengaduan (tablet) elemen #main-content ada
+PASS | daftar-pengaduan (tablet) elemen #application-nav ada
+PASS | daftar-pengaduan (tablet) elemen .topbar ada
+PASS | daftar-pengaduan (tablet) elemen .hd-ticket-subject ada
+PASS | daftar-pengaduan (tablet) punya isi teks (2039 karakter)
+PASS | daftar-pengaduan (tablet) tidak ada exception JavaScript
+PASS | daftar-pengaduan (tablet) semua sumber daya termuat
+PASS | daftar-pengaduan (desktop) tidak ada overflow horizontal
+PASS | daftar-pengaduan (desktop) elemen #main-content ada
+PASS | daftar-pengaduan (desktop) elemen #application-nav ada
+PASS | daftar-pengaduan (desktop) elemen .topbar ada
+PASS | daftar-pengaduan (desktop) elemen .hd-ticket-subject ada
+PASS | daftar-pengaduan (desktop) punya isi teks (2142 karakter)
+PASS | daftar-pengaduan (desktop) tidak ada exception JavaScript
+PASS | daftar-pengaduan (desktop) semua sumber daya termuat
+PASS | detail-pengaduan (mobile) tidak ada overflow horizontal
+PASS | detail-pengaduan (mobile) elemen #main-content ada
+PASS | detail-pengaduan (mobile) elemen #application-nav ada
+PASS | detail-pengaduan (mobile) punya isi teks (1233 karakter)
+PASS | detail-pengaduan (mobile) tidak ada exception JavaScript
+PASS | detail-pengaduan (mobile) semua sumber daya termuat
+PASS | detail-pengaduan (tablet) tidak ada overflow horizontal
+PASS | detail-pengaduan (tablet) elemen #main-content ada
+PASS | detail-pengaduan (tablet) elemen #application-nav ada
+PASS | detail-pengaduan (tablet) punya isi teks (1250 karakter)
+PASS | detail-pengaduan (tablet) tidak ada exception JavaScript
+PASS | detail-pengaduan (tablet) semua sumber daya termuat
+PASS | detail-pengaduan (desktop) tidak ada overflow horizontal
+PASS | detail-pengaduan (desktop) elemen #main-content ada
+PASS | detail-pengaduan (desktop) elemen #application-nav ada
+PASS | detail-pengaduan (desktop) punya isi teks (1399 karakter)
+PASS | detail-pengaduan (desktop) tidak ada exception JavaScript
+PASS | detail-pengaduan (desktop) semua sumber daya termuat
+PASS | kategori (mobile) tidak ada overflow horizontal
+PASS | kategori (mobile) elemen #main-content ada
+PASS | kategori (mobile) elemen #application-nav ada
+PASS | kategori (mobile) punya isi teks (680 karakter)
+PASS | kategori (mobile) tidak ada exception JavaScript
+PASS | kategori (mobile) semua sumber daya termuat
+PASS | kategori (tablet) tidak ada overflow horizontal
+PASS | kategori (tablet) elemen #main-content ada
+PASS | kategori (tablet) elemen #application-nav ada
+PASS | kategori (tablet) punya isi teks (697 karakter)
+PASS | kategori (tablet) tidak ada exception JavaScript
+PASS | kategori (tablet) semua sumber daya termuat
+PASS | kategori (desktop) tidak ada overflow horizontal
+PASS | kategori (desktop) elemen #main-content ada
+PASS | kategori (desktop) elemen #application-nav ada
+PASS | kategori (desktop) punya isi teks (800 karakter)
+PASS | kategori (desktop) tidak ada exception JavaScript
+PASS | kategori (desktop) semua sumber daya termuat
+PASS | pelapor (mobile) tidak ada overflow horizontal
+PASS | pelapor (mobile) elemen #main-content ada
+PASS | pelapor (mobile) elemen #application-nav ada
+PASS | pelapor (mobile) punya isi teks (734 karakter)
+PASS | pelapor (mobile) tidak ada exception JavaScript
+PASS | pelapor (mobile) semua sumber daya termuat
+PASS | pelapor (tablet) tidak ada overflow horizontal
+PASS | pelapor (tablet) elemen #main-content ada
+PASS | pelapor (tablet) elemen #application-nav ada
+PASS | pelapor (tablet) punya isi teks (751 karakter)
+PASS | pelapor (tablet) tidak ada exception JavaScript
+PASS | pelapor (tablet) semua sumber daya termuat
+PASS | pelapor (desktop) tidak ada overflow horizontal
+PASS | pelapor (desktop) elemen #main-content ada
+PASS | pelapor (desktop) elemen #application-nav ada
+PASS | pelapor (desktop) punya isi teks (854 karakter)
+PASS | pelapor (desktop) tidak ada exception JavaScript
+PASS | pelapor (desktop) semua sumber daya termuat
+PASS | users (mobile) tidak ada overflow horizontal
+PASS | users (mobile) elemen #main-content ada
+PASS | users (mobile) elemen #application-nav ada
+PASS | users (mobile) punya isi teks (586 karakter)
+PASS | users (mobile) tidak ada exception JavaScript
+PASS | users (mobile) semua sumber daya termuat
+PASS | users (tablet) tidak ada overflow horizontal
+PASS | users (tablet) elemen #main-content ada
+PASS | users (tablet) elemen #application-nav ada
+PASS | users (tablet) punya isi teks (603 karakter)
+PASS | users (tablet) tidak ada exception JavaScript
+PASS | users (tablet) semua sumber daya termuat
+PASS | users (desktop) tidak ada overflow horizontal
+PASS | users (desktop) elemen #main-content ada
+PASS | users (desktop) elemen #application-nav ada
+PASS | users (desktop) punya isi teks (706 karakter)
+PASS | users (desktop) tidak ada exception JavaScript
+PASS | users (desktop) semua sumber daya termuat
+PASS | profil (mobile) tidak ada overflow horizontal
+PASS | profil (mobile) elemen #main-content ada
+PASS | profil (mobile) elemen #application-nav ada
+PASS | profil (mobile) punya isi teks (355 karakter)
+PASS | profil (mobile) tidak ada exception JavaScript
+PASS | profil (mobile) semua sumber daya termuat
+PASS | profil (tablet) tidak ada overflow horizontal
+PASS | profil (tablet) elemen #main-content ada
+PASS | profil (tablet) elemen #application-nav ada
+PASS | profil (tablet) punya isi teks (372 karakter)
+PASS | profil (tablet) tidak ada exception JavaScript
+PASS | profil (tablet) semua sumber daya termuat
+PASS | profil (desktop) tidak ada overflow horizontal
+PASS | profil (desktop) elemen #main-content ada
+PASS | profil (desktop) elemen #application-nav ada
+PASS | profil (desktop) punya isi teks (521 karakter)
+PASS | profil (desktop) tidak ada exception JavaScript
+PASS | profil (desktop) semua sumber daya termuat
+PASS | error-404 (mobile) tidak ada overflow horizontal
+PASS | error-404 (mobile) elemen #main-content ada
+PASS | error-404 (mobile) punya isi teks (289 karakter)
+PASS | error-404 (mobile) menampilkan teks yang diharapkan
+PASS | error-404 (mobile) tidak ada exception JavaScript
+PASS | error-404 (mobile) semua sumber daya termuat
+PASS | error-404 (tablet) tidak ada overflow horizontal
+PASS | error-404 (tablet) elemen #main-content ada
+PASS | error-404 (tablet) punya isi teks (314 karakter)
+PASS | error-404 (tablet) menampilkan teks yang diharapkan
+PASS | error-404 (tablet) tidak ada exception JavaScript
+PASS | error-404 (tablet) semua sumber daya termuat
+PASS | error-404 (desktop) tidak ada overflow horizontal
+PASS | error-404 (desktop) elemen #main-content ada
+PASS | error-404 (desktop) punya isi teks (314 karakter)
+PASS | error-404 (desktop) menampilkan teks yang diharapkan
+PASS | error-404 (desktop) tidak ada exception JavaScript
+PASS | error-404 (desktop) semua sumber daya termuat
+PASS | form-pengaduan (mobile) tidak ada overflow horizontal
+PASS | form-pengaduan (mobile) elemen #main-content ada
+PASS | form-pengaduan (mobile) elemen #application-nav ada
+PASS | form-pengaduan (mobile) elemen form ada
+PASS | form-pengaduan (mobile) elemen #judul_pengaduan ada
+PASS | form-pengaduan (mobile) punya isi teks (672 karakter)
+PASS | form-pengaduan (mobile) tidak ada exception JavaScript
+PASS | form-pengaduan (mobile) semua sumber daya termuat
+PASS | form-pengaduan (tablet) tidak ada overflow horizontal
+PASS | form-pengaduan (tablet) elemen #main-content ada
+PASS | form-pengaduan (tablet) elemen #application-nav ada
+PASS | form-pengaduan (tablet) elemen form ada
+PASS | form-pengaduan (tablet) elemen #judul_pengaduan ada
+PASS | form-pengaduan (tablet) punya isi teks (689 karakter)
+PASS | form-pengaduan (tablet) tidak ada exception JavaScript
+PASS | form-pengaduan (tablet) semua sumber daya termuat
+PASS | form-pengaduan (desktop) tidak ada overflow horizontal
+PASS | form-pengaduan (desktop) elemen #main-content ada
+PASS | form-pengaduan (desktop) elemen #application-nav ada
+PASS | form-pengaduan (desktop) elemen form ada
+PASS | form-pengaduan (desktop) elemen #judul_pengaduan ada
+PASS | form-pengaduan (desktop) punya isi teks (1147 karakter)
+PASS | form-pengaduan (desktop) tidak ada exception JavaScript
+PASS | form-pengaduan (desktop) semua sumber daya termuat
+PASS | daftar-pengaduan-pelapor (mobile) tidak ada overflow horizontal
+PASS | daftar-pengaduan-pelapor (mobile) elemen #main-content ada
+PASS | daftar-pengaduan-pelapor (mobile) elemen #application-nav ada
+PASS | daftar-pengaduan-pelapor (mobile) elemen .hd-ticket-subject ada
+PASS | daftar-pengaduan-pelapor (mobile) punya isi teks (1067 karakter)
+PASS | daftar-pengaduan-pelapor (mobile) tidak ada exception JavaScript
+PASS | daftar-pengaduan-pelapor (mobile) semua sumber daya termuat
+PASS | daftar-pengaduan-pelapor (tablet) tidak ada overflow horizontal
+PASS | daftar-pengaduan-pelapor (tablet) elemen #main-content ada
+PASS | daftar-pengaduan-pelapor (tablet) elemen #application-nav ada
+PASS | daftar-pengaduan-pelapor (tablet) elemen .hd-ticket-subject ada
+PASS | daftar-pengaduan-pelapor (tablet) punya isi teks (1084 karakter)
+PASS | daftar-pengaduan-pelapor (tablet) tidak ada exception JavaScript
+PASS | daftar-pengaduan-pelapor (tablet) semua sumber daya termuat
+PASS | daftar-pengaduan-pelapor (desktop) tidak ada overflow horizontal
+PASS | daftar-pengaduan-pelapor (desktop) elemen #main-content ada
+PASS | daftar-pengaduan-pelapor (desktop) elemen #application-nav ada
+PASS | daftar-pengaduan-pelapor (desktop) elemen .hd-ticket-subject ada
+PASS | daftar-pengaduan-pelapor (desktop) punya isi teks (1148 karakter)
+PASS | daftar-pengaduan-pelapor (desktop) tidak ada exception JavaScript
+PASS | daftar-pengaduan-pelapor (desktop) semua sumber daya termuat
+PASS | pagination (mobile) link halaman 2 tampil
+PASS | pagination (mobile) tidak ada overflow horizontal
+PASS | pagination (tablet) link halaman 2 tampil
+PASS | pagination (tablet) tidak ada overflow horizontal
+PASS | pagination (desktop) link halaman 2 tampil
+PASS | pagination (desktop) tidak ada overflow horizontal
+PASS | halaman 403 (mobile) menampilkan pesan yang sesuai
+PASS | halaman 403 (mobile) tidak ada overflow horizontal
+PASS | halaman 403 (tablet) menampilkan pesan yang sesuai
+PASS | halaman 403 (tablet) tidak ada overflow horizontal
+PASS | halaman 403 (desktop) menampilkan pesan yang sesuai
+PASS | halaman 403 (desktop) tidak ada overflow horizontal
+PASS | modal hapus (mobile) tombol pemicu ada
+PASS | modal hapus (mobile) berhasil dibuka
+PASS | modal hapus (mobile) judul memakai h2
+PASS | modal hapus (mobile) punya nama aksesibel ("Konfirmasi Hapus Pengaduan")
+PASS | modal hapus (mobile) judul tampil
+PASS | modal hapus (mobile) tidak ada overflow horizontal
+PASS | modal hapus (mobile) tidak ada exception JavaScript
+PASS | modal hapus (tablet) tombol pemicu ada
+PASS | modal hapus (tablet) berhasil dibuka
+PASS | modal hapus (tablet) judul memakai h2
+PASS | modal hapus (tablet) punya nama aksesibel ("Konfirmasi Hapus Pengaduan")
+PASS | modal hapus (tablet) judul tampil
+PASS | modal hapus (tablet) tidak ada overflow horizontal
+PASS | modal hapus (tablet) tidak ada exception JavaScript
+PASS | modal hapus (desktop) tombol pemicu ada
+PASS | modal hapus (desktop) berhasil dibuka
+PASS | modal hapus (desktop) judul memakai h2
+PASS | modal hapus (desktop) punya nama aksesibel ("Konfirmasi Hapus Pengaduan")
+PASS | modal hapus (desktop) judul tampil
+PASS | modal hapus (desktop) tidak ada overflow horizontal
+PASS | modal hapus (desktop) tidak ada exception JavaScript
+
+=== RINGKASAN VISUAL ===
+PASS: 310   FAIL: 0
+
+== Keadaan database setelah pengujian ==
+kategori	5
+pelapor	5
+pengaduan	10
+tindak_lanjut	8
+users	6
+
+SEMUA KELOMPOK UJI LOLOS
